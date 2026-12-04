@@ -15,7 +15,6 @@ export default function ContributePage() {
     <section className="section bg-grey">
       <div className="wrap grid items-start gap-8 lg:grid-cols-[480px_1fr] lg:gap-20">
         <div className="flex flex-col gap-4 text-center lg:text-left">
-          <p className="t-small mx-auto w-fit rounded-full bg-purple-10 px-3.5 py-1 font-medium text-purple lg:mx-0">{c.eyebrow}</p>
           <h1 className="t-section">{c.title}</h1>
           <p className="t-lead text-muted">{c.intro}</p>
           <div className="mt-2 flex flex-col gap-3 text-left">
