@@ -25,9 +25,9 @@ export function Process({ grey = true }: { grey?: boolean }) {
                     <div className="w-[76px] xl:w-[112px]"><Art media={media(s.art)} sizes="112px" className="w-full" /></div>
                   </div>
                 </div>
-                <div className={`flex flex-col items-center gap-1 md:w-[116%] md:gap-2 md:text-center xl:gap-3 ${low ? "" : "md:h-[150px] xl:h-[116px]"}`}>
-                  <h3 className="t-h3 md:!text-[16px] xl:!text-[20px] xl:whitespace-nowrap min-[1380px]:!text-[24px]">{s.title}</h3>
-                  <p className="text-muted md:text-[13px] md:leading-5 xl:text-base xl:leading-normal">{s.body}</p>
+                <div className={`flex flex-col items-center gap-2 text-center md:w-[116%] xl:gap-3 ${low ? "" : "md:h-[150px] md:justify-end xl:h-[116px]"}`}>
+                  <h3 className="t-h3 text-balance md:!text-[16px] xl:!text-[20px] xl:whitespace-nowrap min-[1380px]:!text-[24px]">{s.title}</h3>
+                  <p className="max-w-[34ch] text-balance leading-6 text-muted md:max-w-none md:text-[13px] md:leading-5 xl:text-base xl:leading-6">{s.body}</p>
                 </div>
               </li>
             );

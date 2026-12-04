@@ -63,6 +63,9 @@
 }
 
 @layer base {
+  /* Even line lengths: no one-word last lines, no ragged centred text. */
+  h1, h2, h3, h4 { text-wrap: balance; }
+  p, li, blockquote { text-wrap: pretty; }
   html {
     scroll-padding-top: calc(var(--nav-h) + 16px);
     scroll-behavior: smooth;
