@@ -65,7 +65,7 @@ export function DirectorySearch({ initial }: { initial: Filters }) {
   const toggle = "inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-xl border border-line px-4 font-medium";
   const count = [f.district, f.category, f.tier].filter(Boolean).length;
   const badge = count > 0 && (
-    <span className="ml-1 flex size-6 shrink-0 items-center justify-center rounded-full bg-purple text-[13px] font-semibold leading-none text-white">
+    <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-purple text-[13px] font-semibold leading-none text-white">
       {count}<span className="sr-only"> active</span>
     </span>
   );
@@ -103,7 +103,7 @@ export function DirectorySearch({ initial }: { initial: Filters }) {
         )}
 
         <div className="grid grid-cols-2 gap-3 md:hidden">
-          <button type="button" onClick={() => sheet.current?.showModal()} className={`${toggle} min-h-12 justify-center`}>
+          <button type="button" onClick={() => sheet.current?.showModal()} className={`${toggle} min-h-12 min-w-0 justify-center !gap-1.5 !px-3`}>
             <ListFilter className="size-4 shrink-0" aria-hidden /> Filters{badge}
           </button>
           <button type="submit" className="min-h-12 rounded-xl bg-dark font-medium text-white">Search</button>
