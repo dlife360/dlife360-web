@@ -74,7 +74,7 @@ export default function ForBrandsPage() {
               </div>
               <p className="text-muted">{m.services}</p>
               <p className="t-small rounded-full bg-purple-10 px-3 py-1 font-medium text-purple">{m.fit}</p>
-              <MetaList items={[{ Icon: Check, text: "Verified" }, { Icon: Check, text: "Recommended for budgets of ₹1L+" }]} />
+              <MetaList stack items={[{ Icon: Check, text: "Verified" }, { Icon: Check, text: "Recommended for budgets of ₹1L+" }]} />
             </article>
           ))}
         </div>

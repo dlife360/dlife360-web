@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import { Art } from "@/components/ui/Art";
 import { ContributeForm } from "@/components/forms/ContributeForm";
 import { contribute } from "@/content/contribute";
+import { media } from "@/lib/media";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
@@ -17,14 +19,18 @@ export default function ContributePage() {
         <div className="flex flex-col gap-4 text-center lg:text-left">
           <h1 className="t-section">{c.title}</h1>
           <p className="t-lead text-muted">{c.intro}</p>
-          <div className="mt-2 flex flex-col gap-3 text-left">
-            <h2 className="t-h3 text-center lg:text-left">{c.guidelinesTitle}</h2>
-            <p className="t-small text-center text-muted lg:text-left">{c.guidelinesNote}</p>
-            <ul className="flex flex-col gap-3">
+          <div className="mt-2 flex flex-col gap-5 rounded-(--card-radius) bg-white p-(--card-pad) text-left">
+            <h2 className="t-h3">{c.guidelinesTitle}</h2>
+            <ul className="flex flex-col gap-5">
               {c.guidelines.map((g) => (
-                <li key={g.title} className="rounded-2xl bg-white p-4">
-                  <h3 className="font-medium">{g.title}</h3>
-                  <p className="t-small mt-1 text-muted">{g.text}</p>
+                <li key={g.title} className="flex items-center gap-4">
+                  <span aria-hidden className="flex size-16 shrink-0 items-center justify-center rounded-full bg-purple-10">
+                    <span className="w-10"><Art media={media(g.art)} sizes="40px" className="w-full" /></span>
+                  </span>
+                  <div>
+                    <h3 className="font-medium">{g.title}</h3>
+                    <p className="t-small mt-0.5 text-muted">{g.text}</p>
+                  </div>
                 </li>
               ))}
             </ul>
