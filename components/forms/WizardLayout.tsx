@@ -37,7 +37,7 @@ export function WizardLayout({ title, intro, sideTitle, steps, step, how, howNot
               <ol className="mt-2 flex flex-col gap-1">
                 {steps.map((s, i) => (
                   <li key={s.title} aria-current={i === step ? "step" : undefined} className={`flex items-center gap-3 rounded-2xl border p-4 ${i === step ? "border-purple-25 bg-purple-10" : "border-transparent"}`}>
-                    <span className={`flex size-7 shrink-0 aspect-square items-center justify-center rounded-full text-[13px] font-medium ${i === step ? "bg-purple text-white" : i < step ? "bg-purple-10 text-purple" : "border border-line bg-white"}`}>
+                    <span className={`flex size-7 shrink-0 aspect-square items-center justify-center rounded-full text-[13px] font-medium tabular-nums pb-px pl-px ${i === step ? "bg-purple text-white" : i < step ? "bg-purple-10 text-purple" : "border border-line bg-white"}`}>
                       {i < step ? <Check className="size-3.5" aria-label="Done" /> : i + 1}
                     </span>
                     <span><span className={`block font-medium leading-5 ${i === step ? "text-purple" : ""}`}>{s.title}</span><span className="t-small text-muted">{s.hint}</span></span>
