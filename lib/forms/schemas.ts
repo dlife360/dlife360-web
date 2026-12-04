@@ -94,6 +94,15 @@ export const contactSchema = z.object({
   message: text("a message", 2000),
 });
 
+export const contributeSchema = z.object({
+  email,
+  firstName: text("your first name", 60),
+  lastName: text("your last name", 60),
+  company: text("your company name", 120),
+  consent: agree,
+});
+
 export type BriefValues = z.infer<(typeof briefSteps)[0]> & z.infer<(typeof briefSteps)[1]>;
 export type ListingValues = z.infer<(typeof listingSteps)[0]> & z.infer<(typeof listingSteps)[1]> & z.infer<(typeof listingSteps)[2]> & z.infer<(typeof listingSteps)[3]>;
 export type ContactValues = z.infer<typeof contactSchema>;
+export type ContributeValues = z.infer<typeof contributeSchema>;

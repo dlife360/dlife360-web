@@ -2,7 +2,7 @@ import "server-only";
 import { site } from "@/content/site";
 
 export type Submission = {
-  kind: "Brand brief" | "Agency application" | "Contact message";
+  kind: "Brand brief" | "Agency application" | "Contact message" | "Guest post";
   reference: string;
   replyTo: string;
   fields: Record<string, unknown>;

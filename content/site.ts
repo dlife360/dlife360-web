@@ -37,6 +37,7 @@ export const footerLinks = [
   [
     { label: "Blog", href: "/blog" },
     { label: "About", href: "/about" },
+    { label: "Contribute", href: "/contribute" },
     { label: "Contact", href: "/contact" },
   ],
 ];

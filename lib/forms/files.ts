@@ -1,6 +1,11 @@
 // Upload rules, used in the browser and again on the server.
 export const MB = 1024 * 1024;
 export const LOGO = { max: 2 * MB, types: ["image/png", "image/svg+xml"] };
+export const WRITEUP = {
+  max: 10 * MB,
+  types: ["application/pdf", "application/msword", "application/vnd.openxmlformats-officedocument.wordprocessingml.document"],
+  extensions: [".pdf", ".doc", ".docx"],
+};
 export const CASE_STUDY = { max: 10 * MB, count: 3, types: ["application/pdf"] };
 /** Largest total upload per submission. Vercel functions reject request bodies over 4.5 MB. */
 export const TOTAL_MB = Number(process.env.NEXT_PUBLIC_UPLOAD_TOTAL_MB) || 4;
@@ -45,3 +50,15 @@ export const totalError = (files: File[]) =>
   files.reduce((sum, f) => sum + f.size, 0) > TOTAL_MB * MB
     ? `Uploads can be ${TOTAL_MB} MB in total for now. Remove a file, or add a portfolio link and send large case studies by email.`
     : null;
+
+/** Guest post drafts: PDF, DOC or DOCX up to 10 MB. Checks the real file signature, not just the name. */
+export async function checkWriteup(file: File): Promise<string | null> {
+  const name = file.name.toLowerCase();
+  if (!WRITEUP.extensions.some((e) => name.endsWith(e))) return `${file.name}: upload a PDF, DOC or DOCX file`;
+  if (file.size > WRITEUP.max) return `${file.name}: the file must be 10 MB or smaller`;
+  if (file.size === 0) return `${file.name}: that file is empty`;
+  const head = new Uint8Array(await file.slice(0, 8).arrayBuffer());
+  const starts = (...bytes: number[]) => bytes.every((b, i) => head[i] === b);
+  const ok = name.endsWith(".pdf") ? starts(0x25, 0x50, 0x44, 0x46, 0x2d) : name.endsWith(".docx") ? starts(0x50, 0x4b, 0x03, 0x04) : starts(0xd0, 0xcf, 0x11, 0xe0);
+  return ok ? null : `${file.name}: that file doesn't look like a real ${name.endsWith(".pdf") ? "PDF" : name.endsWith(".docx") ? "DOCX" : "DOC"}`;
+}

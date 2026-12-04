@@ -4,8 +4,8 @@ import { randomInt } from "node:crypto";
 import { headers } from "next/headers";
 import { site } from "@/content/site";
 import { deliver, type Submission } from "@/lib/forms/deliver";
-import { CASE_STUDY, checkCaseStudy, checkLogo, totalError } from "@/lib/forms/files";
-import { briefSteps, contactSchema, listingSteps } from "@/lib/forms/schemas";
+import { CASE_STUDY, checkCaseStudy, checkLogo, checkWriteup, totalError } from "@/lib/forms/files";
+import { briefSteps, contactSchema, contributeSchema, listingSteps } from "@/lib/forms/schemas";
 
 export type FormResult = { ok: true; reference: string } | { ok: false; error: string };
 
@@ -78,4 +78,15 @@ export async function submitContact(data: FormData): Promise<FormResult> {
   const parsed = contactSchema.safeParse(payload(data));
   if (!parsed.success) return invalid;
   return send({ kind: "Contact message", reference: reference("CT"), replyTo: parsed.data.email, fields: parsed.data });
+}
+
+export async function submitContribute(data: FormData): Promise<FormResult> {
+  if (!(await passesSpamCheck(data))) return spam;
+  const parsed = contributeSchema.safeParse(payload(data));
+  if (!parsed.success) return invalid;
+  const writeup = data.get("writeup");
+  if (!(writeup instanceof File) || writeup.size === 0) return { ok: false, error: "Attach your write-up as a PDF, DOC or DOCX file." };
+  const problem = (await checkWriteup(writeup)) ?? totalError([writeup]);
+  if (problem) return { ok: false, error: problem };
+  return send({ kind: "Guest post", reference: reference("GP"), replyTo: parsed.data.email, fields: parsed.data, files: [writeup] });
 }
