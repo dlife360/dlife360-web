@@ -12,13 +12,13 @@ export function Footer() {
             <address className="not-italic text-white/70">
               {site.city}, {site.region}, {site.country}
             </address>
-            <ul className="mt-1 flex flex-wrap gap-x-5 md:gap-x-6" aria-label="Social media">
+            <ul className="mt-2 flex flex-wrap gap-2" aria-label="Social media">
               {site.socials.map((s) => (
-                <li key={s.name} className="t-small flex min-h-11 items-center text-white/70">
+                <li key={s.name}>
                   {s.url ? (
-                    <a href={s.url} rel="noopener noreferrer" target="_blank" className="flex min-h-11 items-center hover:text-white">{s.name}</a>
+                    <a href={s.url} rel="noopener noreferrer" target="_blank" className="t-small flex min-h-11 items-center rounded-full border border-white/20 px-4 text-white/80 hover:border-white/50 hover:text-white">{s.name}</a>
                   ) : (
-                    s.name
+                    <span className="t-small flex min-h-11 items-center rounded-full border border-white/15 px-4 text-white/60">{s.name}</span>
                   )}
                 </li>
               ))}
