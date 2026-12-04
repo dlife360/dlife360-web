@@ -1,69 +1,193 @@
-import Image from "next/image";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowRight, Columns2, FileText, Mail, MailOpen, MapPin, Sparkles, UserCheck, Wallet } from "lucide-react";
+import { AgencyCard } from "@/components/AgencyCard";
+import { CategoryPills } from "@/components/home/CategoryPills";
+import { SwipeRow } from "@/components/SwipeRow";
+import { NewsSection } from "@/components/home/NewsSection";
+import { ProblemSolution } from "@/components/home/ProblemSolution";
+import { RotatingPill } from "@/components/home/RotatingPill";
+import { Process } from "@/components/Process";
+import { Art } from "@/components/ui/Art";
+import { ButtonLink } from "@/components/ui/Button";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import { HomeCta } from "@/components/HomeCta";
+import { agencies, initials, place } from "@/content/agencies";
+import { heroPoints, problems } from "@/content/home";
+import { authors, formatDate, posts, postTabs } from "@/content/posts";
+import { site } from "@/content/site";
+import { media } from "@/lib/media";
+import { pageMeta } from "@/lib/seo";
+
+export const metadata: Metadata = pageMeta({ title: site.title, description: site.description, path: "/", absoluteTitle: true });
+
+const pointIcons = { FileText, Sparkles, MailOpen };
+
+/**
+ * Icon list, one line per point, always left-aligned so the icons line up.
+ * `centered` centres the list as a block below desktop (used under the centred hero heading).
+ */
+function Points({ items, centered }: { items: { Icon: typeof Mail; text: string }[]; centered?: boolean }) {
+  return (
+    <ul className={`flex max-w-full flex-col gap-3 text-left lg:mx-0 lg:gap-2 ${centered ? "mx-auto w-fit" : "w-full"}`}>
+      {items.map(({ Icon, text }) => (
+        <li key={text} className="t-point flex items-center gap-2 md:gap-3">
+          <Icon className="size-4 shrink-0 md:size-5" aria-hidden />
+          <span className="min-[360px]:whitespace-nowrap">{text}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function Hero() {
+  return (
+    <section className="py-8 md:py-16">
+      <div className="wrap grid items-center gap-8 lg:grid-cols-[1fr_440px] xl:grid-cols-[1fr_520px]">
+        <div className="flex flex-col items-center gap-6 text-center lg:items-start lg:gap-8 lg:text-left">
+          <h1 className="t-display">
+            <span className="whitespace-nowrap">Discover Kerala&apos;s</span>
+            <span className="mt-2 flex items-center justify-center gap-2 whitespace-nowrap md:gap-3 lg:justify-start">
+              <RotatingPill />
+              agencies
+            </span>
+          </h1>
+          <Points centered items={heroPoints.map((p) => ({ Icon: pointIcons[p.icon], text: p.text }))} />
+          <div className="flex w-full flex-col gap-3 md:w-auto md:flex-row">
+            <ButtonLink href="/get-matched">Find your agency match</ButtonLink>
+            <ButtonLink href="/agencies" variant="secondary" arrow>Browse agencies</ButtonLink>
+          </div>
+        </div>
+
+        {/* Illustration with two floating cards, laid out on a 520px square and scaled to fit. */}
+        <div className="@container mx-auto w-full max-w-[520px]">
+          <div className="relative aspect-[520/500] w-full">
+            <div className="absolute left-0 top-0 w-[520px] origin-top-left [scale:calc(100cqw/520px)]">
+              <div aria-hidden className="absolute left-[130px] top-[217px] size-[300px] rounded-full bg-purple/20 blur-[70px]" />
+              <div className="absolute left-0 top-0 w-[484px]">
+                <Art media={media("hero-desk")} priority sizes="(min-width: 1024px) 484px, 90vw" />
+              </div>
+              <div className="absolute left-0 top-[99px] flex w-[250px] flex-col gap-3 rounded-[20px] border border-line bg-white px-4 py-4 shadow-card lg:-left-[56px]">
+                <p className="flex items-center justify-between font-semibold">
+                  Performance brief
+                  <span className="rounded-full bg-purple-10 px-2 py-0.5 text-[13px] font-medium text-purple">Matched</span>
+                </p>
+                <p className="flex gap-3 text-[13px]"><span>₹1–3L / month</span><span>1–3 months</span></p>
+              </div>
+              <div className="absolute left-[144px] top-[242px] flex w-[360px] flex-col gap-4 rounded-3xl border-[1.5px] border-white bg-white/80 px-6 py-4 shadow-[0_12px_32px_rgb(26_26_46/0.08),0_1px_2px_rgb(26_26_46/0.04)] backdrop-blur-md">
+                <div className="border-b-2 border-dark pb-3">
+                  <p className="text-[20px] font-semibold leading-7">Performance marketing</p>
+                  <p className="text-[13px]">We&apos;ve matched you with 2 agencies</p>
+                </div>
+                {agencies.slice(0, 2).map((a) => (
+                  <div key={a.slug} className="flex items-center gap-3">
+                    <span aria-hidden className="flex size-11 items-center justify-center rounded-full bg-dark text-[13px] font-semibold text-white">{initials(a.name)}</span>
+                    <p className="leading-6">
+                      <span className="block font-semibold">{a.name}</span>
+                      <span className="block text-[13px]">{place(a)}</span>
+                    </p>
+                  </div>
+                ))}
+                <p className="flex items-center justify-end gap-1 text-[13px]">Compare both <ArrowRight className="size-4" aria-hidden /></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const paths = [
+  {
+    title: "Self-serve path", href: "/agencies", cta: "Browse agencies", art: "path-self-serve" as const, recommended: false,
+    points: [
+      { Icon: MapPin, text: "Filter by Kerala's 14 districts" },
+      { Icon: Columns2, text: "Compare portfolios and team sizes" },
+      { Icon: Wallet, text: "See minimum budgets upfront" },
+    ],
+  },
+  {
+    title: "Guided concierge path", href: "/get-matched", cta: "Submit your requirement", art: "path-guided" as const, recommended: true,
+    points: [
+      { Icon: FileText, text: "Share your brief, timeline and budget" },
+      { Icon: UserCheck, text: "The DLife 360 team completes the assessment" },
+      { Icon: MailOpen, text: "Receive two handpicked agencies in 5 days" },
+    ],
+  },
+];
 
 export default function Home() {
+  const featured = agencies.filter((a) => a.featured);
+  const news = posts
+    .map((p) => ({
+      slug: p.slug, title: p.title, category: p.category, label: p.label ?? p.category, lead: Boolean(p.homeLead),
+      author: authors[p.author].name, meta: [formatDate(p.date), `${p.minutes} min read`],
+      art: p.image ? media(p.image) : null, gradient: p.gradient,
+    }));
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <>
+      <Hero />
+
+      <section className="section bg-grey">
+        <div className="wrap flex flex-col gap-(--header-gap)">
+          <div className="flex flex-col items-center gap-2 text-center lg:flex-row lg:justify-between lg:text-left">
+            <h2 className="t-section">Vetted partners</h2>
+            <Link href="/agencies" className="t-lead inline-flex min-h-11 items-center gap-1 font-medium text-blue">
+              View all agencies ({agencies.length}) <ArrowRight className="size-4" aria-hidden />
+            </Link>
+          </div>
+          <SwipeRow label="Vetted partners" className="flex flex-col gap-2">
+            {featured.map((a) => <li key={a.slug}><AgencyCard agency={a} /></li>)}
+          </SwipeRow>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      <section className="section">
+        <div className="wrap flex flex-col gap-(--header-gap) lg:gap-16">
+          <SectionHeading title="Hiring an agency shouldn't be a gamble" intro="Brands and agencies in Kerala keep missing each other. DLife 360 is a system built to match both." />
+          <ProblemSolution items={problems.map((p) => ({ ...p, art: media(p.art) }))} />
         </div>
-      </main>
-    </div>
+      </section>
+
+      <Process />
+
+      <section className="section">
+        <div className="wrap flex flex-col gap-(--header-gap)">
+          <SectionHeading title="16 specialized agency categories" intro="From growth performance marketing to high-craft visual production, explore partners sorted by core service discipline." />
+          <CategoryPills />
+        </div>
+      </section>
+
+      <section className="section bg-grey">
+        <div className="wrap flex flex-col gap-(--header-gap) lg:gap-10">
+          <h2 className="t-section text-center">How would you like to discover your next agency?</h2>
+          <div className="grid items-center gap-(--card-gap) lg:grid-cols-2 lg:gap-8">
+            {paths.map((p) => (
+              <article key={p.title} className={`relative flex flex-col items-start gap-6 rounded-(--panel-radius) bg-white p-(--card-pad) lg:px-12 lg:pb-8 max-md:!px-3 min-[375px]:max-md:!px-4 ${p.recommended ? "shadow-lift lg:pt-[72px]" : "border border-line lg:pt-12"}`}>
+                {p.recommended && (
+                  <p className="rounded-full bg-purple-10 px-3 py-1.5 text-[14px] font-medium text-purple lg:absolute lg:right-11 lg:top-5">Recommended</p>
+                )}
+                <h3 className="t-h2">{p.title}</h3>
+                <Points items={p.points} />
+                <div className="flex w-full items-end justify-center gap-4 lg:justify-between">
+                  <ButtonLink href={p.href} arrow>{p.cta}</ButtonLink>
+                  <div className="hidden w-[100px] shrink-0 md:block"><Art media={media(p.art)} sizes="110px" className="w-full" /></div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="wrap">
+          <NewsSection title="Trending brand news" tabs={postTabs} items={news} />
+        </div>
+      </section>
+
+      <HomeCta />
+    </>
   );
 }

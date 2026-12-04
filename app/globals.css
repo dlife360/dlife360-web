@@ -1,26 +1,229 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-dark: #1a1a2e;
+  --color-muted: rgb(26 26 46 / 0.7);
+  --color-line: rgb(26 26 46 / 0.1);
+  --color-wash: rgb(26 26 46 / 0.06);
+  --color-purple: #7b2ff7;
+  --color-purple-10: rgb(123 47 247 / 0.1);
+  --color-purple-25: rgb(123 47 247 / 0.25);
+  --color-blue: #3563e9;
+  --color-blue-12: rgb(53 99 233 / 0.12);
+  --color-blue-ink: #2449b8; /* readable blue text on tinted backgrounds */
+  --color-pink: #d63af9;
+  --color-pink-10: rgb(214 58 249 / 0.1);
+  --color-grey: #f4f4f7;
+  --color-danger: #c22b45;
+
+  --shadow-card: 0 1px 2px rgb(26 26 46 / 0.04), 0 8px 24px -4px rgb(26 26 46 / 0.06);
+  --shadow-lift: 0 28px 56px -12px rgb(26 26 46 / 0.16), 0 6px 12px -2px rgb(26 26 46 / 0.08), 0 0 0 1px rgb(26 26 46 / 0.1);
+}
+
+@theme static {
+  --color-logo-icon: var(--color-blue); /* logo icon colour: the one token to change to try other options */
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
+/* Responsive tokens, from the Figma "Responsive" collection: mobile, tablet, desktop. */
+:root {
+  --page-margin: 20px;
+  --section-y: 64px;
+  --header-gap: 32px;
+  --card-pad: 20px;
+  --card-gap: 12px;
+  --card-radius: 20px;
+  --panel-radius: 20px;
+  --nav-h: 64px;
+}
+@media (min-width: 48rem) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --page-margin: 40px;
+    --section-y: 80px;
+    --header-gap: 40px;
+    --card-pad: 24px;
+    --card-gap: 16px;
+    --panel-radius: 24px;
+    --nav-h: 72px;
+  }
+}
+@media (min-width: 64rem) {
+  :root {
+    --section-y: 96px;
+    --header-gap: 48px;
+    --card-pad: 32px;
+    --card-gap: 24px;
+    --card-radius: 24px;
+    --panel-radius: 32px;
+    --nav-h: 80px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  html {
+    scroll-padding-top: calc(var(--nav-h) + 16px);
+    scroll-behavior: smooth;
+  }
+  body {
+    color: var(--color-dark);
+    background: #fff;
+    letter-spacing: -0.03em;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  @media (min-width: 64rem) {
+    body {
+      font-size: 16px;
+    }
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-purple);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: calc(1200px + 2 * var(--page-margin));
+    margin-inline: auto;
+    padding-inline: var(--page-margin);
+  }
+  .section {
+    padding-block: var(--section-y);
+  }
+
+  /* Type scale: mobile, tablet (768), desktop (1024) */
+  .t-display { font-size: clamp(25px, 7.8vw, 34px); line-height: 1.18; font-weight: 600; letter-spacing: -0.05em; text-wrap: balance; }
+  .t-h1 { font-size: 28px; line-height: 1.2; font-weight: 600; letter-spacing: -0.045em; }
+  .t-section { font-size: clamp(25px, 7.4vw, 28px); line-height: 1.2; font-weight: 600; letter-spacing: -0.05em; text-wrap: balance; }
+  .t-h2 { font-size: 22px; line-height: 1.25; font-weight: 600; letter-spacing: -0.045em; text-wrap: balance; }
+  .t-h3 { font-size: 18px; line-height: 1.35; font-weight: 500; letter-spacing: -0.035em; }
+  .t-h4 { font-size: 17px; line-height: 1.4; font-weight: 500; letter-spacing: -0.03em; }
+  .t-lead { font-size: 16px; line-height: 1.55; }
+  .t-small { font-size: 13px; line-height: 1.45; }
+  /* Single-line list points: scales with the screen so each stays on one line. */
+  .t-point { font-size: clamp(13px, 3.55vw, 16px); line-height: 1.5; }
+
+  @media (min-width: 48rem) {
+    .t-display { font-size: 44px; line-height: 1.14; }
+    .t-h1 { font-size: 34px; }
+    .t-section { font-size: 34px; }
+    .t-h2 { font-size: 28px; }
+    .t-h3 { font-size: 20px; }
+    .t-h4 { font-size: 18px; }
+    .t-lead { font-size: 17px; }
+    .t-small { font-size: 14px; }
+    .t-point { font-size: 17px; }
+  }
+  @media (min-width: 64rem) {
+    .t-display { font-size: 56px; line-height: 64px; letter-spacing: -0.06em; }
+    .t-h1 { font-size: 40px; line-height: 48px; letter-spacing: -0.0525em; }
+    .t-section { font-size: 56px; line-height: 64px; letter-spacing: -0.06em; }
+    .t-h2 { font-size: 40px; line-height: 48px; letter-spacing: -0.0525em; }
+    .t-h3 { font-size: 24px; line-height: 32px; letter-spacing: -0.0375em; }
+    .t-h4 { font-size: 20px; line-height: 28px; }
+    .t-lead { font-size: 18px; line-height: 28px; }
+    .t-point { font-size: 18px; line-height: 28px; }
+  }
+
+  /* Sideways swipe row on mobile (next card peeks), grid from tablet up. */
+  .swipe {
+    position: relative; /* keeps visually hidden text inside the scroll area */
+    display: flex;
+    gap: var(--card-gap);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    margin-inline: calc(-1 * var(--page-margin));
+    padding: 4px var(--page-margin) 20px;
+    scroll-padding-inline: var(--page-margin);
+    scrollbar-width: none;
+  }
+  .swipe > * {
+    flex: 0 0 min(296px, 82vw);
+    scroll-snap-align: start;
+  }
+  @media (min-width: 48rem) {
+    .swipe {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      overflow: visible;
+      margin-inline: 0;
+      padding: 0;
+    }
+    .swipe > * { flex: none; }
+  }
+  @media (min-width: 64rem) {
+    .swipe { grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); }
+  }
+
+  /* Three cards or fewer: stacked on phones, two per row on tablet, one row on desktop. */
+  .stack {
+    display: grid;
+    gap: var(--card-gap);
+    grid-template-columns: minmax(0, 1fr);
+  }
+  @media (min-width: 48rem) {
+    .stack { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .stack > :last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+      justify-self: center;
+      width: calc(50% - var(--card-gap) / 2);
+    }
+  }
+  @media (min-width: 64rem) {
+    .stack { grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); }
+    .stack > :last-child:nth-child(odd) { grid-column: auto; justify-self: stretch; width: auto; }
+  }
+
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+}
+
+/* Narrow desktop: a smaller display size keeps "pill + agencies" on one line. */
+@media (min-width: 64rem) and (max-width: 79.99rem) {
+  .t-display { font-size: 46px; line-height: 56px; }
+}
+
+/* Rotating hero pill: three words, 2s each. */
+@keyframes roll {
+  0%, 27% { transform: translateY(0); opacity: 1; }
+  33.33%, 93.9% { transform: translateY(-110%); opacity: 0; }
+  94% { transform: translateY(110%); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+.roll { animation: roll 6s cubic-bezier(0.2, 0.8, 0.2, 1) infinite; }
+@keyframes pill-tone {
+  0%, 27% { color: #7b2ff7; background: rgb(123 47 247 / 0.1); border-color: rgb(123 47 247 / 0.25); }
+  33.33%, 60% { color: #b620db; background: rgb(214 58 249 / 0.1); border-color: rgb(214 58 249 / 0.25); }
+  66.66%, 93% { color: #3563e9; background: rgb(53 99 233 / 0.12); border-color: rgb(53 99 233 / 0.25); }
+  100% { color: #7b2ff7; background: rgb(123 47 247 / 0.1); border-color: rgb(123 47 247 / 0.25); }
+}
+.pill-tone { animation: pill-tone 6s linear infinite; }
+
+@keyframes ripple {
+  0% { transform: scale(1); opacity: 0.5; }
+  100% { transform: scale(1.9); opacity: 0; }
+}
+.ripple { animation: ripple 1.8s ease-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .roll { animation: none; opacity: 0; }
+  .roll:first-child { opacity: 1; }
+  .pill-tone, .ripple { animation: none; }
+  .ripple { opacity: 0; }
+}
+
+/* About: loose chips in the "without" column drift gently. */
+@keyframes drift {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 6px -4px; }
+}
+.drift { animation: drift 4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .drift { animation: none; }
 }

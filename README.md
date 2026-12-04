@@ -1,36 +1,46 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# DLife 360 website
 
-## Getting Started
-
-First, run the development server:
+Next.js (App Router, TypeScript), Tailwind CSS. Content lives in `/content`, shaped so a CMS can replace it later.
 
 ```bash
+npm install
+```
+```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- Missing artwork: see `MISSING-IMAGES.md`.
+- Placeholder copy and open questions: see `PLACEHOLDERS.md`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Deploy
+Push to GitHub, import the repository in Vercel, and add the variables from `.env.example`.
+Turn on Web Analytics in the Vercel project.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Form delivery
+Set `FORM_DELIVERY` to `resend` or `sheet`. Without it, production submissions show an error that asks people to email;
+local development validates the form and sends nothing. Nothing is stored in the site.
 
-## Learn More
+**Uploads:** each file is limited as designed (logo 2 MB, PDFs 10 MB), but Vercel rejects requests over 4.5 MB, so the
+combined limit is 4 MB. Full 10 MB case studies need direct-to-storage uploads (for example a private Vercel Blob store).
 
-To learn more about Next.js, take a look at the following resources:
+### Google Sheet option
+In the sheet, open Extensions → Apps Script, paste this, add a script property `SECRET`, then deploy as a web app
+(run as you, access: anyone). Use the web app URL as `GOOGLE_SHEET_WEBHOOK_URL`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```js
+function doPost(e) {
+  const data = JSON.parse(e.postData.contents);
+  const secret = PropertiesService.getScriptProperties().getProperty("SECRET");
+  if (!secret || data.secret !== secret) return reply(false);
+  const book = SpreadsheetApp.getActiveSpreadsheet();
+  const sheet = book.getSheetByName(data.kind) || book.insertSheet(data.kind);
+  const keys = Object.keys(data.fields);
+  if (sheet.getLastRow() === 0) sheet.appendRow(["Received", "Reference", ...keys, "Files"]);
+  const links = (data.files || []).map((f) =>
+    DriveApp.createFile(Utilities.newBlob(Utilities.base64Decode(f.content), null, data.reference + "-" + f.filename)).getUrl());
+  const safe = (v) => (/^[=+\-@]/.test(v) ? "'" + v : v); // stop cells being read as formulas
+  sheet.appendRow([new Date(), data.reference, ...keys.map((k) => safe(data.fields[k])), links.join("\n")]);
+  return reply(true);
+}
+const reply = (ok) => ContentService.createTextOutput(JSON.stringify({ ok })).setMimeType(ContentService.MimeType.JSON);
+```

@@ -1,0 +1,79 @@
+import Link from "next/link";
+import { ArrowRight, ArrowUpRight, MapPin } from "lucide-react";
+import { allTags, initials, place, type Agency, type Tier } from "@/content/agencies";
+import { TagList } from "./TagList";
+
+const tierStyle: Record<Tier, string> = {
+  Recommended: "bg-pink-10 text-[#a812cc] border-pink/25",
+  Verified: "bg-[#e6f6ec] text-[#176f3d] border-[#176f3d]/20",
+  Reviewed: "bg-blue-12 text-[#2449b8] border-blue/20",
+  Listed: "bg-wash text-muted border-line",
+};
+
+export function TierBadge({ tier }: { tier: Tier }) {
+  return (
+    <span className={`inline-flex shrink-0 items-center rounded-full border px-2.5 py-0.5 whitespace-nowrap text-[13px] font-medium leading-5 tracking-[-0.01em] ${tierStyle[tier]}`}>
+      {tier}
+    </span>
+  );
+}
+
+export function AgencyCard({ agency, headingLevel: Heading = "h3" }: { agency: Agency; headingLevel?: "h2" | "h3" }) {
+  const avatar = (
+    <span aria-hidden className="flex size-13 shrink-0 items-center justify-center rounded-full bg-blue-12 text-[18px] font-semibold text-blue-ink">
+      {initials(agency.name)}
+    </span>
+  );
+  return (
+    <article className="flex h-full flex-col gap-5 rounded-(--card-radius) bg-white p-5 shadow-card lg:gap-6 lg:p-6">
+      {/* Centred on phones; avatar beside the name from tablet up. */}
+      <div className="flex flex-col items-center gap-3 text-center md:flex-row md:gap-4 md:text-left">
+        {avatar}
+        <div className="flex min-w-0 flex-col items-center gap-1.5 md:flex-1 md:items-stretch md:gap-1">
+          <Heading className="t-h4">{agency.name}</Heading>
+          <div className="flex flex-col items-center gap-2 md:items-start md:gap-1.5">
+            <p className="flex items-center gap-1 text-[13px] text-muted">
+              <MapPin className="size-3.5 shrink-0" aria-hidden />
+              {place(agency)}
+            </p>
+            <TierBadge tier={agency.tier} />
+          </div>
+        </div>
+      </div>
+      <div className="flex flex-1 flex-col gap-3 rounded-2xl bg-grey p-4 text-center md:text-left">
+        <p className="text-muted lg:min-h-[72px]">{agency.summary}</p>
+        <hr className="border-line" />
+        <TagList tags={allTags(agency)} className="justify-center md:justify-start" />
+      </div>
+      <Link
+        href={`/agencies/${agency.slug}`}
+        className="inline-flex whitespace-nowrap min-h-12 items-center justify-center gap-2 rounded-full bg-blue px-6 text-[16px] font-medium text-white transition hover:scale-[1.03]"
+      >
+        View profile <span className="sr-only">of {agency.name}</span>
+        <ArrowRight className="size-4" aria-hidden />
+      </Link>
+    </article>
+  );
+}
+
+export function AgencyMiniCard({ agency }: { agency: Agency }) {
+  return (
+    <article className="relative flex h-full flex-col gap-3 rounded-(--card-radius) bg-white p-5 text-center shadow-card transition hover:shadow-lift lg:text-left">
+      <div className="flex items-center justify-between">
+        <span aria-hidden className="flex size-11 items-center justify-center rounded-full bg-blue-12 font-semibold text-blue-ink">{agency.name[0]}</span>
+        <span aria-hidden className="flex size-10 items-center justify-center rounded-full bg-grey"><ArrowUpRight className="size-4" /></span>
+      </div>
+      <h3 className="t-h4">
+        <Link href={`/agencies/${agency.slug}`} className="after:absolute after:inset-0">{agency.name}</Link>
+      </h3>
+      <p className="t-small flex items-center justify-center gap-2 text-muted lg:justify-start">
+        <MapPin className="size-3.5" aria-hidden /> {agency.city}
+        <span className="text-purple">• {agency.tier}</span>
+      </p>
+      <p className="flex-1 text-muted">{agency.summary}</p>
+      <p className="t-small border-t border-line pt-3 font-medium">
+        {allTags(agency).slice(0, 3).join(" · ")}{allTags(agency).length > 3 && ` · +${allTags(agency).length - 3}`}
+      </p>
+    </article>
+  );
+}
