@@ -99,12 +99,12 @@ export default async function AgencyPage({ params }: PageProps<"/agencies/[slug]
       <header className="bg-grey pb-8 pt-2 lg:pb-10">
         <div className="wrap flex flex-col gap-4">
           <nav aria-label="Breadcrumb">
-            <ol className="t-small flex flex-wrap items-center gap-x-2 text-muted">
-              <li><Link href="/" className="inline-flex min-h-11 items-center">Home</Link></li>
-              <li aria-hidden>/</li>
-              <li><Link href="/agencies" className="inline-flex min-h-11 items-center">Browse agencies</Link></li>
-              <li aria-hidden>/</li>
-              <li aria-current="page" className="text-dark">{agency.name}</li>
+            <ol className="t-small flex flex-nowrap items-center gap-x-2 text-muted">
+              <li className="shrink-0"><Link href="/" className="inline-flex min-h-11 items-center">Home</Link></li>
+              <li aria-hidden className="shrink-0">/</li>
+              <li className="shrink-0"><Link href="/agencies" className="inline-flex min-h-11 items-center">Browse agencies</Link></li>
+              <li aria-hidden className="shrink-0">/</li>
+              <li aria-current="page" className="min-w-0 truncate text-dark">{agency.name}</li>
             </ol>
           </nav>
           <div className="flex flex-col gap-4 md:flex-row md:items-center md:gap-6">
@@ -268,9 +268,9 @@ export default async function AgencyPage({ params }: PageProps<"/agencies/[slug]
       </section>
 
       {/* Mobile contact bar: sticks to the bottom while this page is in view. */}
-      <div className="sticky bottom-0 z-30 flex gap-3 border-t border-line bg-white p-3 md:hidden">
-        <Link href={`/get-matched?agency=${agency.slug}`} className="flex min-h-12 flex-1 items-center justify-center whitespace-nowrap rounded-full bg-dark px-5 py-3 text-[15px] font-medium leading-6 text-white">Request a proposal</Link>
-        <Link href="/get-matched" className="flex min-h-12 shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-grey px-5 py-3 text-[15px] font-medium leading-6">Get matched</Link>
+      <div className="sticky bottom-0 z-30 grid grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] gap-2 border-t border-line bg-white p-3 md:hidden">
+        <Link href={`/get-matched?agency=${agency.slug}`} className="flex min-h-12 items-center justify-center whitespace-nowrap rounded-full bg-dark px-3 py-3 text-[clamp(13px,3.9vw,15px)] font-medium leading-6 text-white">Request a proposal</Link>
+        <Link href="/get-matched" className="flex min-h-12 items-center justify-center whitespace-nowrap rounded-full bg-grey px-3 py-3 text-[clamp(13px,3.9vw,15px)] font-medium leading-6">Get matched</Link>
       </div>
     </>
   );
