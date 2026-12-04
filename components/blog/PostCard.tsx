@@ -20,17 +20,17 @@ export function PostCard({ post, compact }: { post: CardPost; compact?: boolean 
           <Link href={`/blog/${post.slug}`} className="after:absolute after:-inset-[200px]">{post.title}</Link>
         </h3>
       </div>
-      <div className="flex items-center justify-center gap-2.5 px-1 lg:justify-start">
+      <div className="flex items-center gap-3 px-1">
         <Avatar name={author.name} size="sm" />
-        <p className="t-small flex min-w-0 flex-col leading-5">
-          {!compact && <span className="font-medium">{author.name}</span>}
-          <span className="flex items-center gap-3 text-muted">
-            <span className="flex items-center gap-1"><Calendar className="size-3.5" aria-hidden /><time dateTime={post.date}>{formatDate(post.date)}</time></span>
-            <span className="flex items-center gap-1"><Clock className="size-3.5" aria-hidden />{post.minutes} min{!compact && " read"}</span>
+        <div className="t-small flex min-w-0 flex-col gap-0.5 leading-5">
+          <span className="truncate font-medium">{author.name}</span>
+          <span className="flex flex-wrap items-center gap-x-3 text-muted">
+            <span className="flex items-center gap-1"><Calendar className="size-3.5 shrink-0" aria-hidden /><time dateTime={post.date}>{formatDate(post.date)}</time></span>
+            <span className="flex items-center gap-1"><Clock className="size-3.5 shrink-0" aria-hidden />{post.minutes} min read</span>
           </span>
-        </p>
+        </div>
       </div>
-      {!compact && <p className="t-small line-clamp-2 flex-1 px-1 text-center text-muted lg:text-left">{post.excerpt}</p>}
+      {!compact && <p className="t-small line-clamp-2 flex-1 px-1 text-left text-muted">{post.excerpt}</p>}
       <div className="t-small mt-auto flex items-center justify-between px-1 text-muted">
         <span>{post.category}</span>
         <span className="flex items-center">

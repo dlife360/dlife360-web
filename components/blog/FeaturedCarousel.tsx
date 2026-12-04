@@ -27,18 +27,10 @@ export function FeaturedCarousel({ posts }: { posts: CardPost[] }) {
           </article>
         ))}
       </div>
-      <div className="mt-4 flex items-center justify-between">
-        <div className="flex">
-          {posts.map((p, i) => (
-            <button key={p.slug} type="button" aria-label={`Show story ${i + 1}`} aria-current={i === index} onClick={() => go(i)} className="flex h-11 min-w-6 items-center justify-center px-1">
-              <span className={`h-1.5 rounded-full transition-all ${i === index ? "w-5 bg-purple" : "w-1.5 bg-dark/25"}`} />
-            </button>
-          ))}
-        </div>
-        <div className="flex gap-2">
-          <button type="button" aria-label="Previous story" onClick={() => go(index - 1)} className={`${arrow} bg-purple-10 text-purple`}><ArrowLeft className="size-4" aria-hidden /></button>
-          <button type="button" aria-label="Next story" onClick={() => go(index + 1)} className={`${arrow} bg-purple text-white`}><ArrowRight className="size-4" aria-hidden /></button>
-        </div>
+      <div className="mt-4 flex items-center justify-center gap-4 lg:justify-start">
+        <button type="button" aria-label="Previous story" onClick={() => go(index - 1)} className={`${arrow} bg-purple-10 text-purple`}><ArrowLeft className="size-4" aria-hidden /></button>
+        <p className="min-w-14 text-center font-medium tabular-nums" aria-live="polite" aria-label={`Story ${index + 1} of ${posts.length}`}><span aria-hidden>{index + 1} / {posts.length}</span></p>
+        <button type="button" aria-label="Next story" onClick={() => go(index + 1)} className={`${arrow} bg-purple text-white`}><ArrowRight className="size-4" aria-hidden /></button>
       </div>
     </div>
   );
