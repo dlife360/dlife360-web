@@ -8,7 +8,7 @@ const LIVE = 0; // index of the milestone that is live today
 
 function Dot({ i, active }: { i: number; active: boolean }) {
   return (
-    <span className={`flex size-12 shrink-0 items-center justify-center rounded-full font-semibold ${i <= LIVE || active ? "bg-purple text-white" : "border border-line bg-grey"}`}>
+    <span className={`flex size-12 shrink-0 aspect-square items-center justify-center rounded-full font-semibold ${i <= LIVE || active ? "bg-purple text-white" : "border border-line bg-grey"}`}>
       {i <= LIVE ? <Check className="size-5" aria-hidden /> : i + 1}
     </span>
   );

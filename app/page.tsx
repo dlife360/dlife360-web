@@ -11,8 +11,9 @@ import { Process } from "@/components/Process";
 import { Art } from "@/components/ui/Art";
 import { ButtonLink } from "@/components/ui/Button";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { Avatar } from "@/components/ui/Avatar";
 import { HomeCta } from "@/components/HomeCta";
-import { agencies, initials, place } from "@/content/agencies";
+import { agencies, place } from "@/content/agencies";
 import { heroPoints, problems } from "@/content/home";
 import { authors, formatDate, posts, postTabs } from "@/content/posts";
 import { site } from "@/content/site";
@@ -81,7 +82,7 @@ function Hero() {
                 </div>
                 {agencies.slice(0, 2).map((a) => (
                   <div key={a.slug} className="flex items-center gap-3">
-                    <span aria-hidden className="flex size-11 items-center justify-center rounded-full bg-dark text-[13px] font-semibold text-white">{initials(a.name)}</span>
+                    <Avatar name={a.name} size="sm" className="!size-11" />
                     <p className="leading-6">
                       <span className="block font-semibold">{a.name}</span>
                       <span className="block text-[13px]">{place(a)}</span>
@@ -165,11 +166,11 @@ export default function Home() {
           <h2 className="t-section text-center">How would you like to discover your next agency?</h2>
           <div className="grid items-center gap-(--card-gap) lg:grid-cols-2 lg:gap-8">
             {paths.map((p) => (
-              <article key={p.title} className={`relative flex flex-col items-start gap-6 rounded-(--panel-radius) bg-white p-(--card-pad) lg:px-12 lg:pb-8 max-md:!px-3 min-[375px]:max-md:!px-4 ${p.recommended ? "shadow-lift lg:pt-[72px]" : "border border-line lg:pt-12"}`}>
+              <article key={p.title} className={`relative flex flex-col items-start gap-6 rounded-(--panel-radius) bg-white p-(--card-pad) lg:px-12 lg:pb-8 ${p.recommended ? "shadow-lift lg:pt-[72px]" : "border border-line lg:pt-12"}`}>
                 {p.recommended && (
                   <p className="rounded-full bg-purple-10 px-3 py-1.5 text-[14px] font-medium text-purple lg:absolute lg:right-11 lg:top-5">Recommended</p>
                 )}
-                <h3 className="t-h2">{p.title}</h3>
+                <h3 className="t-h2 w-full text-center lg:text-left">{p.title}</h3>
                 <Points items={p.points} />
                 <div className="flex w-full items-end justify-center gap-4 lg:justify-between">
                   <ButtonLink href={p.href} arrow>{p.cta}</ButtonLink>

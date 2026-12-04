@@ -76,7 +76,7 @@ export function DirectorySearch({ initial }: { initial: Filters }) {
         <label className="relative block">
           <span className="sr-only">Search agencies or keywords</span>
           <Search className="absolute left-4 top-1/2 size-4 -translate-y-1/2" aria-hidden />
-          <input type="search" name="q" value={f.q} onChange={(e) => set("q")(e.target.value)} placeholder="Search agencies or keywords" className={`${control} pl-11`} />
+          <input type="search" name="q" value={f.q} onChange={(e) => set("q")(e.target.value)} placeholder="Search agencies" className={`${control} pl-11`} />
         </label>
 
         <div className="hidden gap-3 md:grid md:grid-cols-[1fr_1fr_auto]">

@@ -40,21 +40,16 @@ export function SwipeRow({ children, label, as: Tag = "ul", className = "", list
         {children}
       </Tag>
       {slider && (
-        <div className="flex items-center justify-between gap-3 md:hidden">
-          <div className="flex gap-1.5" aria-hidden>
-            {Array.from({ length: count }, (_, i) => (
-              <span key={i} className={`h-1.5 rounded-full transition-all ${i === index ? "w-5 bg-purple" : dark ? "w-1.5 bg-white/30" : "w-1.5 bg-dark/20"}`} />
-            ))}
-          </div>
-          <p className="sr-only" aria-live="polite">{`Card ${index + 1} of ${count}`}</p>
-          <div className="flex gap-2">
-            <button type="button" aria-label="Previous card" disabled={index === 0} onClick={() => go(index - 1)} className={`${arrow} border ${dark ? "border-white/25 text-white" : "border-line bg-white"}`}>
-              <ArrowLeft className="size-4" aria-hidden />
-            </button>
-            <button type="button" aria-label="Next card" disabled={index === count - 1} onClick={() => go(index + 1)} className={`${arrow} ${dark ? "bg-white text-dark" : "bg-dark text-white"}`}>
-              <ArrowRight className="size-4" aria-hidden />
-            </button>
-          </div>
+        <div className="flex items-center justify-center gap-4 md:hidden">
+          <button type="button" aria-label="Previous card" disabled={index === 0} onClick={() => go(index - 1)} className={`${arrow} border ${dark ? "border-white/25 text-white" : "border-line bg-white"}`}>
+            <ArrowLeft className="size-4" aria-hidden />
+          </button>
+          <p className={`min-w-14 text-center font-medium tabular-nums ${dark ? "text-white" : ""}`} aria-live="polite" aria-label={`Card ${index + 1} of ${count}`}>
+            <span aria-hidden>{index + 1} / {count}</span>
+          </p>
+          <button type="button" aria-label="Next card" disabled={index === count - 1} onClick={() => go(index + 1)} className={`${arrow} ${dark ? "bg-white text-dark" : "bg-dark text-white"}`}>
+            <ArrowRight className="size-4" aria-hidden />
+          </button>
         </div>
       )}
     </div>

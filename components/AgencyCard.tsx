@@ -1,6 +1,7 @@
 import Link from "next/link";
+import { Avatar } from "@/components/ui/Avatar";
 import { ArrowRight, ArrowUpRight, MapPin } from "lucide-react";
-import { allTags, initials, place, type Agency, type Tier } from "@/content/agencies";
+import { allTags, place, type Agency, type Tier } from "@/content/agencies";
 import { TagList } from "./TagList";
 
 const tierStyle: Record<Tier, string> = {
@@ -19,11 +20,7 @@ export function TierBadge({ tier }: { tier: Tier }) {
 }
 
 export function AgencyCard({ agency, headingLevel: Heading = "h3" }: { agency: Agency; headingLevel?: "h2" | "h3" }) {
-  const avatar = (
-    <span aria-hidden className="flex size-13 shrink-0 items-center justify-center rounded-full bg-blue-12 text-[18px] font-semibold text-blue-ink">
-      {initials(agency.name)}
-    </span>
-  );
+  const avatar = <Avatar name={agency.name} size="lg" />;
   return (
     <article className="flex h-full flex-col gap-5 rounded-(--card-radius) bg-white p-5 shadow-card lg:gap-6 lg:p-6">
       {/* Centred on phones; avatar beside the name from tablet up. */}
@@ -32,7 +29,7 @@ export function AgencyCard({ agency, headingLevel: Heading = "h3" }: { agency: A
         <div className="flex min-w-0 flex-col items-center gap-1.5 md:flex-1 md:items-stretch md:gap-1">
           <Heading className="t-h4">{agency.name}</Heading>
           <div className="flex flex-col items-center gap-2 md:items-start md:gap-1.5">
-            <p className="flex items-center gap-1 text-[13px] text-muted">
+            <p className="inline-flex items-center gap-1 rounded-full bg-purple-10 px-2.5 py-0.5 text-[13px] font-medium leading-5 text-purple">
               <MapPin className="size-3.5 shrink-0" aria-hidden />
               {place(agency)}
             </p>
@@ -60,20 +57,21 @@ export function AgencyMiniCard({ agency }: { agency: Agency }) {
   return (
     <article className="relative flex h-full flex-col gap-3 rounded-(--card-radius) bg-white p-5 text-center shadow-card transition hover:shadow-lift lg:text-left">
       <div className="flex items-center justify-between">
-        <span aria-hidden className="flex size-11 items-center justify-center rounded-full bg-blue-12 font-semibold text-blue-ink">{agency.name[0]}</span>
+        <Avatar name={agency.name} size="sm" />
         <span aria-hidden className="flex size-10 items-center justify-center rounded-full bg-grey"><ArrowUpRight className="size-4" /></span>
       </div>
       <h3 className="t-h4">
         <Link href={`/agencies/${agency.slug}`} className="after:absolute after:inset-0">{agency.name}</Link>
       </h3>
-      <p className="t-small flex items-center justify-center gap-2 text-muted lg:justify-start">
-        <MapPin className="size-3.5" aria-hidden /> {agency.city}
-        <span className="text-purple">• {agency.tier}</span>
-      </p>
+      <div className="flex flex-wrap items-center justify-center gap-2 lg:justify-start">
+        <p className="inline-flex items-center gap-1 rounded-full bg-purple-10 px-2.5 py-0.5 text-[13px] font-medium leading-5 text-purple"><MapPin className="size-3.5" aria-hidden />{agency.city}</p>
+        <TierBadge tier={agency.tier} />
+      </div>
       <p className="flex-1 text-muted">{agency.summary}</p>
-      <p className="t-small border-t border-line pt-3 font-medium">
-        {allTags(agency).slice(0, 3).join(" · ")}{allTags(agency).length > 3 && ` · +${allTags(agency).length - 3}`}
-      </p>
+      <ul aria-label="Services" className="flex flex-wrap justify-center gap-2 border-t border-line pt-3 lg:justify-start">
+        {allTags(agency).slice(0, 3).map((t) => <li key={t} className="whitespace-nowrap rounded-full bg-grey px-3 py-1 text-[13px] leading-5">{t}</li>)}
+        {allTags(agency).length > 3 && <li className="whitespace-nowrap rounded-full bg-purple-10 px-3 py-1 text-[13px] font-medium leading-5 text-purple">+{allTags(agency).length - 3}</li>}
+      </ul>
     </article>
   );
 }

@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import { ArtCard, Band, ClosingCta, Faq, PageHero, Points, Proof } from "@/components/marketing";
 import { CategoryPills } from "@/components/home/CategoryPills";
 import { SwipeRow } from "@/components/SwipeRow";
+import { Avatar } from "@/components/ui/Avatar";
+import { MetaList } from "@/components/ui/MetaList";
+import { Check, MapPin, Users } from "lucide-react";
 import { ButtonLink } from "@/components/ui/Button";
-import { initials } from "@/content/agencies";
 import { brandFaqs } from "@/content/faqs";
 import { site } from "@/content/site";
 import { media } from "@/lib/media";
@@ -67,12 +69,12 @@ export default function ForBrandsPage() {
           {matches.map((m) => (
             <article key={m.name} className="flex flex-col items-center gap-4 rounded-(--card-radius) border border-line p-(--card-pad) text-center lg:items-start lg:text-left">
               <div className="flex flex-col items-center gap-3 lg:flex-row lg:gap-3.5">
-                <span aria-hidden className="flex size-13 items-center justify-center rounded-full bg-purple-10 font-semibold text-purple">{initials(m.name)}</span>
-                <div><h3 className="t-h4">{m.name}</h3><p className="t-small text-muted">{m.meta}</p></div>
+                <Avatar name={m.name} size="lg" />
+                <div><h3 className="t-h4">{m.name}</h3><MetaList className="mt-1 justify-center lg:justify-start" items={m.meta.split(" · ").map((text, i) => ({ text, Icon: [MapPin, Users][i] ?? MapPin }))} /></div>
               </div>
               <p className="text-muted">{m.services}</p>
               <p className="t-small rounded-full bg-purple-10 px-3 py-1 font-medium text-purple">{m.fit}</p>
-              <p className="t-small text-muted">Verified · Recommended for budgets of ₹1L+</p>
+              <MetaList items={[{ Icon: Check, text: "Verified" }, { Icon: Check, text: "Recommended for budgets of ₹1L+" }]} />
             </article>
           ))}
         </div>

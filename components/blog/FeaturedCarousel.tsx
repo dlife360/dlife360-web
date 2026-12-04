@@ -19,7 +19,7 @@ export function FeaturedCarousel({ posts }: { posts: CardPost[] }) {
             <div className="relative mb-2 h-[150px] overflow-hidden rounded-2xl">
               <Cover art={p.art} gradient={p.gradient} sizes="(min-width: 1024px) 360px, 90vw" preload={i === 0} />
             </div>
-            <p className="t-small font-medium text-purple">Featured · {p.category}</p>
+            <p className="flex flex-wrap items-center justify-center gap-2 lg:justify-start"><span className="t-small rounded-full bg-purple px-2.5 py-0.5 font-medium text-white">Featured</span><span className="t-small rounded-full bg-purple-10 px-2.5 py-0.5 font-medium text-purple">{p.category}</span></p>
             <h2 className="t-h3 lg:text-[28px] lg:leading-9">
               <Link href={`/blog/${p.slug}`} className="after:absolute after:inset-0">{p.title}</Link>
             </h2>

@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Avatar } from "@/components/ui/Avatar";
 import { notFound } from "next/navigation";
-import { ArrowRight, ArrowUpRight, Building, Calendar, House, MapPin, Star, Stethoscope, Store, TrendingUp, Users } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Building, Calendar, House, MapPin, Sparkles, Star, Stethoscope, Store, TrendingUp, Users } from "lucide-react";
 import { AgencyMiniCard, TierBadge } from "@/components/AgencyCard";
 import { Art } from "@/components/ui/Art";
 import { SwipeRow } from "@/components/SwipeRow";
-import { agencies, getAgency, initials, place, type Agency } from "@/content/agencies";
-import { categoryName } from "@/content/categories";
+import { agencies, getAgency, place, type Agency } from "@/content/agencies";
+import { categories, categoryName } from "@/content/categories";
+import { categoryIcons } from "@/components/CategoryIcon";
 import { absolute, breadcrumbJsonLd, JsonLd } from "@/lib/jsonld";
 import { media } from "@/lib/media";
 import { pageMeta } from "@/lib/seo";
@@ -106,9 +108,9 @@ export default async function AgencyPage({ params }: PageProps<"/agencies/[slug]
             </ol>
           </nav>
           <div className="flex flex-col gap-4 md:flex-row md:items-center md:gap-6">
-            <span aria-hidden className="flex size-20 shrink-0 items-center justify-center rounded-3xl bg-purple-10 text-[28px] font-semibold text-purple">{initials(agency.name)}</span>
-            <div className="flex flex-col gap-1">
-              <div className="flex flex-wrap items-center gap-3">
+            <Avatar name={agency.name} size="xl" />
+            <div className="flex flex-col gap-2">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
                 <h1 className="t-h1">{agency.name}</h1>
                 <TierBadge tier={agency.tier} />
               </div>
@@ -122,8 +124,8 @@ export default async function AgencyPage({ params }: PageProps<"/agencies/[slug]
               <p className="t-lead text-muted">{p?.tagline ?? agency.summary}</p>
             </div>
           </div>
-          <ul className="t-small flex flex-wrap gap-x-6 gap-y-2">
-            <li className="flex items-center gap-2"><MapPin className="size-4" aria-hidden />{place(agency)}</li>
+          <ul className="t-small flex flex-wrap items-center gap-x-4 gap-y-2">
+            <li className="inline-flex items-center gap-2 rounded-full bg-purple-10 px-3 py-1 font-medium text-purple"><MapPin className="size-4" aria-hidden />{place(agency)}</li>
             {p && <li className="flex items-center gap-2"><Users className="size-4" aria-hidden />{p.teamSize}</li>}
             {p && <li className="flex items-center gap-2"><Calendar className="size-4" aria-hidden />Since {p.since}</li>}
           </ul>
@@ -142,25 +144,32 @@ export default async function AgencyPage({ params }: PageProps<"/agencies/[slug]
             <section id="about" className="flex flex-col gap-4 rounded-(--card-radius) bg-grey p-(--card-pad)">
               <h2 className="t-h2 lg:text-[32px] lg:leading-10">About {agency.name}</h2>
               <p className="text-muted">{p?.about ?? agency.about ?? agency.summary}</p>
-              <dl className="grid grid-cols-2 gap-x-4 gap-y-5 border-t border-line pt-6 md:grid-cols-3">
-                {facts.map(([k, v]) => <div key={k}><dt className="t-small text-muted">{k}</dt><dd>{v}</dd></div>)}
+              <dl className="grid grid-cols-2 items-start gap-x-4 gap-y-5 border-t border-line pt-6 md:grid-cols-3">
+                {facts.map(([k, v]) => <div key={k} className={k === "Website" ? "col-span-full" : ""}><dt className="t-small text-muted">{k}</dt><dd className="mt-0.5 font-medium">{v}</dd></div>)}
               </dl>
             </section>
 
             <section id="services" className="flex flex-col gap-4">
               <h2 className="t-h2 lg:text-[32px] lg:leading-10">Services</h2>
-              <ul>
-                {(p?.services ?? agency.categories.map((c) => ({ name: categoryName(c), tags: [] as string[], more: undefined }))).map((s) => (
-                  <li key={s.name} className="flex flex-col gap-3 border-b border-line py-4 md:flex-row md:items-center">
-                    <h3 className="w-56 shrink-0 font-medium">{s.name}</h3>
-                    {s.tags.length > 0 && (
-                      <ul className="flex flex-wrap gap-2">
-                        {s.tags.map((t, i) => <li key={i} className="t-small rounded-full border border-line px-3 py-0.5 text-muted">{t}</li>)}
-                        {s.more && <li className="t-small rounded-full bg-purple-10 px-3 py-0.5 text-purple">+{s.more}</li>}
-                      </ul>
-                    )}
-                  </li>
-                ))}
+              <ul className="grid gap-3 md:grid-cols-2">
+                {(p?.services ?? agency.categories.map((c) => ({ name: categoryName(c), tags: [] as string[], more: undefined }))).map((s) => {
+                  const cat = categories.find((c) => c.name === s.name);
+                  const Icon = cat ? categoryIcons[cat.icon] : Sparkles;
+                  return (
+                    <li key={s.name} className="flex flex-col gap-3 rounded-2xl border border-line bg-white p-4">
+                      <div className="flex items-center gap-3">
+                        <span aria-hidden className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-purple-10 text-purple"><Icon className="size-5" /></span>
+                        <h3 className="font-medium">{s.name}</h3>
+                      </div>
+                      {s.tags.length > 0 && (
+                        <ul className="flex flex-wrap gap-2">
+                          {s.tags.map((t, i) => <li key={i} className="t-small rounded-full bg-grey px-3 py-0.5 text-muted">{t}</li>)}
+                          {s.more && <li className="t-small rounded-full bg-purple-10 px-3 py-0.5 text-purple">+{s.more}</li>}
+                        </ul>
+                      )}
+                    </li>
+                  );
+                })}
               </ul>
             </section>
 
@@ -187,7 +196,7 @@ export default async function AgencyPage({ params }: PageProps<"/agencies/[slug]
                   <ul className="grid grid-cols-2 gap-3 md:grid-cols-5 md:gap-4">
                     {p.clients.map((c) => (
                       <li key={c} className="flex flex-col items-center gap-3 rounded-2xl bg-grey px-2 py-6 text-center">
-                        <span aria-hidden className="flex size-12 items-center justify-center rounded-full bg-white font-medium text-purple">{c[0]}</span>
+                        <Avatar name={c} size="md" />
                         <span className="t-small">{c}</span>
                       </li>
                     ))}
@@ -200,7 +209,7 @@ export default async function AgencyPage({ params }: PageProps<"/agencies/[slug]
                   <ul>
                     {p.reviews.map((r) => (
                       <li key={r.name} className="flex gap-4 border-b border-line py-5">
-                        <span aria-hidden className="flex size-10 shrink-0 items-center justify-center rounded-full bg-purple-10 text-purple">{r.name[0]}</span>
+                        <Avatar name={r.name} size="sm" />
                         <figure className="flex min-w-0 flex-1 flex-col gap-1">
                           <figcaption className="flex flex-wrap items-center gap-x-3">
                             <span className="font-medium">{r.name}</span>

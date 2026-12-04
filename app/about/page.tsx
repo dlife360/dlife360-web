@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight, Check, FileText, Star } from "lucide-react";
 import { Principles } from "@/components/about/Principles";
 import { Roadmap } from "@/components/about/Roadmap";
+import { Avatar } from "@/components/ui/Avatar";
 import { Carousel } from "@/components/Carousel";
 import { Process } from "@/components/Process";
 import { Art } from "@/components/ui/Art";
@@ -152,9 +153,11 @@ export default function AboutPage() {
             {testimonials.map((t) => (
               <li key={t.name} className="rounded-3xl border border-blue-12 bg-blue-12/40 p-6 md:!w-[400px]">
                 <figure className="flex h-full flex-col items-center gap-4 text-center lg:items-start lg:text-left">
-                  <div className="relative flex size-16 items-center justify-center overflow-hidden rounded-full bg-white text-[24px] font-medium text-purple">
-                    {t.photo ? <Art media={media(t.photo)} fill fit="cover" sizes="80px" className="!rounded-full !text-[0px]" /> : <span aria-hidden>{t.initials}</span>}
-                  </div>
+                  {t.photo && media(t.photo).src ? (
+                    <div className="relative size-16 overflow-hidden rounded-full"><Art media={media(t.photo)} fill fit="cover" sizes="64px" className="!rounded-full" /></div>
+                  ) : (
+                    <Avatar name={t.name} size="lg" className="!size-16 !text-[22px]" />
+                  )}
                   <blockquote className="flex-1">{t.quote}</blockquote>
                   <figcaption><span className="block font-semibold">{t.name}</span><span className="t-small text-muted">{t.role}</span></figcaption>
                 </figure>

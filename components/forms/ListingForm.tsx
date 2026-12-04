@@ -186,10 +186,10 @@ export function ListingForm({ how, whatsapp }: { how: HowItem[]; whatsapp: strin
                   <FormGroup title="Client references">
                     <p className="t-small text-muted">We may call one reference before approving your profile.</p>
                     <div className="grid gap-5 md:grid-cols-2">
-                      <TextField name="ref1Name" label="Reference 1 · name and company" placeholder="e.g. Rahul, Kochi Villas" />
-                      <TextField name="ref1Contact" label="Reference 1 · phone or email" placeholder="+91" />
-                      <TextField name="ref2Name" label="Reference 2 · name and company" placeholder="e.g. Meera, Thrissur Clinics" />
-                      <TextField name="ref2Contact" label="Reference 2 · phone or email" placeholder="+91" />
+                      <TextField name="ref1Name" label="Reference 1: name and company" placeholder="e.g. Rahul, Kochi Villas" />
+                      <TextField name="ref1Contact" label="Reference 1: phone or email" placeholder="+91" />
+                      <TextField name="ref2Name" label="Reference 2: name and company" placeholder="e.g. Meera, Thrissur Clinics" />
+                      <TextField name="ref2Contact" label="Reference 2: phone or email" placeholder="+91" />
                     </div>
                   </FormGroup>
                 </>

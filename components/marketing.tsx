@@ -1,4 +1,5 @@
-import { Minus, Plus } from "lucide-react";
+import { Check, Minus, Plus } from "lucide-react";
+import { Avatar } from "@/components/ui/Avatar";
 import type { ReactNode } from "react";
 import { Art } from "@/components/ui/Art";
 import type { ResolvedMedia } from "@/lib/media";
@@ -15,7 +16,9 @@ export function PageHero({ eyebrow, title, text, actions, note, art }: {
           <h1 className="t-display">{title}</h1>
           <p className="t-lead max-w-[540px] text-muted">{text}</p>
           <div className="flex w-full flex-col gap-3 md:w-auto md:flex-row">{actions}</div>
-          <p className="t-small text-muted">{note}</p>
+          <ul className="t-small flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-muted lg:justify-start">
+            {note.split(" · ").map((n) => <li key={n} className="flex items-center gap-1.5"><Check className="size-4 shrink-0 text-purple" aria-hidden />{n}</li>)}
+          </ul>
         </div>
         <div className="mx-auto w-full max-w-[520px] lg:mr-0"><Art media={art} priority sizes="(min-width: 1024px) 520px, 90vw" className="w-full" /></div>
       </div>
@@ -58,7 +61,7 @@ export function Proof({ quote, name, role, stats }: {
           <span aria-hidden className="h-8 text-[56px] font-semibold leading-none text-purple">“</span>
           <blockquote className="t-h3">{quote}</blockquote>
           <figcaption className="flex flex-col items-center gap-3 lg:flex-row lg:gap-3.5">
-            <span aria-hidden className="size-12 shrink-0 rounded-full bg-blue" />
+            <Avatar name={name} size="md" />
             <span className="leading-5"><span className="block font-semibold">{name}</span><span className="t-small text-muted">{role}</span></span>
           </figcaption>
         </figure>

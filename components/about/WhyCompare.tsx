@@ -58,14 +58,14 @@ export function WhyCompare() {
       </div>
       <div className="flex flex-col gap-6 rounded-(--card-radius) bg-gradient-to-b from-purple-10 to-purple-25 p-(--card-pad)">
         <div className="text-center md:text-left"><h3 className="t-h3">The <span className="text-purple">DLife 360</span> way</h3><p className="text-muted">One brief, a vetted shortlist, a clear decision</p></div>
-        <ul className="flex flex-col items-center gap-4 md:items-start">
+        <ul className="flex flex-col gap-3 md:items-start md:gap-4">
           {withUs.map((w, i) => (
             <li
               key={w}
-              className={`flex w-fit items-center gap-2 rounded-xl bg-white px-4 py-2.5 font-medium shadow-card transition duration-500 ease-out ${phase === "waiting" ? "translate-x-6 opacity-0" : "translate-x-0 opacity-100"}`}
+              className={`flex w-full items-center gap-3 rounded-xl bg-white px-4 py-3 text-left font-medium shadow-card transition md:w-fit md:py-2.5 duration-500 ease-out ${phase === "waiting" ? "translate-x-6 opacity-0" : "translate-x-0 opacity-100"}`}
               style={{ transitionDelay: phase === "playing" ? `${150 + i * 220}ms` : "0ms" }}
             >
-              <CircleCheck className="size-5 shrink-0 fill-purple text-white" aria-hidden />
+              <CircleCheck className="size-6 shrink-0 md:size-5 fill-purple text-white" aria-hidden />
               {w}
             </li>
           ))}

@@ -12,7 +12,7 @@ export function Footer() {
             <address className="not-italic text-white/70">
               {site.city}, {site.region}, {site.country}
             </address>
-            <ul className="mt-1 flex justify-between gap-x-2 whitespace-nowrap md:justify-start md:gap-x-5" aria-label="Social media">
+            <ul className="mt-1 flex flex-wrap gap-x-5 md:gap-x-6" aria-label="Social media">
               {site.socials.map((s) => (
                 <li key={s.name} className="t-small flex min-h-11 items-center text-white/70">
                   {s.url ? (

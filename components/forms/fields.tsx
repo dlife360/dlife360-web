@@ -119,14 +119,14 @@ export function ChoiceField({ name, label, hint, optional, options, type = "radi
   const { register } = useFormContext();
   const layout = columns === 1 ? "flex flex-col" : columns === 2 ? "grid md:grid-cols-2 md:gap-x-6" : "flex flex-col md:flex-row md:flex-wrap md:gap-x-6";
   return (
-    <fieldset className="flex flex-col gap-1" aria-describedby={`${id}-msg`}>
-      <legend className="t-small flex w-full justify-between gap-2 font-medium">
+    <fieldset className="flex flex-col gap-3" aria-describedby={`${id}-msg`}>
+      <legend className="mb-3 flex w-full justify-between gap-2 font-medium leading-6">
         {label}{optional && <span className="font-normal text-muted">(optional)</span>}
       </legend>
       <Message id={`${id}-msg`} hint={hint} />
       <div className={layout}>
         {options.map((o) => (
-          <label key={o} className="flex min-h-11 cursor-pointer items-center gap-2.5">
+          <label key={o} className="flex min-h-11 cursor-pointer items-center gap-3 leading-6">
             <input type={type} value={o} className="size-4.5 shrink-0 accent-purple" {...register(name)} />
             {o}
           </label>

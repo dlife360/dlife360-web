@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { Calendar, Clock } from "lucide-react";
+import { Avatar } from "@/components/ui/Avatar";
 import { Cover } from "./Cover";
 import { LikeButton } from "@/components/LikeButton";
 import { ShareButton } from "@/components/ShareButton";
@@ -19,11 +21,12 @@ export function PostCard({ post, compact }: { post: CardPost; compact?: boolean 
         </h3>
       </div>
       <div className="flex items-center justify-center gap-2.5 px-1 lg:justify-start">
-        <span aria-hidden className="flex size-9 shrink-0 items-center justify-center rounded-full bg-dark text-[13px] font-semibold text-white">{author.initial}</span>
+        <Avatar name={author.name} size="sm" />
         <p className="t-small flex min-w-0 flex-col leading-5">
           {!compact && <span className="font-medium">{author.name}</span>}
-          <span className="text-muted">
-            <time dateTime={post.date}>{formatDate(post.date)}</time> · {post.minutes} min{!compact && " read"}
+          <span className="flex items-center gap-3 text-muted">
+            <span className="flex items-center gap-1"><Calendar className="size-3.5" aria-hidden /><time dateTime={post.date}>{formatDate(post.date)}</time></span>
+            <span className="flex items-center gap-1"><Clock className="size-3.5" aria-hidden />{post.minutes} min{!compact && " read"}</span>
           </span>
         </p>
       </div>

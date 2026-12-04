@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import { Check } from "lucide-react";
+import { Check, Clock, MapPin, Wallet } from "lucide-react";
 import { ArtCard, Band, ClosingCta, Faq, PageHero, Points, Proof } from "@/components/marketing";
 import { SwipeRow } from "@/components/SwipeRow";
 import { ButtonLink } from "@/components/ui/Button";
+import { MetaList } from "@/components/ui/MetaList";
 import { sampleBriefs } from "@/content/briefs";
 import { agencyFaqs } from "@/content/faqs";
 import { plans } from "@/content/plans";
@@ -57,7 +58,7 @@ export default function ForAgenciesPage() {
               <p className="t-small font-medium text-purple">{b.sector}</p>
               <h3 className="t-h4">{b.title}</h3>
               <ul className="flex flex-wrap justify-center gap-2 lg:justify-start">{b.tags.map((t) => <li key={t} className="t-small rounded-full bg-grey px-2.5 py-1">{t}</li>)}</ul>
-              <p className="t-small mt-auto text-muted">{b.meta}</p>
+              <MetaList className="mt-auto justify-center lg:justify-start" items={b.meta.split(" · ").map((text, i) => ({ text, Icon: [Wallet, Clock, MapPin][i] ?? MapPin }))} />
             </li>
           ))}
         </SwipeRow>
