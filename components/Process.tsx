@@ -19,8 +19,11 @@ export function Process({ grey = true }: { grey?: boolean }) {
             const low = i % 2 === 1;
             return (
               <li key={s.title} className={`relative flex flex-col items-center gap-4 rounded-(--card-radius) bg-white p-6 text-center md:bg-transparent md:p-0 ${low ? "md:justify-start md:gap-3 xl:gap-5" : "md:flex-col-reverse md:justify-end md:gap-0"}`}>
-                <div className={`flex size-24 shrink-0 items-center justify-center rounded-full xl:size-[140px] ${low ? "md:mt-[220px] md:mb-0 xl:mt-[216px]" : ""} ${i % 4 === 0 ? "bg-purple-10" : i === 1 ? "bg-blue-12" : "bg-pink-10"}`}>
-                  <div className="w-[76px] xl:w-[112px]"><Art media={media(s.art)} sizes="112px" className="w-full" /></div>
+                {/* Solid base under the tint, so the dotted line passes behind the circle instead of showing through it. */}
+                <div className={`relative z-10 size-24 shrink-0 rounded-full xl:size-[140px] ${grey ? "bg-grey" : "bg-white"} ${low ? "md:mt-[220px] md:mb-0 xl:mt-[216px]" : ""}`}>
+                  <div className={`flex size-full items-center justify-center rounded-full ${i % 4 === 0 ? "bg-purple-10" : i === 1 ? "bg-blue-12" : "bg-pink-10"}`}>
+                    <div className="w-[76px] xl:w-[112px]"><Art media={media(s.art)} sizes="112px" className="w-full" /></div>
+                  </div>
                 </div>
                 <div className={`flex flex-col items-center gap-1 md:w-[116%] md:gap-2 md:text-center xl:gap-3 ${low ? "" : "md:h-[150px] xl:h-[116px]"}`}>
                   <h3 className="t-h3 md:!text-[16px] xl:!text-[20px] xl:whitespace-nowrap min-[1380px]:!text-[24px]">{s.title}</h3>
