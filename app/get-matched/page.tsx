@@ -1,15 +1,14 @@
 import type { Metadata } from "next";
 import { BriefForm } from "@/components/forms/BriefForm";
 import { site } from "@/content/site";
-import { getAgencies } from "@/lib/cms";
+import { getAgencies, getCopy } from "@/lib/cms";
 import { media } from "@/lib/media";
 import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = pageMeta({
-  title: "Get matched with Kerala agencies",
-  description: "Tell us what you need and we'll shortlist 2 agencies that fit your goals, budget and timeline. Free for brands.",
-  path: "/get-matched",
-});
+export async function generateMetadata(): Promise<Metadata> {
+  const c = await getCopy("getMatchedCopy");
+  return pageMeta({ title: c.seoTitle, description: c.seoDescription, path: "/get-matched" });
+}
 
 export default async function GetMatchedPage() {
   const agencies = (await getAgencies()).map(({ slug, name }) => ({ slug, name }));

@@ -263,18 +263,18 @@ export const getCopy = cache(async <P extends CopyPage>(page: P): Promise<CopyOf
 });
 
 export type LegalSection = { heading: string; body: unknown[] | null };
-export type LegalContent = { title: string; updated: string; sections: LegalSection[]; written: boolean };
+export type LegalContent = { title: string; seoTitle: string; seoDescription: string; updated: string; sections: LegalSection[]; written: boolean };
 
 export const getLegal = cache(async (kind: "privacy" | "terms"): Promise<LegalContent> => {
   const local = kind === "privacy" ? localPrivacy : localTerms;
-  const fallback: LegalContent = { title: local.title, updated: local.updated, sections: local.sections.map((heading) => ({ heading, body: null })), written: false };
-  const doc = await query<{ title: string | null; updated: string | null; sections: LegalSection[] | null } | null>(
-    `*[_id == $id][0]{ title, updated, sections[]{ heading, body } }`,
+  const fallback: LegalContent = { title: local.title, seoTitle: "", seoDescription: "", updated: local.updated, sections: local.sections.map((heading) => ({ heading, body: null })), written: false };
+  const doc = await query<{ title: string | null; seoTitle: string | null; seoDescription: string | null; updated: string | null; sections: LegalSection[] | null } | null>(
+    `*[_id == $id][0]{ title, seoTitle, seoDescription, updated, sections[]{ heading, body } }`,
     "legal",
     { id: `${kind}Page` },
   );
   if (!doc?.sections?.length) return fallback;
-  return { title: doc.title?.trim() || local.title, updated: doc.updated?.trim() || local.updated, sections: doc.sections, written: doc.sections.every((s) => s.body?.length) };
+  return { title: doc.title?.trim() || local.title, seoTitle: doc.seoTitle?.trim() ?? "", seoDescription: doc.seoDescription?.trim() ?? "", updated: doc.updated?.trim() || local.updated, sections: doc.sections, written: doc.sections.every((s) => s.body?.length) };
 });
 
 /** Testimonials an editor attached to one agency, shown on that agency's own page. */

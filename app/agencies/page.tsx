@@ -3,7 +3,7 @@ import Link from "next/link";
 import { AgencyCard } from "@/components/AgencyCard";
 import { DirectorySearch } from "@/components/agencies/DirectorySearch";
 import { Pagination } from "@/components/Pagination";
-import { getAgencies } from "@/lib/cms";
+import { getAgencies, getCopy } from "@/lib/cms";
 import { X } from "lucide-react";
 import { categoryName, type CategorySlug } from "@/content/categories";
 import { directoryHref, hasFilters, parseFilters, searchAgencies, type Filters } from "@/lib/directory";
@@ -53,12 +53,9 @@ function ResultsBar({ filters, total, all }: { filters: Filters; total: number; 
 
 export async function generateMetadata({ searchParams }: PageProps<"/agencies">): Promise<Metadata> {
   const filters = parseFilters(await searchParams);
+  const c = await getCopy("agenciesCopy");
   return {
-    ...pageMeta({
-      title: "Browse verified agencies in Kerala",
-      description: "Search vetted Kerala agencies by district, service category and tier, then compare their profiles side by side.",
-      path: "/agencies",
-    }),
+    ...pageMeta({ title: c.seoTitle, description: c.seoDescription, path: "/agencies" }),
     ...(hasFilters(filters) && { robots: { index: false, follow: true } }),
   };
 }

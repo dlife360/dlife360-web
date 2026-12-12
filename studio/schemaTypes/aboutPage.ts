@@ -7,8 +7,10 @@ export const aboutPage = defineType({
   name: "aboutPage",
   title: "About page",
   type: "document",
-  groups: [{ name: "top", title: "Top" }, { name: "story", title: "Story and numbers" }, { name: "vetting", title: "Vetting" }, { name: "principles", title: "Principles" }, { name: "roadmap", title: "Reviews and roadmap" }],
+  groups: [{ name: "seo", title: "Google" }, { name: "top", title: "Top" }, { name: "story", title: "Story and numbers" }, { name: "vetting", title: "Vetting" }, { name: "principles", title: "Principles" }, { name: "roadmap", title: "Reviews and roadmap" }],
   fields: [
+    { ...text("seoTitle", "Google title"), group: "seo", description: "Shown as the blue link in Google. Aim for 50 to 60 characters. Leave empty to use the standard wording." },
+    { ...text("seoDescription", "Google description", 2), group: "seo", description: "Shown in Google results and when the page is shared. Aim for 140 to 160 characters. Leave empty to use the standard wording." },
     { ...text("heroTitle", "Headline, first line"), group: "top" },
     { ...text("heroAccent", "Headline, second line (shown in purple)"), group: "top" },
     { ...text("heroLead", "Introduction", 3), group: "top" },

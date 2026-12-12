@@ -8,6 +8,8 @@ export const pageCopy = {
   homeCopy: {
     title: "Home page",
     fields: {
+      seoTitle: f("Google title", "DLife 360: find verified agencies in Kerala"),
+      seoDescription: f("Google description", "DLife 360 matches brands with vetted Kerala agencies. Share your brief, compare verified portfolios and choose with confidence.", true),
       heroLine: f("Headline, first line (the changing word and 'agencies' follow it)", "Discover Kerala's"),
       heroPoint1: f("Hero point 1", "Share your brief in about 5 minutes"),
       heroPoint2: f("Hero point 2", "Get 2 vetted agencies in 5 working days"),
@@ -101,6 +103,27 @@ export const pageCopy = {
       seoDescription: f("Google description", "What's moving brands, marketing and growth in Kerala right now, from the DLife 360 editorial team.", true),
       title: f("Headline", "Trending brand news"),
       lead: f("Introduction", "What's moving brands, marketing and growth in Kerala right now."),
+    },
+  },
+  agenciesCopy: {
+    title: "Agency directory page",
+    fields: {
+      seoTitle: f("Google title", "Browse verified agencies in Kerala"),
+      seoDescription: f("Google description", "Search vetted Kerala agencies by district, service category and tier, then compare their profiles side by side.", true),
+    },
+  },
+  getMatchedCopy: {
+    title: "Get matched page",
+    fields: {
+      seoTitle: f("Google title", "Get matched with Kerala agencies"),
+      seoDescription: f("Google description", "Tell us what you need and we'll shortlist 2 agencies that fit your goals, budget and timeline. Free for brands.", true),
+    },
+  },
+  listAgencyCopy: {
+    title: "List your agency page",
+    fields: {
+      seoTitle: f("Google title", "List your agency"),
+      seoDescription: f("Google description", "Apply to list your Kerala agency. Approved agencies get a directory profile and matched brand briefs.", true),
     },
   },
 } as const satisfies Record<string, { title: string; fields: Record<string, Field> }>;
