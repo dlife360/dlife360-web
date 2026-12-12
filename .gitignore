@@ -41,3 +41,11 @@ yarn-error.log*
 next-env.d.ts
 !.env.example
 backups/
+
+# internal notes, never committed
+private-notes/
+SECURITY-PLAN.md
+SECURITY-HANDOVER.md
+PLACEHOLDERS.md
+PROGRESS.md
+AGENCY-IMPORT-REPORT.md

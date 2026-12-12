@@ -1,6 +1,6 @@
 # DLife 360 website: rules for any AI agent working here
 
-Read `AGENTS.md` first (this is a newer Next.js than most training data) and `SECURITY-PLAN.md` before touching forms, uploads or accounts.
+Read `AGENTS.md` first (this is a newer Next.js than most training data) and take care before touching forms, uploads or accounts: spam protection (Cloudflare Turnstile and rate limits) must stay on, and no secrets go in the repository. The detailed security plan is kept privately by the DLife 360 owners.
 
 ## How changes are made
 - Work on a **branch** and open a **pull request**. Never push to `main`. A person merges; merging deploys to production on Vercel.

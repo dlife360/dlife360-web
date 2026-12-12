@@ -1,7 +1,7 @@
 // Converts the client's agency CSV into content/agency-listings.ts.
 // Usage: node scripts/build-agency-listings.mjs "<path-to.csv>"
-// Every row is imported. Duplicates are flagged (see AGENCY-IMPORT-REPORT.md), never merged or dropped.
-import { readFileSync, writeFileSync } from "node:fs";
+// Every row is imported. Duplicates are flagged (see the generated import report), never merged or dropped.
+import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 
 const csvPath = process.argv[2];
 if (!csvPath) { console.error("Pass the CSV path."); process.exit(1); }
@@ -95,5 +95,6 @@ const report = [
   ...[...dupes.values()].map((g) => `- **${g[0].name}**: ` + g.map((d) => `row ${d.row} (score ${d.score}, \`${d.slug}\`)`).join(", ")),
   "", `## Listings with missing data (${missing.length})`, "", ...missing.map((m) => `- ${m}`), "",
 ].join("\n");
-writeFileSync(new URL("../AGENCY-IMPORT-REPORT.md", import.meta.url), report);
+mkdirSync(new URL("../private-notes", import.meta.url), { recursive: true });
+writeFileSync(new URL("../private-notes/AGENCY-IMPORT-REPORT.md", import.meta.url), report);
 console.log(`rows ${rows.length} -> listings ${out.length}; duplicate names ${dupes.size}; with gaps ${missing.length}`);

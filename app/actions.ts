@@ -13,7 +13,7 @@ export type FormResult = { ok: true; reference: string } | { ok: false; error: s
 const invalid = { ok: false as const, error: "Some answers didn't pass our checks. Go back through the steps and try again." };
 
 // A small per-server speed limit. It only slows a single noisy visitor on one server instance: the real flood
-// protection is Cloudflare Turnstile plus the Vercel Firewall rate-limit rule (see SECURITY-PLAN.md).
+// protection is Cloudflare Turnstile plus the Vercel Firewall rate-limit rule (set up in Cloudflare and Vercel).
 const recent = new Map<string, number[]>();
 const WINDOW_MS = 10 * 60_000;
 const MAX_PER_WINDOW = 6;
