@@ -26,6 +26,8 @@ const legal = (name: string, title: string) =>
     type: "document",
     fields: [
       defineField({ name: "title", type: "string", validation: (r) => r.required() }),
+      defineField({ name: "seoTitle", title: "Google title", type: "string", description: "Shown as the blue link in Google. Aim for 50 to 60 characters. Leave empty to use the standard wording.", validation: (r) => r.max(70) }),
+      defineField({ name: "seoDescription", title: "Google description", type: "text", rows: 2, description: "Shown in Google results and when the page is shared. Aim for 140 to 160 characters. Leave empty to use the standard wording.", validation: (r) => r.max(200) }),
       defineField({ name: "updated", title: "Last updated", type: "string", description: "Shown at the top, for example 17 November 2026." }),
       defineField({
         name: "sections", type: "array", description: "Each section gets a number and appears in the contents list. A section with no text shows placeholder wording.",

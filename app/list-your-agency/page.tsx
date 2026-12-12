@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 import { ListingForm } from "@/components/forms/ListingForm";
 import { site } from "@/content/site";
+import { getCopy } from "@/lib/cms";
 import { media } from "@/lib/media";
 import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = pageMeta({
-  title: "List your agency",
-  description: "Apply to list your Kerala agency. Approved agencies get a directory profile and matched brand briefs.",
-  path: "/list-your-agency",
-});
+export async function generateMetadata(): Promise<Metadata> {
+  const c = await getCopy("listAgencyCopy");
+  return pageMeta({ title: c.seoTitle, description: c.seoDescription, path: "/list-your-agency" });
+}
 
 export default function ListYourAgencyPage() {
   return (

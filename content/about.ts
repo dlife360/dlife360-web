@@ -39,6 +39,8 @@ export type AboutRoadmapItem = (typeof roadmap)[number];
 
 /** Headings and intro text on the About page. Used until the About page document in Sanity has its own. */
 export const aboutText = {
+  seoTitle: "About us: bridging brands and agencies in Kerala",
+  seoDescription: "DLife 360 is Kerala's matchmaking platform for brands and digital marketing agencies. See how we vet agencies and where we're going.",
   heroTitle: "Bridging brands.",
   heroAccent: "Building agencies.",
   heroLead: "DLife 360 is Kerala's matchmaking platform for brands and digital marketing agencies, built so the right partnership is visible before the first conversation.",

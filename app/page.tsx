@@ -21,7 +21,10 @@ import { site } from "@/content/site";
 import { media } from "@/lib/media";
 import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = pageMeta({ title: site.title, description: site.description, path: "/", absoluteTitle: true });
+export async function generateMetadata(): Promise<Metadata> {
+  const c = await getCopy("homeCopy");
+  return pageMeta({ title: c.seoTitle, description: c.seoDescription, path: "/", absoluteTitle: true });
+}
 
 const pointIcons = { FileText, Sparkles, MailOpen };
 

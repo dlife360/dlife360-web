@@ -13,11 +13,10 @@ import { getAbout, getTestimonials } from "@/lib/cms";
 import { media } from "@/lib/media";
 import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = pageMeta({
-  title: "About us: bridging brands and agencies in Kerala",
-  description: "DLife 360 is Kerala's matchmaking platform for brands and digital marketing agencies. See how we vet agencies and where we're going.",
-  path: "/about",
-});
+export async function generateMetadata(): Promise<Metadata> {
+  const a = await getAbout();
+  return pageMeta({ title: a.seoTitle, description: a.seoDescription, path: "/about" });
+}
 
 const afterIcons = { Star, FileText };
 
