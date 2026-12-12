@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ChevronRight } from "lucide-react";
 import { Art } from "@/components/ui/Art";
 import type { ResolvedMedia } from "@/lib/media";
@@ -13,6 +13,9 @@ function box({ width, height }: { width: number; height: number }) {
   return "h-[320px] max-w-[420px] lg:h-[330px] lg:max-w-none lg:flex-none";
 }
 
+/** What the browser should pick: about 600px on desktop, and the real size of the box on a phone, so it never fetches more than it shows. */
+const ART_SIZES = "(min-width: 1024px) 600px, (min-width: 480px) 560px, 360px";
+
 function Solution({ item, className }: { item: Item; className: string }) {
   return (
     <div className={`flex-col gap-4 ${className}`}>
@@ -24,7 +27,7 @@ function Solution({ item, className }: { item: Item; className: string }) {
       {/* The drawings are trimmed to their artwork, so each one is shown as large as the box allows: tall on a phone,
           a fixed height on desktop. Wide ones may use more width than the tall first one. */}
       <div className={`relative mx-auto w-full ${box(item.art)}`} style={{ "--ar": `${item.art.width} / ${item.art.height}` } as React.CSSProperties}>
-        <Art media={item.art} fill sizes="(min-width: 1024px) 840px, 100vw" />
+        <Art media={item.art} fill sizes={ART_SIZES} />
       </div>
     </div>
   );
@@ -32,6 +35,12 @@ function Solution({ item, className }: { item: Item; className: string }) {
 
 export function ProblemSolution({ items }: { items: Item[] }) {
   const [active, setActive] = useState(0);
+  // Once the page has settled, fetch the other three drawings in the background so a tap shows its picture at once.
+  const [warm, setWarm] = useState(false);
+  useEffect(() => {
+    const id = window.setTimeout(() => setWarm(true), 1500);
+    return () => window.clearTimeout(id);
+  }, []);
   return (
     <div className="grid gap-6 lg:min-h-[420px] lg:grid-cols-2 lg:items-stretch">
       <ul className="flex flex-col gap-2">
@@ -62,6 +71,11 @@ export function ProblemSolution({ items }: { items: Item[] }) {
         })}
       </ul>
       <Solution item={items[active]} className="hidden pt-4 lg:flex" />
+      {warm && (
+        <div aria-hidden className="hidden">
+          {items.map((item, i) => i !== active && <Art key={item.problem} media={item.art} fill sizes={ART_SIZES} loading="eager" />)}
+        </div>
+      )}
     </div>
   );
 }
