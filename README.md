@@ -44,3 +44,8 @@ function doPost(e) {
 }
 const reply = (ok) => ContentService.createTextOutput(JSON.stringify({ ok })).setMimeType(ContentService.MimeType.JSON);
 ```
+
+## Asking for changes without writing code
+Open this repository in Claude (Claude Code on the web or the desktop app) and describe the change in plain words, for example "change the FAQ answer on For agencies" or "add a Facebook link in the footer". Claude works on a branch and opens a **pull request**; Vercel adds a preview link to it. Open the preview, and if it looks right press **Merge** on GitHub. Merging updates the live site.
+
+Articles, FAQs, agency listings and Google titles and descriptions are edited in **Sanity Studio**, with no pull request needed. See `CLAUDE.md` for the rules agents follow and `SECURITY-HANDOVER.md` / `SECURITY-PLAN.md` for account setup.
