@@ -6,12 +6,29 @@ import type { NextConfig } from "next";
 const imageDir = path.join(process.cwd(), "public/images");
 const availableImages = fs.existsSync(imageDir) ? fs.readdirSync(imageDir).join(",") : "";
 
+// Browser-side protections sent with every page. These stop the site being framed by other sites (clickjacking),
+// stop browsers guessing file types, limit what is shared when visitors click away, and turn off unused features.
+// A full script allow-list (CSP) is added once the spam-check widget and analytics are chosen.
+const securityHeaders = [
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "X-Frame-Options", value: "DENY" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()" },
+  { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
+  { key: "Content-Security-Policy", value: "frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'" },
+];
+
 const nextConfig: NextConfig = {
+  poweredByHeader: false,
+  async headers() {
+    return [{ source: "/:path*", headers: securityHeaders }];
+  },
   env: { AVAILABLE_IMAGES: availableImages },
-  images: { formats: ["image/avif", "image/webp"] },
+  images: { formats: ["image/avif", "image/webp"], remotePatterns: [{ protocol: "https", hostname: "cdn.sanity.io" }] },
   experimental: {
-    // Case study uploads: up to 3 PDFs of 10 MB each plus a 2 MB logo.
-    serverActions: { bodySizeLimit: "34mb" },
+    // Matches the 4 MB upload cap in lib/forms/files.ts (Vercel rejects bodies over 4.5 MB anyway). A big limit would
+    // only let one visitor tie up server memory with huge requests.
+    serverActions: { bodySizeLimit: "5mb" },
   },
   turbopack: {
     rules: {
