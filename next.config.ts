@@ -24,7 +24,7 @@ const nextConfig: NextConfig = {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
   env: { AVAILABLE_IMAGES: availableImages },
-  images: { formats: ["image/avif", "image/webp"], remotePatterns: [{ protocol: "https", hostname: "cdn.sanity.io" }] },
+  images: { formats: ["image/avif", "image/webp"], qualities: [75, 92], remotePatterns: [{ protocol: "https", hostname: "cdn.sanity.io" }] },
   experimental: {
     // Matches the 4 MB upload cap in lib/forms/files.ts (Vercel rejects bodies over 4.5 MB anyway). A big limit would
     // only let one visitor tie up server memory with huge requests.

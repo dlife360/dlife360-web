@@ -144,7 +144,7 @@ export default async function Home() {
               View all agencies ({agencies.length}) <ArrowRight className="size-4" aria-hidden />
             </Link>
           </div>
-          <SwipeRow label="Vetted partners" className="flex flex-col gap-2">
+          <SwipeRow label="Listed agencies" className="flex flex-col gap-2">
             {featured.map((a) => <li key={a.slug}><AgencyCard agency={a} /></li>)}
           </SwipeRow>
         </div>
