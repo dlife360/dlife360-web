@@ -9,9 +9,11 @@ type Props = {
   fit?: "contain" | "cover";
   /** Fill the parent (which must be positioned) instead of keeping the image's own ratio. */
   fill?: boolean;
+  /** Illustrations are line art: a high quality stops the optimiser smearing the edges. */
+  quality?: number;
 };
 
-export function Art({ media, className = "", sizes, priority, fit = "contain", fill }: Props) {
+export function Art({ media, className = "", sizes, priority, fit = "contain", fill, quality = 92 }: Props) {
   const fitClass = fit === "cover" ? "object-cover" : "object-contain";
   if (!media.src) {
     return (
@@ -26,7 +28,7 @@ export function Art({ media, className = "", sizes, priority, fit = "contain", f
     );
   }
   return fill ? (
-    <Image src={media.src} alt={media.alt} fill sizes={sizes} preload={priority} fetchPriority={priority ? "high" : undefined} className={`${fitClass} ${className}`} />
+    <Image src={media.src} alt={media.alt} fill sizes={sizes} quality={quality} preload={priority} fetchPriority={priority ? "high" : undefined} className={`${fitClass} ${className}`} />
   ) : (
     <Image
       src={media.src}
@@ -34,6 +36,7 @@ export function Art({ media, className = "", sizes, priority, fit = "contain", f
       width={media.width}
       height={media.height}
       sizes={sizes}
+      quality={quality}
       preload={priority}
       fetchPriority={priority ? "high" : undefined}
       className={`h-auto ${fitClass} ${className}`}

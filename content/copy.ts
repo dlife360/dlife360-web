@@ -12,7 +12,7 @@ export const pageCopy = {
       heroPoint1: f("Hero point 1", "Share your brief in about 5 minutes"),
       heroPoint2: f("Hero point 2", "Get 2 vetted agencies in 5 working days"),
       heroPoint3: f("Hero point 3", "Free for brands, no obligation to hire"),
-      vettedTitle: f("Heading: featured agencies", "Vetted partners"),
+      vettedTitle: f("Heading: featured agencies", "Listed agencies"),
       problemTitle: f("Heading: the problem", "Hiring an agency shouldn't be a gamble"),
       problemIntro: f("Text: the problem", "Brands and agencies in Kerala keep missing each other. DLife 360 is a system built to match both.", true),
       categoriesTitle: f("Heading: categories", "16 specialized agency categories"),
