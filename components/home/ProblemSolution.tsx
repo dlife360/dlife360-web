@@ -7,11 +7,9 @@ import type { ResolvedMedia } from "@/lib/media";
 
 type Item = { problem: string; body: string; solution: string; detail: string; art: ResolvedMedia };
 
-/** Box for each drawing. Very wide ones follow their own ratio on a phone; the others get a fixed height. On desktop all but the tall first one are 330px high. */
+/** Box for each drawing. Very wide ones follow their own ratio on a phone; the others get a fixed height. On desktop every drawing is 330px high, so they all look the same size. */
 function box({ width, height }: { width: number; height: number }) {
-  const ratio = width / height;
-  if (ratio < 0.95) return "h-[320px] max-w-[420px] lg:h-auto lg:min-h-[260px] lg:flex-1";
-  if (ratio > 1.3) return "aspect-(--ar) max-w-[560px] lg:aspect-auto lg:h-[330px] lg:max-w-none lg:flex-none";
+  if (width / height > 1.3) return "aspect-(--ar) max-w-[560px] lg:aspect-auto lg:h-[330px] lg:max-w-none lg:flex-none";
   return "h-[320px] max-w-[420px] lg:h-[330px] lg:max-w-none lg:flex-none";
 }
 
