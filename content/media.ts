@@ -13,9 +13,9 @@ export const MEDIA = {
   "news-laptop": item("jpg", 816, 544, "83:2934", "Home, first small story", "Close-up of a backlit laptop keyboard in the dark"),
 
   "problem-options": item("png", 654, 830, "1:174", "Home, problem and solution, state 1", "Illustration of a person holding verified agency profiles"),
-  "problem-referrals": item("png", 1176, 480, "1:2904", "Home, problem and solution, state 2", "Illustration of a person matching a requirements sheet to an agency"),
-  "problem-compare": item("png", 1176, 480, "1:2916", "Home, problem and solution, state 3", "Illustration of a person comparing two agency scorecards"),
-  "problem-fit": item("png", 1176, 480, "1:2928", "Home, problem and solution, state 4", "Illustration of two people shaking hands"),
+  "problem-referrals": item("png", 440, 480, "1:2904", "Home, problem and solution, state 2", "Illustration of a person matching a requirements sheet to an agency"),
+  "problem-compare": item("png", 786, 480, "1:2916", "Home, problem and solution, state 3", "Illustration of a person comparing two agency scorecards"),
+  "problem-fit": item("png", 490, 480, "1:2928", "Home, problem and solution, state 4", "Illustration of two people shaking hands"),
 
   "process-1": item("svg", 112, 94, "1:824", "Home, process step 1", "Clipboard checklist illustration"),
   "process-2": item("svg", 112, 94, "1:832", "Home, process step 2", "Document under a magnifying glass illustration"),

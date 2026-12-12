@@ -7,6 +7,14 @@ import type { ResolvedMedia } from "@/lib/media";
 
 type Item = { problem: string; body: string; solution: string; detail: string; art: ResolvedMedia };
 
+/** Box for each drawing. Very wide ones follow their own ratio on a phone; the others get a fixed height. On desktop all but the tall first one are 330px high. */
+function box({ width, height }: { width: number; height: number }) {
+  const ratio = width / height;
+  if (ratio < 0.95) return "h-[320px] max-w-[420px] lg:h-auto lg:min-h-[260px] lg:flex-1";
+  if (ratio > 1.3) return "aspect-(--ar) max-w-[560px] lg:aspect-auto lg:h-[330px] lg:max-w-none lg:flex-none";
+  return "h-[320px] max-w-[420px] lg:h-[330px] lg:max-w-none lg:flex-none";
+}
+
 function Solution({ item, className }: { item: Item; className: string }) {
   return (
     <div className={`flex-col gap-4 ${className}`}>
@@ -15,17 +23,11 @@ function Solution({ item, className }: { item: Item; className: string }) {
         <p className="t-h3">{item.solution}</p>
         <p className="text-muted">{item.detail}</p>
       </div>
-      {/* Wide illustrations have empty space left and right of the artwork. On desktop they are shown at a fixed height,
-          cropped to the middle, so the drawing is as big as the tall first one. On smaller screens the box keeps the image ratio. */}
-      {item.art.width > item.art.height ? (
-        <div className="relative mx-auto aspect-[1176/480] w-full max-w-[560px] lg:aspect-auto lg:h-[330px] lg:flex-none">
-          <Art media={item.art} fill fit="cover" sizes="(min-width: 1024px) 840px, 100vw" />
-        </div>
-      ) : (
-        <div className="relative mx-auto h-[320px] w-full max-w-[420px] lg:h-auto lg:min-h-[260px] lg:flex-1">
-          <Art media={item.art} fill sizes="(min-width: 1024px) 640px, 100vw" />
-        </div>
-      )}
+      {/* The drawings are trimmed to their artwork, so each one is shown as large as the box allows: tall on a phone,
+          a fixed height on desktop. Wide ones may use more width than the tall first one. */}
+      <div className={`relative mx-auto w-full ${box(item.art)}`} style={{ "--ar": `${item.art.width} / ${item.art.height}` } as React.CSSProperties}>
+        <Art media={item.art} fill sizes="(min-width: 1024px) 840px, 100vw" />
+      </div>
     </div>
   );
 }
