@@ -13,6 +13,9 @@ const show = (v: unknown) => (Array.isArray(v) ? v.join(", ") : typeof v === "bo
 const attachments = (files: File[] = []) =>
   Promise.all(files.map(async (f) => ({ filename: f.name.replace(/[^\w.\- ]+/g, "_").slice(-100), content: Buffer.from(await f.arrayBuffer()).toString("base64") })));
 
+/** A value starting with = + - @ would run as a formula in a spreadsheet. A leading apostrophe makes it plain text. */
+const cell = (v: string) => (/^[=+\-@\t\r]/.test(v) ? `'${v}` : v);
+
 /** Sends a submission to the destination named by FORM_DELIVERY. Throws if it cannot be delivered. */
 export async function deliver(s: Submission) {
   const target = process.env.FORM_DELIVERY;
@@ -47,7 +50,7 @@ export async function deliver(s: Submission) {
         secret: GOOGLE_SHEET_WEBHOOK_SECRET ?? "",
         kind: s.kind,
         reference: s.reference,
-        fields: Object.fromEntries(Object.entries(s.fields).map(([k, v]) => [k, show(v)])),
+        fields: Object.fromEntries(Object.entries(s.fields).map(([k, v]) => [k, cell(show(v))])),
         files: await attachments(s.files),
       }),
     });

@@ -1,4 +1,4 @@
-import { agencies, tiers, type Agency } from "@/content/agencies";
+import { tiers, type Agency } from "@/content/agencies";
 import { categories, categoryName } from "@/content/categories";
 import { districts } from "@/content/districts";
 
@@ -32,7 +32,7 @@ function matches(a: Agency, f: Filters) {
   );
 }
 
-export function searchAgencies(f: Filters) {
+export function searchAgencies(agencies: Agency[], f: Filters) {
   const results = agencies.filter((a) => matches(a, f));
   const pages = Math.max(1, Math.ceil(results.length / PAGE_SIZE));
   const page = Math.min(f.page, pages);

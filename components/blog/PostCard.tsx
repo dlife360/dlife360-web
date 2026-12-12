@@ -4,13 +4,13 @@ import { Avatar } from "@/components/ui/Avatar";
 import { Cover } from "./Cover";
 import { LikeButton } from "@/components/LikeButton";
 import { ShareButton } from "@/components/ShareButton";
-import { authors, formatDate, type Post } from "@/content/posts";
+import { formatDate, type Post } from "@/content/posts";
 import type { ResolvedMedia } from "@/lib/media";
 
 export type CardPost = Post & { art: ResolvedMedia | null };
 
 export function PostCard({ post, compact }: { post: CardPost; compact?: boolean }) {
-  const author = authors[post.author];
+  const author = post.author;
   return (
     <article className="relative flex h-full flex-col gap-3 rounded-(--card-radius) bg-white p-3 shadow-card">
       <div className="relative flex h-[130px] items-end overflow-hidden rounded-xl">

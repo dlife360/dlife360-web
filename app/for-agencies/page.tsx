@@ -5,17 +5,16 @@ import { SwipeRow } from "@/components/SwipeRow";
 import { ButtonLink } from "@/components/ui/Button";
 import { MetaList } from "@/components/ui/MetaList";
 import { sampleBriefs } from "@/content/briefs";
-import { agencyFaqs } from "@/content/faqs";
+import { getAgencies, getCopy, getFaqs, getTestimonials } from "@/lib/cms";
 import { plans } from "@/content/plans";
 import { site } from "@/content/site";
 import { media } from "@/lib/media";
 import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = pageMeta({
-  title: "For agencies: list your agency in Kerala",
-  description: "List your agency on DLife 360 and receive brand briefs that fit your services, budget and district. Free to list.",
-  path: "/for-agencies",
-});
+export async function generateMetadata(): Promise<Metadata> {
+  const c = await getCopy("forAgenciesCopy");
+  return pageMeta({ title: c.seoTitle, description: c.seoDescription, path: "/for-agencies" });
+}
 
 const benefits = [
   { title: "A verified profile", text: "A profile page with your services, work and references, plus a badge once we verify you.", art: "agencies-get-1" },
@@ -29,19 +28,21 @@ const steps = [
   { title: "Receive briefs", points: ["Your profile goes live", "Brands that fit reach you"], art: "agencies-step-3" },
 ] as const;
 
-export default function ForAgenciesPage() {
+export default async function ForAgenciesPage() {
+  const [agencyFaqs, copy, listed] = await Promise.all([getFaqs("agencies"), getCopy("forAgenciesCopy"), getAgencies()]);
+  const [proof] = await getTestimonials("for-agencies");
   return (
     <>
       <PageHero
-        eyebrow="For agencies"
-        title="Get found by brands looking for you in Kerala"
-        text="DLife 360 matches brands with vetted agencies. List your agency and receive briefs that fit your services, budget and district."
+        eyebrow={copy.eyebrow}
+        title={copy.heroTitle}
+        text={copy.heroText}
         actions={<><ButtonLink href="/list-your-agency">List your agency</ButtonLink><ButtonLink href="#how-it-works" variant="outline">See how it works</ButtonLink></>}
-        note="Free to list · Reviewed in 5 working days"
+        note={copy.heroNote}
         art={media("agencies-hero")}
       />
 
-      <Band title="What you get" intro="Everything you need to win the right clients, without cold pitching." grey>
+      <Band title={copy.getTitle} intro={copy.getIntro} grey>
         <SwipeRow label="What you get" className="flex flex-col gap-2">
           {benefits.map((c) => (
             <ArtCard key={c.title} title={c.title} art={media(c.art)} filled>
@@ -51,7 +52,7 @@ export default function ForAgenciesPage() {
         </SwipeRow>
       </Band>
 
-      <Band title="Briefs brands send us" intro="A sample of the requests agencies on DLife 360 receive. Details are illustrative.">
+      <Band title={copy.briefsTitle} intro={copy.briefsIntro}>
         <SwipeRow label="Sample briefs" className="flex flex-col gap-2">
           {sampleBriefs.map((b) => (
             <li key={b.title} className="flex flex-col items-center gap-3 rounded-(--card-radius) border border-line p-6 text-center lg:items-start lg:text-left">
@@ -65,13 +66,14 @@ export default function ForAgenciesPage() {
       </Band>
 
       <Proof
-        quote="We stopped chasing cold leads. The briefs we get through DLife 360 already match our services and budget."
-        name="Agency founder"
-        role="Performance agency, Kochi"
-        stats={[{ value: "140+", label: "agencies across Kerala in the directory" }, { value: "14", label: "districts covered, from Kasaragod to Trivandrum" }]}
+        quote={proof?.quote ?? "We stopped chasing cold leads. The briefs we get through DLife 360 already match our services and budget."}
+        name={proof?.name ?? "Agency founder"}
+        role={proof?.role ?? "Performance agency, Kochi"}
+        photo={proof?.photo}
+        stats={[{ value: String(listed.length), label: "agencies across Kerala in the directory" }, { value: "14", label: "districts covered, from Kasaragod to Trivandrum" }]}
       />
 
-      <Band title="Simple plans" intro="Start free. Upgrade when you want priority in matches. Prices are placeholders." grey align="center">
+      <Band title={copy.plansTitle} intro={copy.plansIntro} grey align="center">
         <ul className="mx-auto grid w-full max-w-[864px] items-start gap-(--card-gap) md:grid-cols-2">
           {plans.map((p) => (
             <li key={p.id} className={`flex flex-col gap-5 rounded-(--card-radius) p-(--card-pad) text-center lg:p-9 lg:text-left ${p.recommended ? "bg-dark text-white" : "bg-white"}`}>
@@ -79,10 +81,7 @@ export default function ForAgenciesPage() {
                 {p.name}
                 {p.recommended && <span className="t-small rounded-full bg-purple px-2.5 py-0.5 font-medium">Recommended</span>}
               </h3>
-              <p className="flex items-end justify-center gap-2 lg:justify-start">
-                <span className="text-[40px] font-semibold leading-none">{p.price}</span>
-                <span className={`t-small ${p.recommended ? "text-white/70" : "text-muted"}`}>{p.period}</span>
-              </p>
+              <p className={`${p.recommended ? "text-white/70" : "text-muted"}`}>{p.tagline}</p>
               <ul className="flex flex-col gap-3">
                 {p.features.map((f) => <li key={f} className={`flex items-center justify-center gap-2 lg:justify-start ${p.recommended ? "text-white/85" : "text-muted"}`}><Check className="size-4 shrink-0" aria-hidden />{f}</li>)}
               </ul>
@@ -92,7 +91,7 @@ export default function ForAgenciesPage() {
         </ul>
       </Band>
 
-      <Band id="how-it-works" title="Getting started is easy">
+      <Band id="how-it-works" title={copy.howTitle}>
         <SwipeRow as="ol" label="Getting started" className="flex flex-col gap-2">
           {steps.map((s) => (
             <ArtCard key={s.title} title={s.title} art={media(s.art)}>
@@ -104,15 +103,15 @@ export default function ForAgenciesPage() {
 
       <Faq
         name="agency-faq"
-        title="Questions agencies ask"
+        title={copy.faqTitle}
         intro={`Anything else? WhatsApp us at ${site.whatsapp}.`}
         action={<ButtonLink href="/list-your-agency">List your agency</ButtonLink>}
         items={agencyFaqs}
       />
 
       <ClosingCta
-        title="Ready to meet brands that fit?"
-        text="Apply in about 10 minutes. We review every agency within 5 working days."
+        title={copy.ctaTitle}
+        text={copy.ctaText}
         action={<ButtonLink href="/list-your-agency" variant="outline" className="!border-white">List your agency</ButtonLink>}
       />
     </>

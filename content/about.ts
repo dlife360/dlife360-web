@@ -3,9 +3,9 @@ export const withUs = ["Verified agencies by district", "Matched to your brief",
 
 export const stats = [
   { label: "Kerala districts covered", value: "14" },
-  { label: "Service categories", value: "10+" },
-  { label: "Point vetting checklist", value: "6" },
-  { label: "Target agency response", value: "48h" },
+  { label: "Service categories", value: "16" },
+  { label: "Vetting checks on every application", value: "4" },
+  { label: "Agency reply to a proposal request", value: "2 working days" },
 ];
 
 export const checks = [
@@ -31,3 +31,27 @@ export const roadmap = [
   { title: "Smart matching", badge: "Planned", text: "[Milestone copy to come]" },
   { title: "South India network", badge: "Planned", text: "[Milestone copy to come]" },
 ];
+
+export type AboutStat = (typeof stats)[number];
+export type AboutAfterListing = (typeof afterListing)[number];
+export type AboutPrinciple = (typeof principles)[number];
+export type AboutRoadmapItem = (typeof roadmap)[number];
+
+/** Headings and intro text on the About page. Used until the About page document in Sanity has its own. */
+export const aboutText = {
+  heroTitle: "Bridging brands.",
+  heroAccent: "Building agencies.",
+  heroLead: "DLife 360 is Kerala's matchmaking platform for brands and digital marketing agencies, built so the right partnership is visible before the first conversation.",
+  missingTitle: "Great agencies and ambitious brands kept missing each other",
+  missingLead: "Finding an agency in Kerala meant referrals, guesswork and long email chains. We built one place where fit is clear from the start.",
+  builtTitle: "Built on years of working with Kerala's agencies and brands",
+  builtLead: "We've worked alongside Kerala's agencies and brands for years, and DLife 360 is built on that network and trust. What started as introductions between people we knew is now a directory that any brand in the state can use.",
+  vetTitle: "How we vet every agency",
+  vetLead: "A listing on DLife 360 is earned. Every application goes through the same review.",
+  principlesTitle: "Principles behind every match",
+  principlesLead: "Five ideas shape who we list, how we match and how we talk to both sides.",
+  reviewsTitle: "What our clients say",
+  reviewsLead: "Brands and partners on working with DLife 360 and its agency network.",
+  roadmapTitle: "Where we are, and where we're going",
+  roadmapLead: "The road from a Kerala directory to a South India network.",
+};

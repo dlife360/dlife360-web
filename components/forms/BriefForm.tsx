@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { FormProvider, useWatch, type Control } from "react-hook-form";
 import { submitBrief } from "@/app/actions";
-import { getAgency } from "@/content/agencies";
 import * as o from "@/lib/forms/options";
 import { briefSteps, type BriefValues } from "@/lib/forms/schemas";
 import { CheckField, ChoiceField, CountedField, FormGroup, MultiSelectField, PhoneField, SelectField, TextField, inputClass } from "./fields";
@@ -34,7 +33,7 @@ function Location({ control }: { control: Control<BriefValues> }) {
   );
 }
 
-export function BriefForm({ how, whatsapp }: { how: HowItem[]; whatsapp: string }) {
+export function BriefForm({ how, whatsapp, agencies }: { how: HowItem[]; whatsapp: string; agencies: { slug: string; name: string }[] }) {
   const { form, step, setStep, restored, clear } = useWizard<BriefValues>("dlife360:brief", briefSteps, defaults);
   const [done, setDone] = useState<{ reference: string; name: string } | null>(null);
   const [error, setError] = useState("");
@@ -42,14 +41,15 @@ export function BriefForm({ how, whatsapp }: { how: HowItem[]; whatsapp: string 
   const token = useRef("");
   const honeypot = useRef<HTMLInputElement>(null);
   const onToken = useCallback((t: string) => { token.current = t; }, []);
-  const agency = getAgency(useWatch({ control: form.control, name: "preferredAgency" }) ?? "");
+  const preferred = useWatch({ control: form.control, name: "preferredAgency" }) ?? "";
+  const agency = agencies.find((a) => a.slug === preferred);
 
   // "Request a proposal" on a profile links here with ?agency=<slug>.
   useEffect(() => {
     if (!restored) return;
     const slug = new URLSearchParams(window.location.search).get("agency");
-    if (slug && getAgency(slug)) form.setValue("preferredAgency", slug);
-  }, [restored, form]);
+    if (slug && agencies.some((a) => a.slug === slug)) form.setValue("preferredAgency", slug);
+  }, [restored, form, agencies]);
 
   const goTo = (n: number) => {
     setError("");
@@ -99,7 +99,7 @@ export function BriefForm({ how, whatsapp }: { how: HowItem[]; whatsapp: string 
           idLabel="Your brief ID"
           reference={done.reference}
           whatsapp={whatsapp}
-          steps={["Brief submitted", "We assess your brief. We may WhatsApp you if anything needs clarity.", "We identify fit across ~200 agencies, checking capacity and track records.", "You get your comparison deck with 2 recommendations.", "Meet both teams and choose with confidence."]}
+          steps={["Brief submitted", "We assess your brief. We may WhatsApp you if anything needs clarity.", "We identify fit across our agency directory, checking capacity and track records.", "You get your comparison deck with 2 recommendations.", "Meet both teams and choose with confidence."]}
         />
       ) : (
         <FormProvider {...form}>

@@ -14,8 +14,6 @@ export const site = {
     { name: "LinkedIn", url: "" },
     { name: "Instagram", url: "" },
     { name: "Facebook", url: "" },
-    { name: "YouTube", url: "" },
-    { name: "X", url: "" },
   ],
 };
 

@@ -15,9 +15,17 @@ function Solution({ item, className }: { item: Item; className: string }) {
         <p className="t-h3">{item.solution}</p>
         <p className="text-muted">{item.detail}</p>
       </div>
-      <div className="relative mx-auto h-[220px] w-full max-w-[420px] lg:h-auto lg:min-h-[260px] lg:flex-1">
-        <Art media={item.art} fill sizes="(min-width: 1024px) 420px, 90vw" />
-      </div>
+      {/* Wide illustrations have empty space left and right of the artwork. On desktop they are shown at a fixed height,
+          cropped to the middle, so the drawing is as big as the tall first one. On smaller screens the box keeps the image ratio. */}
+      {item.art.width > item.art.height ? (
+        <div className="relative mx-auto aspect-[1176/480] w-full max-w-[560px] lg:aspect-auto lg:h-[330px] lg:flex-none">
+          <Art media={item.art} fill fit="cover" sizes="(min-width: 1024px) 560px, 90vw" />
+        </div>
+      ) : (
+        <div className="relative mx-auto h-[320px] w-full max-w-[420px] lg:h-auto lg:min-h-[260px] lg:flex-1">
+          <Art media={item.art} fill sizes="(min-width: 1024px) 420px, 90vw" />
+        </div>
+      )}
     </div>
   );
 }

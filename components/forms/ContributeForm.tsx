@@ -1,6 +1,7 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
+import Link from "next/link";
 import { useCallback, useRef, useState } from "react";
 import { FormProvider, useForm } from "react-hook-form";
 import { submitContribute } from "@/app/actions";
@@ -77,7 +78,7 @@ export function ContributeForm({ title, intro }: { title: string; intro: string 
           error={fileError}
         />
         <CheckField name="consent">
-          I confirm this is my own work and I agree to the <a href="/terms" className="text-purple underline">Terms of use</a> and <a href="/privacy" className="text-purple underline">Privacy policy</a>. I understand DLife 360 may edit it before publishing.
+          I confirm this is my own work and I agree to the <Link href="/terms" className="text-purple underline">Terms of use</Link> and <Link href="/privacy" className="text-purple underline">Privacy policy</Link>. I understand DLife 360 may edit it before publishing.
         </CheckField>
         <Spam onToken={onToken} honeypot={honeypot} />
         {error && <p role="alert" className="rounded-xl border border-danger p-4 text-danger">{error}</p>}

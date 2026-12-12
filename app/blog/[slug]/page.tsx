@@ -4,25 +4,27 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Carousel } from "@/components/Carousel";
 import { Cover } from "@/components/blog/Cover";
+import { Art } from "@/components/ui/Art";
+import { Avatar } from "@/components/ui/Avatar";
 import { Toc } from "@/components/blog/Toc";
 import { LikeButton } from "@/components/LikeButton";
 import { ShareButton } from "@/components/ShareButton";
 import { ButtonLink } from "@/components/ui/Button";
-import { authors, formatDate, getPost, posts, type Block } from "@/content/posts";
+import { formatDate, type Block } from "@/content/posts";
+import { getPost, getPosts } from "@/lib/cms";
 import { absolute, breadcrumbJsonLd, JsonLd } from "@/lib/jsonld";
 import { withArt } from "@/lib/blog";
 import { pageMeta } from "@/lib/seo";
 
-export const dynamicParams = false;
-export const generateStaticParams = () => posts.map((p) => ({ slug: p.slug }));
+export const generateStaticParams = async () => (await getPosts()).map((p) => ({ slug: p.slug }));
 
 export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): Promise<Metadata> {
-  const post = getPost((await params).slug);
+  const post = await getPost((await params).slug);
   if (!post) return {};
-  const meta = pageMeta({ title: post.title, description: post.excerpt, path: `/blog/${post.slug}` });
+  const meta = pageMeta({ title: post.seoTitle || post.title, description: post.seoDescription || post.excerpt, path: `/blog/${post.slug}` });
   delete meta.openGraph?.images; // opengraph-image.tsx in this folder
   delete meta.twitter?.images;
-  return { ...meta, openGraph: { ...meta.openGraph, type: "article", publishedTime: post.date, authors: [authors[post.author].name] } };
+  return { ...meta, openGraph: { ...meta.openGraph, type: "article", publishedTime: post.date, authors: [post.author.name] } };
 }
 
 const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -32,7 +34,22 @@ function Body({ block }: { block: Block }) {
     return (
       <blockquote className="rounded-2xl bg-white p-5">
         <p className="t-lead border-l-2 border-purple pl-4">“{block.text}”</p>
+        {block.by && <footer className="t-small mt-3 pl-4 font-medium text-muted">{block.by}</footer>}
       </blockquote>
+    );
+  if (block.type === "testimonial")
+    return (
+      <figure className="flex flex-col gap-4 rounded-2xl bg-white p-6">
+        <blockquote className="t-lead">“{block.quote}”</blockquote>
+        <figcaption className="flex items-center gap-3">
+          {block.photo?.src ? (
+            <span className="relative size-12 shrink-0 overflow-hidden rounded-full"><Art media={block.photo} fill fit="cover" sizes="48px" className="!rounded-full" /></span>
+          ) : (
+            <Avatar name={block.name} size="md" />
+          )}
+          <span className="leading-5"><span className="block font-semibold">{block.name}</span><span className="t-small text-muted">{block.role}</span></span>
+        </figcaption>
+      </figure>
     );
   if (block.type === "image")
     return <div role="img" aria-label={block.alt} className="aspect-[720/300] rounded-2xl" style={{ background: `linear-gradient(160deg, ${block.gradient[0]}, ${block.gradient[1]})` }} />;
@@ -40,9 +57,10 @@ function Body({ block }: { block: Block }) {
 }
 
 export default async function ArticlePage({ params }: PageProps<"/blog/[slug]">) {
-  const post = getPost((await params).slug);
+  const post = await getPost((await params).slug);
   if (!post) notFound();
-  const author = authors[post.author];
+  const author = post.author;
+  const posts = await getPosts();
   const art = withArt(post).art;
   const index = posts.indexOf(post);
   const previous = posts[(index + 1) % posts.length];
@@ -60,9 +78,13 @@ export default async function ArticlePage({ params }: PageProps<"/blog/[slug]">)
           {
             "@context": "https://schema.org", "@type": "BlogPosting", headline: post.title, description: post.excerpt,
             datePublished: post.date, dateModified: post.date, mainEntityOfPage: absolute(path), image: absolute(`${path}/opengraph-image`),
-            author: { "@type": post.author === "desk" ? "Organization" : "Person", name: author.name },
+            author: { "@type": post.author.name === "DLIFE360 Desk" ? "Organization" : "Person", name: author.name },
             publisher: { "@id": `${absolute()}/#organization` }, inLanguage: "en-IN",
           },
+          ...(post.faqs ? [{
+            "@context": "https://schema.org", "@type": "FAQPage",
+            mainEntity: post.faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+          }] : []),
         ]}
       />
       <header className="border-b border-line pb-10 pt-2 lg:pb-16">
@@ -114,6 +136,16 @@ export default async function ArticlePage({ params }: PageProps<"/blog/[slug]">)
                   {s.blocks.map((b, i) => <Body key={i} block={b} />)}
                 </section>
               ))}
+              {post.faqs && (
+                <section id="faq" className="flex flex-col gap-4">
+                  <h2 className="t-h3">Frequently asked questions</h2>
+                  <dl className="flex flex-col gap-4">
+                    {post.faqs.map((f) => (
+                      <div key={f.q}><dt className="font-semibold">{f.q}</dt><dd className="mt-1 text-muted">{f.a}</dd></div>
+                    ))}
+                  </dl>
+                </section>
+              )}
             </div>
             <footer className="flex flex-col gap-5 border-t border-line pt-6">
               <div className="flex flex-col items-center gap-4 text-center md:flex-row md:justify-between md:text-left">

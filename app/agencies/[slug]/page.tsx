@@ -6,18 +6,19 @@ import { ArrowRight, ArrowUpRight, Building, Calendar, House, MapPin, Sparkles, 
 import { AgencyMiniCard, TierBadge } from "@/components/AgencyCard";
 import { Art } from "@/components/ui/Art";
 import { SwipeRow } from "@/components/SwipeRow";
-import { agencies, getAgency, place, type Agency } from "@/content/agencies";
+import { place, type Agency } from "@/content/agencies";
+import { safeHref } from "@/lib/safe-url";
+import { getAgencies, getAgency, getAgencyTestimonials } from "@/lib/cms";
 import { categories, categoryName } from "@/content/categories";
 import { categoryIcons } from "@/components/CategoryIcon";
 import { absolute, breadcrumbJsonLd, JsonLd } from "@/lib/jsonld";
 import { media } from "@/lib/media";
 import { pageMeta } from "@/lib/seo";
 
-export const dynamicParams = false;
-export const generateStaticParams = () => agencies.map((a) => ({ slug: a.slug }));
+export const generateStaticParams = async () => (await getAgencies()).map((a) => ({ slug: a.slug }));
 
 export async function generateMetadata({ params }: PageProps<"/agencies/[slug]">): Promise<Metadata> {
-  const agency = getAgency((await params).slug);
+  const agency = await getAgency((await params).slug);
   if (!agency) return {};
   const meta = pageMeta({
     title: `${agency.name}, ${agency.city} agency profile`,
@@ -37,12 +38,12 @@ function Sidebar({ agency }: { agency: Agency }) {
     <aside aria-label={`Contact ${agency.name}`} className="flex flex-col gap-6 md:grid md:grid-cols-2 lg:sticky lg:top-[calc(var(--nav-h)+24px)] lg:flex lg:self-start">
       <div className="flex flex-col gap-4 rounded-(--card-radius) border border-line p-6 text-center shadow-card lg:text-left">
         <h2 className="t-h3">Work with {agency.name}</h2>
-        <p className="t-small text-muted">Share your brief and hear back within 2 working days.</p>
+        <p className="t-small text-muted">Send this agency your brief. Most agencies reply within 2 working days.</p>
         <Link href={`/get-matched?agency=${agency.slug}`} className="flex whitespace-nowrap min-h-12 items-center justify-center rounded-full bg-dark px-6 font-medium text-white hover:bg-purple">Request a proposal</Link>
         <Link href="/get-matched" className="flex whitespace-nowrap min-h-12 items-center justify-center gap-2 rounded-full border border-dark/30 px-6 font-medium hover:border-dark">
           Get matched <ArrowRight className="size-4" aria-hidden />
         </Link>
-        <p className="t-small text-center text-muted">Takes about 3 minutes</p>
+        <p className="t-small text-center text-muted">Takes about 5 minutes</p>
       </div>
       <div className="flex flex-col items-center gap-3 rounded-(--card-radius) bg-purple-10 p-6 text-center lg:items-start lg:text-left">
         <h2 className="t-h3">Not sure this is the one?</h2>
@@ -55,14 +56,16 @@ function Sidebar({ agency }: { agency: Agency }) {
 }
 
 export default async function AgencyPage({ params }: PageProps<"/agencies/[slug]">) {
-  const agency = getAgency((await params).slug);
+  const agency = await getAgency((await params).slug);
   if (!agency) notFound();
   const p = agency.profile;
+  const [agencies, quotes] = await Promise.all([getAgencies(), getAgencyTestimonials(agency.slug)]);
 
   const sameCity = (a: Agency) => a.city === agency.city;
   const others = agencies.filter((a) => a.slug !== agency.slug).sort((a, b) => Number(sameCity(b)) - Number(sameCity(a))).slice(0, 3);
   const moreTitle = others.every(sameCity) ? `More agencies in ${agency.city}` : "More agencies in Kerala";
 
+  const website = safeHref(agency.website);
   const facts: [string, React.ReactNode][] = p
     ? [
         ["Website", <a key="w" href={`https://${p.website}`} target="_blank" rel="nofollow noopener noreferrer" className="inline-flex min-h-11 items-center gap-1 break-all text-blue">{p.website}<ArrowUpRight className="size-4" aria-hidden /></a>],
@@ -72,13 +75,14 @@ export default async function AgencyPage({ params }: PageProps<"/agencies/[slug]
         ...(agency.district ? [["District", agency.district] as [string, React.ReactNode]] : []), ["City", agency.city], ["Tier", agency.tier],
         ...(agency.founded ? [["Founded", String(agency.founded)] as [string, React.ReactNode]] : []),
         ...(agency.budget ? [["Budget per project", agency.budget] as [string, React.ReactNode]] : []),
-        ...(agency.website
-          ? [["Website", <a key="w" href={agency.website} target="_blank" rel="nofollow noopener noreferrer" className="inline-flex min-h-11 items-center gap-1 break-all text-blue">{agency.website.replace(/^https?:\/\/(www\.)?/, "")}<ArrowUpRight className="size-4" aria-hidden /></a>] as [string, React.ReactNode]]
+        ...(website
+          ? [["Website", <a key="w" href={website} target="_blank" rel="nofollow noopener noreferrer" className="inline-flex min-h-11 items-center gap-1 break-all text-blue">{website.replace(/^https?:\/\/(www\.)?/, "")}<ArrowUpRight className="size-4" aria-hidden /></a>] as [string, React.ReactNode]]
           : []),
       ];
 
   const tabs = [
     { id: "about", label: "About" }, { id: "services", label: "Services" },
+    ...(quotes.length ? [{ id: "testimonials", label: "Testimonials" }] : []),
     ...(p ? [{ id: "industries", label: "Industries" }, { id: "clients", label: "Clients" }, { id: "reviews", label: "Reviews" }, { id: "stories", label: "Success stories" }] : []),
   ];
 
@@ -172,6 +176,29 @@ export default async function AgencyPage({ params }: PageProps<"/agencies/[slug]
                 })}
               </ul>
             </section>
+
+            {quotes.length > 0 && (
+              <section id="testimonials" className="flex flex-col gap-4">
+                <h2 className="t-h2 lg:text-[32px] lg:leading-10">What clients say about {agency.name}</h2>
+                <ul className="grid gap-3 md:grid-cols-2">
+                  {quotes.map((t) => (
+                    <li key={t.name + t.quote.slice(0, 20)} className="rounded-3xl border border-blue-12 bg-blue-12/40 p-6">
+                      <figure className="flex h-full flex-col gap-4">
+                        <blockquote className="flex-1">“{t.quote}”</blockquote>
+                        <figcaption className="flex items-center gap-3">
+                          {t.photo?.src ? (
+                            <span className="relative size-12 shrink-0 overflow-hidden rounded-full"><Art media={t.photo} fill fit="cover" sizes="48px" className="!rounded-full" /></span>
+                          ) : (
+                            <Avatar name={t.name} size="md" />
+                          )}
+                          <span className="leading-5"><span className="block font-semibold">{t.name}</span><span className="t-small text-muted">{t.role}</span></span>
+                        </figcaption>
+                      </figure>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
 
             {p && (
               <>

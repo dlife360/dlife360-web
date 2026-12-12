@@ -13,9 +13,10 @@ import { ButtonLink } from "@/components/ui/Button";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Avatar } from "@/components/ui/Avatar";
 import { HomeCta } from "@/components/HomeCta";
-import { agencies, place } from "@/content/agencies";
 import { heroPoints, problems } from "@/content/home";
-import { authors, formatDate, posts, postTabs } from "@/content/posts";
+import { formatDate, postTabs } from "@/content/posts";
+import { getAgencies, getCopy, getPosts } from "@/lib/cms";
+import type { CopyOf } from "@/content/copy";
 import { site } from "@/content/site";
 import { media } from "@/lib/media";
 import { pageMeta } from "@/lib/seo";
@@ -41,19 +42,22 @@ function Points({ items, centered }: { items: { Icon: typeof Mail; text: string 
   );
 }
 
-function Hero() {
+// Illustrative only: the homepage never names real agencies in this card.
+const exampleMatches = [{ name: "Example Agency A", place: "Kochi, Ernakulam" }, { name: "Example Agency B", place: "Kozhikode" }];
+
+function Hero({ copy }: { copy: CopyOf<"homeCopy"> }) {
   return (
     <section className="py-8 md:py-16">
       <div className="wrap grid items-center gap-8 lg:grid-cols-[1fr_440px] xl:grid-cols-[1fr_520px]">
         <div className="flex flex-col items-center gap-6 text-center lg:items-start lg:gap-8 lg:text-left">
           <h1 className="t-display">
-            <span className="whitespace-nowrap">Discover Kerala&apos;s</span>
+            <span className="whitespace-nowrap">{copy.heroLine}</span>
             <span className="mt-2 flex items-center justify-center gap-2 whitespace-nowrap md:gap-3 lg:justify-start">
               <RotatingPill />
               agencies
             </span>
           </h1>
-          <Points centered items={heroPoints.map((p) => ({ Icon: pointIcons[p.icon], text: p.text }))} />
+          <Points centered items={heroPoints.map((p, i) => ({ Icon: pointIcons[p.icon], text: [copy.heroPoint1, copy.heroPoint2, copy.heroPoint3][i] }))} />
           <div className="flex w-full flex-col gap-3 md:w-auto md:flex-row">
             <ButtonLink href="/get-matched">Find your agency match</ButtonLink>
             <ButtonLink href="/agencies" variant="secondary" arrow>Browse agencies</ButtonLink>
@@ -80,12 +84,12 @@ function Hero() {
                   <p className="text-[20px] font-semibold leading-7">Performance marketing</p>
                   <p className="text-[13px]">We&apos;ve matched you with 2 agencies</p>
                 </div>
-                {agencies.slice(0, 2).map((a) => (
-                  <div key={a.slug} className="flex items-center gap-3">
+                {exampleMatches.map((a) => (
+                  <div key={a.name} className="flex items-center gap-3">
                     <Avatar name={a.name} size="sm" className="!size-11" />
                     <p className="leading-6">
                       <span className="block font-semibold">{a.name}</span>
-                      <span className="block text-[13px]">{place(a)}</span>
+                      <span className="block text-[13px]">{a.place}</span>
                     </p>
                   </div>
                 ))}
@@ -113,28 +117,29 @@ const paths = [
     points: [
       { Icon: FileText, text: "Share your brief, timeline and budget" },
       { Icon: UserCheck, text: "The DLife 360 team completes the assessment" },
-      { Icon: MailOpen, text: "Receive two handpicked agencies in 5 days" },
+      { Icon: MailOpen, text: "Receive two handpicked agencies in 5 working days" },
     ],
   },
 ];
 
-export default function Home() {
+export default async function Home() {
+  const [agencies, posts, copy] = await Promise.all([getAgencies(), getPosts(), getCopy("homeCopy")]);
   const featured = agencies.filter((a) => a.featured);
   const news = posts
     .map((p) => ({
       slug: p.slug, title: p.title, category: p.category, label: p.label ?? p.category, lead: Boolean(p.homeLead),
-      author: authors[p.author].name, meta: [formatDate(p.date), `${p.minutes} min read`],
-      art: p.image ? media(p.image) : null, gradient: p.gradient,
+      author: p.author.name, meta: [formatDate(p.date), `${p.minutes} min read`],
+      art: p.cover ?? (p.image ? media(p.image) : null), gradient: p.gradient,
     }));
 
   return (
     <>
-      <Hero />
+      <Hero copy={copy} />
 
       <section className="section bg-grey">
         <div className="wrap flex flex-col gap-(--header-gap)">
           <div className="flex flex-col items-center gap-2 text-center lg:flex-row lg:justify-between lg:text-left">
-            <h2 className="t-section">Vetted partners</h2>
+            <h2 className="t-section">{copy.vettedTitle}</h2>
             <Link href="/agencies" className="t-lead inline-flex min-h-11 items-center gap-1 font-medium text-blue">
               View all agencies ({agencies.length}) <ArrowRight className="size-4" aria-hidden />
             </Link>
@@ -147,7 +152,7 @@ export default function Home() {
 
       <section className="section">
         <div className="wrap flex flex-col gap-(--header-gap) lg:gap-16">
-          <SectionHeading title="Hiring an agency shouldn't be a gamble" intro="Brands and agencies in Kerala keep missing each other. DLife 360 is a system built to match both." />
+          <SectionHeading title={copy.problemTitle} intro={copy.problemIntro} />
           <ProblemSolution items={problems.map((p) => ({ ...p, art: media(p.art) }))} />
         </div>
       </section>
@@ -156,14 +161,14 @@ export default function Home() {
 
       <section className="section">
         <div className="wrap flex flex-col gap-(--header-gap)">
-          <SectionHeading title="16 specialized agency categories" intro="From growth performance marketing to high-craft visual production, explore partners sorted by core service discipline." />
+          <SectionHeading title={copy.categoriesTitle} intro={copy.categoriesIntro} />
           <CategoryPills />
         </div>
       </section>
 
       <section className="section bg-grey">
         <div className="wrap flex flex-col gap-(--header-gap) lg:gap-10">
-          <h2 className="t-section text-center">How would you like to discover your next agency?</h2>
+          <h2 className="t-section text-center">{copy.discoverTitle}</h2>
           <div className="grid items-center gap-(--card-gap) lg:grid-cols-2 lg:gap-8">
             {paths.map((p) => (
               <article key={p.title} className={`relative flex flex-col items-start gap-6 rounded-(--panel-radius) bg-white p-(--card-pad) lg:px-12 lg:pb-8 ${p.recommended ? "shadow-lift lg:pt-[72px]" : "border border-line lg:pt-12"}`}>
@@ -184,7 +189,7 @@ export default function Home() {
 
       <section className="section">
         <div className="wrap">
-          <NewsSection title="Trending brand news" tabs={postTabs} items={news} />
+          <NewsSection title={copy.newsTitle} tabs={postTabs} items={news} />
         </div>
       </section>
 

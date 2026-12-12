@@ -56,7 +56,17 @@ export type Agency = {
   profile?: Profile;
 };
 
-export const agencies: Agency[] = agencyListings;
+// The client sheet lists some agencies more than once (scraped from several platforms). The generated list is sorted by
+// score, so the first row for a name is the best one; later rows with the same name are dropped from the site.
+// The full list stays in agency-listings.ts and AGENCY-IMPORT-REPORT.md. Near matches such as "X" and "X Digital" are
+// not merged automatically: check those by hand.
+const seen = new Set<string>();
+export const agencies: Agency[] = agencyListings.filter((a) => {
+  const key = a.name.toLowerCase().replace(/[^a-z0-9]+/g, "");
+  if (seen.has(key)) return false;
+  seen.add(key);
+  return true;
+});
 
 /** Every service tag for an agency: its headline tags, then its categories. */
 export const allTags = (a: Agency) => {

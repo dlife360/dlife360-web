@@ -1,9 +1,9 @@
 import type { MediaKey } from "./media";
 
 export const heroPoints = [
-  { icon: "FileText", text: "Share your project needs" },
-  { icon: "Sparkles", text: "Connect with top agencies in just 5 minutes" },
-  { icon: "MailOpen", text: "Receive several proposals within 2 days" },
+  { icon: "FileText", text: "Share your brief in about 5 minutes" },
+  { icon: "Sparkles", text: "Get 2 vetted agencies in 5 working days" },
+  { icon: "MailOpen", text: "Free for brands, no obligation to hire" },
 ] as const;
 
 export const problems: { problem: string; body: string; solution: string; detail: string; art: MediaKey }[] = [
@@ -20,7 +20,7 @@ export const problems: { problem: string; body: string; solution: string; detail
 export const processSteps: { title: string; body: string; art: MediaKey }[] = [
   { title: "Submit requirement", body: "Fill out our structured brief with your objectives, target budget and timeline.", art: "process-1" },
   { title: "We assess your brief", body: "Our Bangalore and Kerala team reviews your goals, technical needs and domain nuances.", art: "process-2" },
-  { title: "We identify fit", body: "We cross-check current team capacity, verified work and track records across ~200 agencies.", art: "process-3" },
+  { title: "We identify fit", body: "We cross-check current team capacity, verified work and track records across our agency directory.", art: "process-3" },
   { title: "Decision support", body: "We deliver a tailored comparison deck featuring 2 high-fit agency recommendations.", art: "process-4" },
   { title: "Choose with confidence", body: "Meet both teams directly and kick off your partnership with full clarity.", art: "process-5" },
 ];

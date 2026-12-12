@@ -5,22 +5,52 @@ import { headers } from "next/headers";
 import { site } from "@/content/site";
 import { deliver, type Submission } from "@/lib/forms/deliver";
 import { CASE_STUDY, checkCaseStudy, checkLogo, checkWriteup, totalError } from "@/lib/forms/files";
+import sharp from "sharp";
 import { briefSteps, contactSchema, contributeSchema, listingSteps } from "@/lib/forms/schemas";
 
 export type FormResult = { ok: true; reference: string } | { ok: false; error: string };
 
 const invalid = { ok: false as const, error: "Some answers didn't pass our checks. Go back through the steps and try again." };
 
+// A small per-server speed limit. It only slows a single noisy visitor on one server instance: the real flood
+// protection is Cloudflare Turnstile plus the Vercel Firewall rate-limit rule (see SECURITY-PLAN.md).
+const recent = new Map<string, number[]>();
+const WINDOW_MS = 10 * 60_000;
+const MAX_PER_WINDOW = 6;
+function tooFast(ip: string | undefined) {
+  if (!ip) return false;
+  const now = Date.now();
+  const hits = (recent.get(ip) ?? []).filter((t) => now - t < WINDOW_MS);
+  hits.push(now);
+  recent.set(ip, hits);
+  if (recent.size > 5000) for (const [k, v] of recent) if (v.every((t) => now - t >= WINDOW_MS)) recent.delete(k);
+  return hits.length > MAX_PER_WINDOW;
+}
+
 async function passesSpamCheck(data: FormData) {
   if (data.get("company_url")) return false; // honeypot: people never see this field
-  const secret = process.env.TURNSTILE_SECRET_KEY;
-  if (!secret) return true;
   const ip = (await headers()).get("x-forwarded-for")?.split(",")[0]?.trim();
-  const res = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
-    method: "POST",
-    body: new URLSearchParams({ secret, response: String(data.get("turnstile") ?? ""), ...(ip && { remoteip: ip }) }),
-  });
-  return Boolean((await res.json().catch(() => null))?.success);
+  if (tooFast(ip)) return false;
+  const secret = process.env.TURNSTILE_SECRET_KEY;
+  // No spam check configured: allow it while developing, but never leave a live site's forms open to bots.
+  if (!secret) return process.env.NODE_ENV !== "production";
+  try {
+    const res = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+      method: "POST",
+      body: new URLSearchParams({ secret, response: String(data.get("turnstile") ?? ""), ...(ip && { remoteip: ip }) }),
+      signal: AbortSignal.timeout(5000),
+    });
+    return Boolean((await res.json().catch(() => null))?.success);
+  } catch {
+    return false;
+  }
+}
+
+/** An SVG is code, so it is turned into a plain PNG picture. Staff and the site only ever see the picture. */
+async function plainLogo(logo: File): Promise<File> {
+  if (logo.type !== "image/svg+xml") return logo;
+  const png = await sharp(Buffer.from(await logo.arrayBuffer()), { limitInputPixels: 4096 * 4096 }).resize(512, 512, { fit: "contain", background: { r: 0, g: 0, b: 0, alpha: 0 } }).png().toBuffer();
+  return new File([new Uint8Array(png)], logo.name.replace(/\.svg$/i, "") + ".png", { type: "image/png" });
 }
 
 function reference(prefix: string) {
@@ -70,7 +100,7 @@ export async function submitListing(data: FormData): Promise<FormResult> {
   const problem = (await checkLogo(logo)) ?? (await Promise.all(studies.map(checkCaseStudy))).find(Boolean) ?? totalError([logo, ...studies]);
   if (problem) return { ok: false, error: problem };
 
-  return send({ kind: "Agency application", reference: reference("AG"), replyTo: fields.workEmail, fields, files: [logo, ...studies] });
+  return send({ kind: "Agency application", reference: reference("AG"), replyTo: fields.workEmail, fields, files: [await plainLogo(logo), ...studies] });
 }
 
 export async function submitContact(data: FormData): Promise<FormResult> {

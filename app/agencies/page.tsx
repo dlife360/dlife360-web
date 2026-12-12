@@ -3,7 +3,7 @@ import Link from "next/link";
 import { AgencyCard } from "@/components/AgencyCard";
 import { DirectorySearch } from "@/components/agencies/DirectorySearch";
 import { Pagination } from "@/components/Pagination";
-import { agencies } from "@/content/agencies";
+import { getAgencies } from "@/lib/cms";
 import { X } from "lucide-react";
 import { categoryName, type CategorySlug } from "@/content/categories";
 import { directoryHref, hasFilters, parseFilters, searchAgencies, type Filters } from "@/lib/directory";
@@ -65,7 +65,8 @@ export async function generateMetadata({ searchParams }: PageProps<"/agencies">)
 
 export default async function AgenciesPage({ searchParams }: PageProps<"/agencies">) {
   const filters = parseFilters(await searchParams);
-  const { items, total, pages, page } = searchAgencies(filters);
+  const agencies = await getAgencies();
+  const { items, total, pages, page } = searchAgencies(agencies, filters);
 
   return (
     <>

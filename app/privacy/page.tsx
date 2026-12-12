@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { LegalPage } from "@/components/LegalPage";
-import { privacy } from "@/content/legal";
+import { getLegal } from "@/lib/cms";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
@@ -9,6 +9,6 @@ export const metadata: Metadata = pageMeta({
   path: "/privacy",
 });
 
-export default function PrivacyPage() {
-  return <LegalPage doc={privacy} />;
+export default async function PrivacyPage() {
+  return <LegalPage doc={await getLegal("privacy")} />;
 }

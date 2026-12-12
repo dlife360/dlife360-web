@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { ArrowLeft, ArrowRight, Check } from "lucide-react";
-import { roadmap } from "@/content/about";
+import type { AboutRoadmapItem } from "@/content/about";
 
 const LIVE = 0; // index of the milestone that is live today
 
@@ -14,7 +14,7 @@ function Dot({ i, active }: { i: number; active: boolean }) {
   );
 }
 
-export function Roadmap() {
+export function Roadmap({ items: roadmap }: { items: AboutRoadmapItem[] }) {
   const [step, setStep] = useState(0);
   const first = Math.min(step, roadmap.length - 2);
   const arrow = "inline-flex size-13 items-center justify-center rounded-full disabled:opacity-30";

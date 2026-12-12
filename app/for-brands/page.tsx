@@ -6,16 +6,15 @@ import { Avatar } from "@/components/ui/Avatar";
 import { MetaList } from "@/components/ui/MetaList";
 import { Check, MapPin, Users } from "lucide-react";
 import { ButtonLink } from "@/components/ui/Button";
-import { brandFaqs } from "@/content/faqs";
+import { getCopy, getFaqs, getTestimonials } from "@/lib/cms";
 import { site } from "@/content/site";
 import { media } from "@/lib/media";
 import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = pageMeta({
-  title: "For brands: get a shortlist of Kerala agencies",
-  description: "Share your brief. We assess vetted agencies across Kerala and send you 2 that fit. Free for brands, with no obligation to hire.",
-  path: "/for-brands",
-});
+export async function generateMetadata(): Promise<Metadata> {
+  const c = await getCopy("forBrandsCopy");
+  return pageMeta({ title: c.seoTitle, description: c.seoDescription, path: "/for-brands" });
+}
 
 const why = [
   { title: "Vetted agencies", text: "Every agency is reviewed for registration, portfolio and client references.", art: "brands-why-1" },
@@ -31,23 +30,25 @@ const steps = [
 
 const brief = [["Budget", "₹1L to ₹2L"], ["Start", "In 2 weeks"], ["Location", "Kochi"], ["Language", "Malayalam, English"]];
 const matches = [
-  { name: "Dovetail Creative", meta: "Kochi · 12 people", services: "Performance marketing, Meta ads", fit: "Fit 92%" },
-  { name: "Vantage Performance", meta: "Kozhikode · 20 people", services: "Performance marketing, SEO", fit: "Fit 88%" },
+  { name: "Example Agency A", meta: "Kochi · 12 people", services: "Performance marketing, Meta ads", fit: "Fit 92%" },
+  { name: "Example Agency B", meta: "Kozhikode · 20 people", services: "Performance marketing, SEO", fit: "Fit 88%" },
 ];
 
-export default function ForBrandsPage() {
+export default async function ForBrandsPage() {
+  const [brandFaqs, copy] = await Promise.all([getFaqs("brands"), getCopy("forBrandsCopy")]);
+  const [proof] = await getTestimonials("for-brands");
   return (
     <>
       <PageHero
-        eyebrow="For brands"
-        title="Find the right agency in Kerala, shortlisted for you"
-        text="Share your brief. We assess vetted agencies across Kerala and send you 2 that fit, in 5 working days."
+        eyebrow={copy.eyebrow}
+        title={copy.heroTitle}
+        text={copy.heroText}
         actions={<><ButtonLink href="/get-matched">Get matched</ButtonLink><ButtonLink href="/agencies" variant="outline">Browse agencies</ButtonLink></>}
-        note="Free for brands · No obligation to hire"
+        note={copy.heroNote}
         art={media("brands-hero")}
       />
 
-      <Band title="Why brands use DLife 360" intro="Skip the cold calls and endless proposals." grey>
+      <Band title={copy.whyTitle} intro={copy.whyIntro} grey>
         <SwipeRow label="Why brands use DLife 360" className="flex flex-col gap-2">
           {why.map((c) => (
             <ArtCard key={c.title} title={c.title} art={media(c.art)} filled>
@@ -57,7 +58,7 @@ export default function ForBrandsPage() {
         </SwipeRow>
       </Band>
 
-      <Band title="What a shortlist looks like" intro="An example of a brief and the two agencies we would send back.">
+      <Band title={copy.shortlistTitle} intro={copy.shortlistIntro}>
         <div className="grid gap-(--card-gap) lg:grid-cols-3">
           <article className="flex flex-col gap-4 rounded-(--card-radius) bg-grey p-(--card-pad) text-center lg:text-left">
             <p className="t-small font-medium text-purple">Your brief</p>
@@ -81,13 +82,14 @@ export default function ForBrandsPage() {
       </Band>
 
       <Proof
-        quote="We had two agencies to compare instead of twenty. Both understood our market from the first call."
-        name="Marketing head"
-        role="Real estate brand, Kochi"
+        quote={proof?.quote ?? "We had two agencies to compare instead of twenty. Both understood our market from the first call."}
+        name={proof?.name ?? "Marketing head"}
+        role={proof?.role ?? "Real estate brand, Kochi"}
+        photo={proof?.photo}
         stats={[{ value: "2", label: "agencies in every shortlist, no long lists" }, { value: "5", label: "working days from brief to shortlist" }]}
       />
 
-      <Band id="how-it-works" title="How it works" grey>
+      <Band id="how-it-works" title={copy.howTitle} grey>
         <SwipeRow as="ol" label="How it works" className="flex flex-col gap-2">
           {steps.map((s) => (
             <ArtCard key={s.title} title={s.title} art={media(s.art)} filled>
@@ -97,7 +99,7 @@ export default function ForBrandsPage() {
         </SwipeRow>
       </Band>
 
-      <Band title="Agencies across 16 categories" intro="From performance marketing to video production." align="center">
+      <Band title={copy.categoriesTitle} intro={copy.categoriesIntro} align="center">
         <div className="flex flex-col items-center gap-8">
           <CategoryPills />
           <ButtonLink href="/agencies" variant="outline">Browse all agencies</ButtonLink>
@@ -106,15 +108,15 @@ export default function ForBrandsPage() {
 
       <Faq
         name="brand-faq"
-        title="Questions brands ask"
+        title={copy.faqTitle}
         intro={`Anything else? WhatsApp us at ${site.whatsapp}.`}
         action={<ButtonLink href="/get-matched">Get matched</ButtonLink>}
         items={brandFaqs}
       />
 
       <ClosingCta
-        title="Tell us what you need"
-        text="Get a shortlist of 2 vetted agencies in 5 working days."
+        title={copy.ctaTitle}
+        text={copy.ctaText}
         action={<ButtonLink href="/get-matched" variant="outline" className="!border-white">Get matched</ButtonLink>}
       />
     </>

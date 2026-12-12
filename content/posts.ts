@@ -1,4 +1,5 @@
 // Sample articles from the Figma frames. Body copy is placeholder text.
+import type { ResolvedMedia } from "@/lib/media";
 import type { MediaKey } from "./media";
 
 export const postCategories = ["AI", "Creative", "Marketing", "Ecommerce", "Technology"] as const;
@@ -10,9 +11,9 @@ export const authors = {
   robert: { name: "Robert Rose", role: "Contributor, DLife 360", initial: "R" },
 } as const;
 
-export type Block = { type: "p"; text: string } | { type: "quote"; text: string } | { type: "image"; gradient: [string, string]; alt: string };
+export type Block = { type: "p"; text: string } | { type: "quote"; text: string; by?: string } | { type: "testimonial"; quote: string; name: string; role: string; photo?: ResolvedMedia } | { type: "image"; gradient: [string, string]; alt: string };
 
-export type Post = {
+type RawPost = {
   slug: string;
   title: string;
   category: PostCategory;
@@ -27,13 +28,20 @@ export type Post = {
   label?: string;
   homeLead?: boolean;
   featured?: boolean;
+  seoTitle?: string;
+  seoDescription?: string;
+  faqs?: { q: string; a: string }[];
   intro?: string[];
   sections?: { heading: string; blocks: Block[] }[];
 };
 
+export type Author = { name: string; role: string; initial: string };
+/** `cover` is a photo uploaded in Sanity; `image` is the older photo kept in public/images. */
+export type Post = Omit<RawPost, "author"> & { author: Author; cover?: ResolvedMedia };
+
 const todo: Block = { type: "p", text: "[Article body copy to come]" };
 
-export const posts: Post[] = [
+const rawPosts: RawPost[] = [
   {
     slug: "ceos-entering-new-sectors", title: "42% of CEOs enter new sectors. Is your business next?", category: "Marketing",
     excerpt: "What the latest CEO survey says about diversification, and how Kerala brands are choosing agency partners to move into new categories.",
@@ -85,6 +93,8 @@ export const posts: Post[] = [
     excerpt: "Why support teams are adding people to run their AI tools.",
     teaser: "Why support teams are adding AI managers.", author: "desk", date: "2026-11-05", minutes: 5, likes: 0, gradient: ["#1a1a2e", "#3563e9"], image: "news-business", homeLead: true },
 ];
+
+export const posts: Post[] = rawPosts.map((p) => ({ ...p, author: authors[p.author] }));
 
 export const getPost = (slug: string) => posts.find((p) => p.slug === slug);
 export const formatDate = (iso: string, withYear = false) =>

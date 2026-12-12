@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { LegalPage } from "@/components/LegalPage";
-import { terms } from "@/content/legal";
+import { getLegal } from "@/lib/cms";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
@@ -9,6 +9,6 @@ export const metadata: Metadata = pageMeta({
   path: "/terms",
 });
 
-export default function TermsPage() {
-  return <LegalPage doc={terms} />;
+export default async function TermsPage() {
+  return <LegalPage doc={await getLegal("terms")} />;
 }

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { BriefForm } from "@/components/forms/BriefForm";
 import { site } from "@/content/site";
+import { getAgencies } from "@/lib/cms";
 import { media } from "@/lib/media";
 import { pageMeta } from "@/lib/seo";
 
@@ -10,9 +11,11 @@ export const metadata: Metadata = pageMeta({
   path: "/get-matched",
 });
 
-export default function GetMatchedPage() {
+export default async function GetMatchedPage() {
+  const agencies = (await getAgencies()).map(({ slug, name }) => ({ slug, name }));
   return (
     <BriefForm
+      agencies={agencies}
       whatsapp={site.whatsapp}
       how={[
         { art: media("process-1"), text: "Share your brief: your goals, budget and timeline." },

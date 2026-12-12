@@ -56,6 +56,8 @@ export const listingSteps = [
     founded: z.string().trim().regex(/^(19|20)\d{2}$/, "Enter a four digit year").refine((v) => Number(v) <= new Date().getFullYear(), "That year is in the future"),
     teamSize: choice(o.teamSizes),
     description: text("a short description", 300),
+    alreadyListed: z.boolean().optional(),
+    listedAs: optional(120).optional(),
   }),
   z
     .object({

@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import { BlogPageView } from "@/lib/blog";
+import { getCopy } from "@/lib/cms";
 import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = pageMeta({
-  title: "Brand news and marketing insights from Kerala",
-  description: "What's moving brands, marketing and growth in Kerala right now, from the DLife 360 editorial team.",
-  path: "/blog",
-});
+export async function generateMetadata(): Promise<Metadata> {
+  const c = await getCopy("blogCopy");
+  return pageMeta({ title: c.seoTitle, description: c.seoDescription, path: "/blog" });
+}
 
-export default function BlogPage() {
+export default async function BlogPage() {
   return <BlogPageView page={1} />;
 }

@@ -18,7 +18,7 @@ const defaults: ListingValues = {
   name: "", website: "", district: "", founded: "", teamSize: "", description: "",
   primaryService: "", otherServices: [], industries: [], projectBudget: "", languages: [],
   portfolio: "", ref1Name: "", ref1Contact: "", ref2Name: "", ref2Contact: "",
-  contactName: "", contactRole: "", workEmail: "", dialCode: "+91", whatsapp: "", plan: "free", consent: false,
+  contactName: "", contactRole: "", workEmail: "", dialCode: "+91", whatsapp: "", plan: "free", consent: false, alreadyListed: false, listedAs: "",
 };
 
 const steps = [
@@ -31,8 +31,8 @@ const steps = [
 const nextLabels = ["Next: Services", "Next: Work and proof", "Next: Contact and plan", "Submit application"];
 
 const planNotes: Record<string, string> = {
-  free: "Basic directory listing and profile page.",
-  verified: "Verified badge, priority in matches and brief alerts. Pricing is a placeholder.",
+  free: "Directory listing and profile page.",
+  verified: "Verified badge and priority in matches, after our team reviews your details.",
 };
 
 function PlanPicker() {
@@ -44,7 +44,7 @@ function PlanPicker() {
       {plans.map((p) => (
         <label key={p.id} className={`flex cursor-pointer flex-col gap-1 rounded-2xl border p-4 ${selected === p.id ? "border-purple bg-purple-10" : "border-line"}`}>
           <span className="flex items-center gap-2.5"><input type="radio" value={p.id} className="size-4.5 accent-purple" {...register("plan")} />{p.name}</span>
-          <span className="t-h3 font-semibold">{p.price}{p.id === "verified" && " / year"}</span>
+          <span className="t-h4 font-semibold">{p.tagline}</span>
           <span className="t-small text-muted">{planNotes[p.id]}</span>
         </label>
       ))}
@@ -60,6 +60,7 @@ export function ListingForm({ how, whatsapp }: { how: HowItem[]; whatsapp: strin
   const [done, setDone] = useState<{ reference: string; name: string } | null>(null);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const alreadyListed = useWatch({ control: form.control, name: "alreadyListed" });
   const token = useRef("");
   const honeypot = useRef<HTMLInputElement>(null);
   const onToken = useCallback((t: string) => { token.current = t; }, []);
@@ -127,7 +128,7 @@ export function ListingForm({ how, whatsapp }: { how: HowItem[]; whatsapp: strin
       steps={steps}
       step={done ? 4 : step}
       how={how}
-      howNote="Free to list. Verified plans add a badge and priority in matches."
+      howNote="Verified listings are checked by our team and get a badge and priority in matches."
     >
       {done ? (
         <Confirmation
@@ -149,9 +150,13 @@ export function ListingForm({ how, whatsapp }: { how: HowItem[]; whatsapp: strin
             >
               {step === 0 && (
                 <>
+                  <FormGroup title="Already on DLife 360?">
+                    <CheckField name="alreadyListed">My agency is already listed on DLife 360</CheckField>
+                    {alreadyListed && <TextField name="listedAs" label="Name as it appears in the directory" placeholder="e.g. Your Agency Name" />}
+                  </FormGroup>
                   <FormGroup title="Agency details">
                     <div className="grid gap-5 md:grid-cols-2">
-                      <TextField name="name" label="Agency name" placeholder="e.g. Dovetail Creative" autoComplete="organization" />
+                      <TextField name="name" label="Agency name" placeholder="e.g. Your Agency Name" autoComplete="organization" />
                       <TextField name="website" label="Website" placeholder="https://" inputMode="url" />
                       <SelectField name="district" label="District" placeholder="Select district" options={o.districtOptions} />
                       <TextField name="founded" label="Year founded" placeholder="e.g. 2018" inputMode="numeric" maxLength={4} />

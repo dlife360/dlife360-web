@@ -43,8 +43,8 @@ export function Band({ title, intro, grey, id, align = "left", children }: {
 }
 
 /** Key numbers first, then the quote. */
-export function Proof({ quote, name, role, stats }: {
-  quote: string; name: string; role: string; stats: { value: string; label: string }[];
+export function Proof({ quote, name, role, photo, stats }: {
+  quote: string; name: string; role: string; photo?: ResolvedMedia; stats: { value: string; label: string }[];
 }) {
   return (
     <section className="section bg-purple-10">
@@ -61,7 +61,11 @@ export function Proof({ quote, name, role, stats }: {
           <span aria-hidden className="h-8 text-[56px] font-semibold leading-none text-purple">“</span>
           <blockquote className="t-h3">{quote}</blockquote>
           <figcaption className="flex flex-col items-center gap-3 lg:flex-row lg:gap-3.5">
-            <Avatar name={name} size="md" />
+            {photo?.src ? (
+              <span className="relative size-12 overflow-hidden rounded-full"><Art media={photo} fill fit="cover" sizes="48px" className="!rounded-full" /></span>
+            ) : (
+              <Avatar name={name} size="md" />
+            )}
             <span className="leading-5"><span className="block font-semibold">{name}</span><span className="t-small text-muted">{role}</span></span>
           </figcaption>
         </figure>

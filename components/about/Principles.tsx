@@ -3,12 +3,12 @@
 import { useState } from "react";
 import { Columns2, MapPin, TrendingUp, UserCheck, Users } from "lucide-react";
 import { Art } from "@/components/ui/Art";
-import { principles } from "@/content/about";
+import type { AboutPrinciple } from "@/content/about";
 import type { ResolvedMedia } from "@/lib/media";
 
 const icons = { UserCheck, MapPin, Columns2, TrendingUp, Users };
 
-export function Principles({ art }: { art: ResolvedMedia }) {
+export function Principles({ art, items: principles }: { art: ResolvedMedia; items: AboutPrinciple[] }) {
   const [active, setActive] = useState(0);
   return (
     <div className="grid gap-6 lg:grid-cols-2 lg:gap-10">
