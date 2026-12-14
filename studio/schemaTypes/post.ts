@@ -44,6 +44,18 @@ export const post = defineType({
           ],
           preview: { select: { title: "quote", subtitle: "by" } },
         }),
+        defineArrayMember({
+          type: "object", name: "tableBlock", title: "Table",
+          description: "A small comparison table. Cells are plain text.",
+          fields: [
+            defineField({ name: "head", title: "Column headings", type: "array", of: [{ type: "string" }], validation: (r) => r.required().min(2) }),
+            defineField({
+              name: "rows", type: "array",
+              of: [defineArrayMember({ type: "object", name: "tableRow", fields: [defineField({ name: "cells", type: "array", of: [{ type: "string" }] })], preview: { select: { title: "cells.0", subtitle: "cells.1" } } })],
+            }),
+          ],
+          preview: { select: { title: "head.0", subtitle: "head.1" }, prepare: ({ title, subtitle }) => ({ title: "Table", subtitle: [title, subtitle].filter(Boolean).join(" · ") }) },
+        }),
         defineArrayMember({ type: "reference", name: "testimonialBlock", title: "Testimonial", to: [{ type: "testimonial" }] }),
         defineArrayMember({ type: "image", options: { hotspot: true }, fields: [defineField({ name: "alt", type: "string", title: "Alt text" })] }),
       ],

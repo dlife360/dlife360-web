@@ -4,14 +4,15 @@ import { useState, type ReactNode } from "react";
 import { FeaturedCarousel } from "./FeaturedCarousel";
 import { PostCard, type CardPost } from "./PostCard";
 import { Pagination } from "@/components/Pagination";
-import { postTabs } from "@/content/posts";
+import { postTabsFor } from "@/content/posts";
 
 const grid = "grid gap-(--card-gap) md:grid-cols-2";
 
 export function BlogListing({ heading, featured, pagePosts, allPosts, page, pages }: {
   heading: ReactNode; featured: CardPost[]; pagePosts: CardPost[]; allPosts: CardPost[]; page: number; pages: number;
 }) {
-  const [tab, setTab] = useState<(typeof postTabs)[number]>("Latest");
+  const tabs = postTabsFor(allPosts);
+  const [tab, setTab] = useState("Latest");
   const latest = tab === "Latest";
   const top = pagePosts.slice(0, 4);
   const more = pagePosts.slice(4);
@@ -20,7 +21,7 @@ export function BlogListing({ heading, featured, pagePosts, allPosts, page, page
       <div className="flex min-w-0 flex-col items-center gap-4 text-center lg:flex-row lg:items-end lg:justify-between lg:text-left">
         {heading}
         <div role="group" aria-label="Article categories" className="no-scrollbar flex max-w-full gap-2 overflow-x-auto p-1">
-          {postTabs.map((t) => (
+          {tabs.map((t) => (
             <button key={t} type="button" aria-pressed={t === tab} onClick={() => setTab(t)} className={`min-h-11 shrink-0 rounded-full px-4 font-medium ${t === tab ? "bg-purple-10 text-purple" : "bg-wash text-muted"}`}>
               {t}
             </button>
@@ -28,7 +29,9 @@ export function BlogListing({ heading, featured, pagePosts, allPosts, page, page
         </div>
       </div>
 
-      {latest ? (
+      {allPosts.length === 0 ? (
+        <p className="py-16 text-center text-muted">New articles are on the way. Check back soon.</p>
+      ) : latest ? (
         <>
           <div className="grid gap-(--card-gap) lg:grid-cols-3">
             {featured.length > 0 && <div className="min-w-0"><FeaturedCarousel posts={featured} /></div>}

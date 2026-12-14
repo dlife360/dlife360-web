@@ -14,7 +14,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Avatar } from "@/components/ui/Avatar";
 import { HomeCta } from "@/components/HomeCta";
 import { heroPoints, problems } from "@/content/home";
-import { formatDate, postTabs } from "@/content/posts";
+import { formatDate, postTabsFor } from "@/content/posts";
 import { getAgencies, getCopy, getPosts } from "@/lib/cms";
 import type { CopyOf } from "@/content/copy";
 import { site } from "@/content/site";
@@ -190,11 +190,13 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="section">
-        <div className="wrap">
-          <NewsSection title={copy.newsTitle} tabs={postTabs} items={news} />
-        </div>
-      </section>
+      {news.length > 0 && (
+        <section className="section">
+          <div className="wrap">
+            <NewsSection title={copy.newsTitle} tabs={postTabsFor(posts)} items={news} />
+          </div>
+        </section>
+      )}
 
       <HomeCta />
     </>

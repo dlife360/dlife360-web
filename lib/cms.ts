@@ -8,7 +8,7 @@ import { agencyFaqs, brandFaqs } from "@/content/faqs";
 import { copyDefaults, pageCopy, type CopyOf, type CopyPage } from "@/content/copy";
 import { privacy as localPrivacy, terms as localTerms } from "@/content/legal";
 import { aboutText, afterListing as localAfterListing, checks as localChecks, principles as localPrinciples, roadmap as localRoadmap, stats as localStats } from "@/content/about";
-import { posts as localPosts, type Author, type Block, type Post, type PostCategory, postCategories } from "@/content/posts";
+import { isLive, posts as localPosts, type Author, type Block, type Post, type PostCategory, postCategories } from "@/content/posts";
 import { testimonials as localTestimonials } from "@/content/testimonials";
 import type { FaqItem } from "@/components/marketing";
 import { media, type ResolvedMedia } from "@/lib/media";
@@ -86,8 +86,12 @@ export const getAgency = async (slug: string) => (await getAgencies()).find((a) 
 
 // ---------------------------------------------------------------- articles
 
-type Span = { text?: string };
-type PortableBlock = { _type: string; style?: string; children?: Span[]; quote?: string; by?: string; testimonial?: { name: string; role: string | null; quote: string; photo: SanityImage } | null };
+type Span = { text?: string; marks?: string[] };
+type PortableBlock = {
+  _type: string; style?: string; listItem?: string; children?: Span[]; markDefs?: { _key: string; _type: string; href?: string }[]; quote?: string; by?: string;
+  head?: string[] | null; rows?: { cells: string[] | null }[] | null;
+  testimonial?: { name: string; role: string | null; quote: string; photo: SanityImage } | null;
+};
 type PostDoc = {
   slug: string; title: string; category: string; excerpt: string | null; teaser: string | null; date: string; minutes: number | null;
   featured: boolean | null; homeLead: boolean | null; seoTitle: string | null; seoDescription: string | null; faqs: { question: string; answer: string }[] | null; body: PortableBlock[] | null; author: { name: string; role: string | null } | null;
@@ -97,28 +101,53 @@ type PostDoc = {
 const fallbackAuthor: Author = { name: "DLIFE360 Desk", role: "Editorial team, DLife 360", initial: "D" };
 const fallbackGradient: [string, string] = ["#a78bfa", "#2e1065"];
 
+/** The text of a rich-text block, with links written as [words](/path), which the article page draws as links. */
+function blockText(b: PortableBlock) {
+  const hrefs = new Map((b.markDefs ?? []).filter((m) => m._type === "link" && m.href).map((m) => [m._key, m.href!]));
+  return (b.children ?? [])
+    .map((c) => {
+      const text = c.text ?? "";
+      const href = (c.marks ?? []).map((m) => hrefs.get(m)).find(Boolean);
+      return href && text.trim() ? `[${text}](${href})` : text;
+    })
+    .join("")
+    .trim();
+}
+
 /** Turns the Studio's rich text back into the intro + sections the article page renders. */
 function toSections(body: PortableBlock[]) {
   const intro: string[] = [];
   const sections: { heading: string; blocks: Block[] }[] = [];
+  const add = (block: Block, lead = "In their words") => {
+    if (!sections.length) sections.push({ heading: lead, blocks: [] });
+    sections.at(-1)!.blocks.push(block);
+  };
+  let inList = false;
   for (const b of body) {
+    const wasList = inList;
+    inList = false;
     if (b._type === "testimonialBlock" && b.testimonial) {
       const t = b.testimonial;
-      const block: Block = { type: "testimonial", quote: t.quote, name: t.name, role: t.role ?? "", photo: toMedia(t.photo, t.name) };
-      if (sections.length) sections.at(-1)!.blocks.push(block);
-      else sections.push({ heading: "In their words", blocks: [block] });
+      add({ type: "testimonial", quote: t.quote, name: t.name, role: t.role ?? "", photo: toMedia(t.photo, t.name) });
       continue;
     }
     if (b._type === "pullQuote" && b.quote) {
-      const block: Block = { type: "quote", text: b.quote, by: b.by || undefined };
-      if (sections.length) sections.at(-1)!.blocks.push(block);
-      else sections.push({ heading: "In their words", blocks: [block] });
+      add({ type: "quote", text: b.quote, by: b.by || undefined });
+      continue;
+    }
+    if (b._type === "tableBlock" && b.head?.length) {
+      add({ type: "table", head: b.head, rows: (b.rows ?? []).map((r) => r.cells ?? []) }, "Overview");
       continue;
     }
     if (b._type !== "block") continue;
-    const text = (b.children ?? []).map((c) => c.text ?? "").join("").trim();
+    const text = blockText(b);
     if (!text) continue;
-    if (b.style === "h2" || b.style === "h3") sections.push({ heading: text, blocks: [] });
+    if (b.listItem) {
+      const last = sections.at(-1)?.blocks.at(-1);
+      if (wasList && last?.type === "list") last.items.push(text);
+      else add({ type: "list", items: [text] }, "Overview");
+      inList = true;
+    } else if (b.style === "h2" || b.style === "h3") sections.push({ heading: text, blocks: [] });
     else if (sections.length) sections.at(-1)!.blocks.push(b.style === "blockquote" ? { type: "quote", text } : { type: "p", text });
     else intro.push(text);
   }
@@ -134,10 +163,10 @@ export const getPosts = cache(async (): Promise<Post[]> => {
     }`,
     "post",
   );
-  if (!docs) return localPosts;
+  if (!docs) return localPosts.filter((p) => isLive(p));
   // Cover art, like counts and card gradients still live in the code; articles added in the Studio get defaults.
   const local = new Map(localPosts.map((p) => [p.slug, p]));
-  return docs.map((d) => {
+  return docs.filter((d) => isLive(d)).map((d) => {
     const base = local.get(d.slug);
     const { intro, sections } = toSections(d.body ?? []);
     return {
