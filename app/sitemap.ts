@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { blogPageCount } from "@/lib/blog";
 import { getAgencies, getPageSlugs, getPosts } from "@/lib/cms";
+import { showDates } from "@/content/posts";
 import { absolute } from "@/lib/jsonld";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -11,6 +12,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     ...[...fixed, ...paged, ...pageSlugs.map((s) => `/${s}`)].map((path) => ({ url: absolute(path) })),
     ...agencies.map((a) => ({ url: absolute(`/agencies/${a.slug}`) })),
-    ...posts.map((p) => ({ url: absolute(`/blog/${p.slug}`), lastModified: p.date })),
+    ...posts.map((p) => ({ url: absolute(`/blog/${p.slug}`), ...(showDates && { lastModified: p.date }) })),
   ];
 }

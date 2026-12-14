@@ -1120,8 +1120,8 @@ const rawPosts: RawPost[] = [
 
 export const posts: Post[] = rawPosts.map((p) => ({ ...p, author: authors[p.author] }));
 
-/** Articles dated in the future stay hidden until their day (UTC). */
-export const isLive = (p: { date: string }, now = new Date()) => p.date <= now.toISOString().slice(0, 10);
+/** Publish dates are kept (they set the order) but not shown anywhere until the team confirms them. Set to true to show them again. */
+export const showDates: boolean = false;
 
 export const getPost = (slug: string) => posts.find((p) => p.slug === slug);
 export const formatDate = (iso: string, withYear = false) =>

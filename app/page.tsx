@@ -14,7 +14,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Avatar } from "@/components/ui/Avatar";
 import { HomeCta } from "@/components/HomeCta";
 import { heroPoints, problems } from "@/content/home";
-import { formatDate, postTabsFor } from "@/content/posts";
+import { formatDate, postTabsFor, showDates } from "@/content/posts";
 import { getAgencies, getCopy, getPosts } from "@/lib/cms";
 import type { CopyOf } from "@/content/copy";
 import { site } from "@/content/site";
@@ -131,7 +131,7 @@ export default async function Home() {
   const news = posts
     .map((p) => ({
       slug: p.slug, title: p.title, category: p.category, label: p.label ?? p.category, lead: Boolean(p.homeLead),
-      author: p.author.name, meta: [formatDate(p.date), `${p.minutes} min read`],
+      author: p.author.name, meta: [...(showDates ? [formatDate(p.date)] : []), `${p.minutes} min read`],
       art: p.cover ?? (p.image ? media(p.image) : null), gradient: p.gradient,
     }));
 

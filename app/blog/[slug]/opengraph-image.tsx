@@ -1,6 +1,6 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import { formatDate } from "@/content/posts";
+import { formatDate, showDates } from "@/content/posts";
 import { getPost, getPosts } from "@/lib/cms";
 import { ogImage, ogSize } from "@/lib/og";
 
@@ -15,5 +15,5 @@ export default async function Image({ params }: { params: Promise<{ slug: string
   const post = (await getPost(slug))!;
   const banner = await readFile(path.join(process.cwd(), "public/images/blog", `${path.basename(slug)}.png`)).catch(() => null);
   if (banner) return new Response(new Uint8Array(banner), { headers: { "Content-Type": "image/png", "Cache-Control": "public, max-age=31536000, immutable" } });
-  return ogImage({ eyebrow: post.category, title: post.title, detail: `${post.author.name} · ${formatDate(post.date, true)}` });
+  return ogImage({ eyebrow: post.category, title: post.title, detail: showDates ? `${post.author.name} · ${formatDate(post.date, true)}` : post.author.name });
 }
