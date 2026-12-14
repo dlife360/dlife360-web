@@ -2,9 +2,8 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { FormProvider, useFormContext, useWatch } from "react-hook-form";
+import { FormProvider, useWatch } from "react-hook-form";
 import { submitListing } from "@/app/actions";
-import { plans } from "@/content/plans";
 import { checkCaseStudy, checkLogo, totalError } from "@/lib/forms/files";
 import * as o from "@/lib/forms/options";
 import { listingSteps, type ListingValues } from "@/lib/forms/schemas";
@@ -25,32 +24,10 @@ const steps = [
   { title: "Agency basics", hint: "Name, location and team" },
   { title: "Services and industries", hint: "What you do and for whom" },
   { title: "Work and proof", hint: "Portfolio and references (optional)" },
-  { title: "Contact and plan", hint: "How we reach you" },
+  { title: "Contact", hint: "How we reach you" },
   { title: "Thank you", hint: "Your application ID and what happens next" },
 ];
-const nextLabels = ["Next: Services", "Next: Work and proof", "Next: Contact and plan", "Submit application"];
-
-const planNotes: Record<string, string> = {
-  free: "Directory listing and profile page.",
-  verified: "Verified badge and priority in matches, after our team reviews your details.",
-};
-
-function PlanPicker() {
-  const { register } = useFormContext();
-  const selected = useWatch({ name: "plan" });
-  return (
-    <fieldset className="grid gap-4 md:grid-cols-2">
-      <legend className="sr-only">Plan</legend>
-      {plans.map((p) => (
-        <label key={p.id} className={`flex cursor-pointer flex-col gap-1 rounded-2xl border p-4 ${selected === p.id ? "border-purple bg-purple-10" : "border-line"}`}>
-          <span className="flex items-center gap-2.5"><input type="radio" value={p.id} className="size-4.5 accent-purple" {...register("plan")} />{p.name}</span>
-          <span className="t-h4 font-semibold">{p.tagline}</span>
-          <span className="t-small text-muted">{planNotes[p.id]}</span>
-        </label>
-      ))}
-    </fieldset>
-  );
-}
+const nextLabels = ["Next: Services", "Next: Work and proof", "Next: Contact", "Submit application"];
 
 export function ListingForm({ how, whatsapp }: { how: HowItem[]; whatsapp: string }) {
   const { form, step, setStep, restored, clear } = useWizard<ListingValues>("dlife360:listing", listingSteps, defaults);
@@ -209,8 +186,7 @@ export function ListingForm({ how, whatsapp }: { how: HowItem[]; whatsapp: strin
                       <PhoneField name="whatsapp" label="WhatsApp number" placeholder="98765 43210" codes={o.dialCodes} />
                     </div>
                   </FormGroup>
-                  <FormGroup title="Choose your plan">
-                    <PlanPicker />
+                  <FormGroup title="Almost done">
                     <CheckField name="consent">I agree to the <Link href="/terms" target="_blank" className="text-purple underline">Terms and conditions</Link> and <Link href="/privacy" target="_blank" className="text-purple underline">Privacy policy</Link></CheckField>
                     <Spam onToken={onToken} honeypot={honeypot} />
                   </FormGroup>
