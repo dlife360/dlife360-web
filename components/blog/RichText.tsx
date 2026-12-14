@@ -43,25 +43,43 @@ export function List({ items }: { items: string[] }) {
   );
 }
 
+/** A real table from tablet width up. On phones each row becomes a small card, so no column is ever cut off. */
 export function DataTable({ head, rows }: { head: string[]; rows: string[][] }) {
   return (
-    <div className="overflow-x-auto rounded-2xl bg-white" tabIndex={0} role="region" aria-label="Table, scrolls sideways on small screens">
-      <table className="t-small w-full min-w-[560px] border-collapse text-left">
-        <thead>
-          <tr className="border-b border-line bg-purple-10">
-            {head.map((h) => <th key={h} scope="col" className="px-4 py-3 font-semibold text-dark">{h}</th>)}
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((r, i) => (
-            <tr key={i} className="border-b border-line last:border-0">
-              {r.map((c, j) => (j === 0
-                ? <th key={j} scope="row" className="px-4 py-3 align-top font-medium text-dark">{c}</th>
-                : <td key={j} className="px-4 py-3 align-top text-muted"><Inline text={c} /></td>))}
+    <>
+      <div className="hidden overflow-x-auto rounded-2xl bg-white md:block">
+        <table className="t-small w-full border-collapse text-left">
+          <thead>
+            <tr className="border-b border-line bg-purple-10">
+              {head.map((h) => <th key={h} scope="col" className="px-4 py-3 font-semibold text-dark">{h}</th>)}
             </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+          </thead>
+          <tbody>
+            {rows.map((r, i) => (
+              <tr key={i} className="border-b border-line last:border-0">
+                {r.map((c, j) => (j === 0
+                  ? <th key={j} scope="row" className="px-4 py-3 align-top font-medium text-dark">{c}</th>
+                  : <td key={j} className="px-4 py-3 align-top text-muted"><Inline text={c} /></td>))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <ul className="flex flex-col gap-3 md:hidden">
+        {rows.map((r, i) => (
+          <li key={i} className="rounded-2xl bg-white p-4">
+            <p className="font-semibold text-dark">{r[0]}</p>
+            <dl className="mt-2 flex flex-col gap-2">
+              {r.slice(1).map((c, j) => (
+                <div key={j} className="t-small">
+                  <dt className="font-medium text-dark">{head[j + 1]}</dt>
+                  <dd className="text-muted"><Inline text={c} /></dd>
+                </div>
+              ))}
+            </dl>
+          </li>
+        ))}
+      </ul>
+    </>
   );
 }
