@@ -24,9 +24,9 @@ const defaults: ListingValues = {
 const steps = [
   { title: "Agency basics", hint: "Name, location and team" },
   { title: "Services and industries", hint: "What you do and for whom" },
-  { title: "Work and proof", hint: "Portfolio and references" },
+  { title: "Work and proof", hint: "Portfolio and references (optional)" },
   { title: "Contact and plan", hint: "How we reach you" },
-  { title: "Confirmation", hint: "Your application ID and next steps" },
+  { title: "Thank you", hint: "Your application ID and what happens next" },
 ];
 const nextLabels = ["Next: Services", "Next: Work and proof", "Next: Contact and plan", "Submit application"];
 
@@ -185,16 +185,16 @@ export function ListingForm({ how, whatsapp }: { how: HowItem[]; whatsapp: strin
               {step === 2 && (
                 <>
                   <FormGroup title="Portfolio">
-                    <TextField name="portfolio" label="Portfolio link" placeholder="https://behance.net/your-agency" inputMode="url" />
-                    <FileDrop label="Case studies" accept="application/pdf" hint="PDF, up to 10 MB each, max 3 files" multiple max={3} files={studies} check={checkCaseStudy} onChange={(f) => { setStudies(f); setFileError(""); }} error={fileError || totalError([...logo, ...studies]) || undefined} />
+                    <TextField name="portfolio" label="Portfolio link" optional placeholder="https://behance.net/your-agency" inputMode="url" />
+                    <FileDrop label="Case studies (optional)" accept="application/pdf" hint="PDF, up to 10 MB each, max 3 files" multiple max={3} files={studies} check={checkCaseStudy} onChange={(f) => { setStudies(f); setFileError(""); }} error={fileError || totalError([...logo, ...studies]) || undefined} />
                   </FormGroup>
                   <FormGroup title="Client references">
-                    <p className="t-small text-muted">We may call one reference before approving your profile.</p>
+                    <p className="t-small text-muted">References and portfolio are optional, but they speed up approval. We may call one reference before approving your profile.</p>
                     <div className="grid gap-5 md:grid-cols-2">
-                      <TextField name="ref1Name" label="Reference 1: name and company" placeholder="e.g. Rahul, Kochi Villas" />
-                      <TextField name="ref1Contact" label="Reference 1: phone or email" placeholder="+91" />
-                      <TextField name="ref2Name" label="Reference 2: name and company" placeholder="e.g. Meera, Thrissur Clinics" />
-                      <TextField name="ref2Contact" label="Reference 2: phone or email" placeholder="+91" />
+                      <TextField name="ref1Name" optional label="Reference 1: name and company" placeholder="e.g. Rahul, Kochi Villas" />
+                      <TextField name="ref1Contact" optional label="Reference 1: phone or email" placeholder="+91" />
+                      <TextField name="ref2Name" optional label="Reference 2: name and company" placeholder="e.g. Meera, Thrissur Clinics" />
+                      <TextField name="ref2Contact" optional label="Reference 2: phone or email" placeholder="+91" />
                     </div>
                   </FormGroup>
                 </>

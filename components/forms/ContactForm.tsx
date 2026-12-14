@@ -8,6 +8,7 @@ import { contactRoles } from "@/lib/forms/options";
 import { contactSchema, type ContactValues } from "@/lib/forms/schemas";
 import { ChoiceField, CountedField, TextField } from "./fields";
 import { Spam } from "./Spam";
+import { ThankYou } from "./ThankYou";
 
 export function ContactForm() {
   const form = useForm<ContactValues>({ resolver: zodResolver(contactSchema), defaultValues: { fullName: "", email: "", iam: "Brand", message: "" } });
@@ -36,10 +37,13 @@ export function ContactForm() {
 
   if (sent)
     return (
-      <div role="status" className="flex flex-col gap-3">
-        <h2 className="t-h3">Message sent</h2>
-        <p className="text-muted">Thanks for writing. We usually reply within one working day. Your reference is <strong className="text-dark">{sent}</strong>.</p>
-      </div>
+      <ThankYou
+        title="Thank you. Your message is sent."
+        text="Thanks for writing to DLife 360. We usually reply within one working day, by email."
+        reference={sent}
+        steps={["Message received", "Our team reads it and picks it up.", "You get a reply by email."]}
+        links={[{ href: "/", label: "Back to home" }, { href: "/agencies", label: "Browse agencies" }]}
+      />
     );
 
   return (
