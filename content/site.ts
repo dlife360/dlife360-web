@@ -9,11 +9,11 @@ export const site = {
   region: "Kerala",
   country: "India",
   whatsapp: "[+91 number]",
-  // Add profile URLs to turn the footer icons into links.
+  // A footer icon shows only for a link filled in here.
   socials: [
-    { name: "LinkedIn", url: "" },
-    { name: "Instagram", url: "" },
-    { name: "Facebook", url: "" },
+    { name: "LinkedIn", url: "https://www.linkedin.com/company/dlife360" },
+    { name: "Instagram", url: "https://www.instagram.com/dlife360_" },
+    { name: "Facebook", url: "https://www.facebook.com/dlife360" },
   ],
 };
 
