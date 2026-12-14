@@ -71,13 +71,23 @@ export const listingSteps = [
       if (v.otherServices.includes(v.primaryService))
         ctx.addIssue({ code: "custom", path: ["otherServices"], message: "Your primary service is already counted" });
     }),
-  z.object({
-    portfolio: url("a portfolio link"),
-    ref1Name: text("a name and company"),
-    ref1Contact: text("a phone number or email"),
-    ref2Name: text("a name and company"),
-    ref2Contact: text("a phone number or email"),
-  }),
+  // Work and proof is optional. If someone starts a reference, they finish it (name and a way to reach them).
+  z
+    .object({
+      portfolio: z.union([z.literal(""), url("a portfolio link")]),
+      ref1Name: optional(120),
+      ref1Contact: optional(120),
+      ref2Name: optional(120),
+      ref2Contact: optional(120),
+    })
+    .superRefine((v, ctx) => {
+      for (const n of ["ref1", "ref2"] as const) {
+        const name = v[`${n}Name`].trim();
+        const contact = v[`${n}Contact`].trim();
+        if (name && !contact) ctx.addIssue({ code: "custom", path: [`${n}Contact`], message: "Add a phone number or email, or clear the name" });
+        if (contact && !name) ctx.addIssue({ code: "custom", path: [`${n}Name`], message: "Add a name and company, or clear the contact" });
+      }
+    }),
   z.object({
     contactName: text("your full name"),
     contactRole: text("your role", 80),

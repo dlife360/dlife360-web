@@ -10,6 +10,7 @@ import { contributeSchema, type ContributeValues } from "@/lib/forms/schemas";
 import { CheckField, TextField } from "./fields";
 import { FileDrop } from "./FileDrop";
 import { Spam } from "./Spam";
+import { ThankYou } from "./ThankYou";
 
 export function ContributeForm({ title, intro }: { title: string; intro: string }) {
   const form = useForm<ContributeValues>({
@@ -47,12 +48,13 @@ export function ContributeForm({ title, intro }: { title: string; intro: string 
 
   if (sent)
     return (
-      <div role="status" className="flex flex-col gap-3">
-        <h2 className="t-h3">Thanks, {sent.name}. Your write-up is in.</h2>
-        <p className="text-muted">
-          We&apos;ll read it and reply by email. Your reference is <strong className="text-dark">{sent.reference}</strong>, so quote it if you write to us.
-        </p>
-      </div>
+      <ThankYou
+        title={`Thank you for submitting, ${sent.name}.`}
+        text="Your write-up is with our editorial team."
+        reference={sent.reference}
+        steps={["Write-up received", "Our team reads it. We may edit it before publishing.", "We email you with our decision."]}
+        links={[{ href: "/blog", label: "Read the blog" }, { href: "/", label: "Back to home" }]}
+      />
     );
 
   return (

@@ -21,7 +21,7 @@ const defaults: BriefValues = {
 const steps = [
   { title: "About your project", hint: "Services, budget and location" },
   { title: "Contact details", hint: "How we reach you" },
-  { title: "Confirmation", hint: "Your brief ID and next steps" },
+  { title: "Thank you", hint: "Your brief ID and what happens next" },
 ];
 
 function Location({ control }: { control: Control<BriefValues> }) {
