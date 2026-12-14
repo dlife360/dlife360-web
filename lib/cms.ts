@@ -8,7 +8,7 @@ import { agencyFaqs, brandFaqs } from "@/content/faqs";
 import { copyDefaults, pageCopy, type CopyOf, type CopyPage } from "@/content/copy";
 import { privacy as localPrivacy, terms as localTerms } from "@/content/legal";
 import { aboutText, afterListing as localAfterListing, checks as localChecks, principles as localPrinciples, roadmap as localRoadmap, stats as localStats } from "@/content/about";
-import { isLive, posts as localPosts, type Author, type Block, type Post, type PostCategory, postCategories } from "@/content/posts";
+import { posts as localPosts, type Author, type Block, type Post, type PostCategory, postCategories } from "@/content/posts";
 import { testimonials as localTestimonials } from "@/content/testimonials";
 import type { FaqItem } from "@/components/marketing";
 import { media, type ResolvedMedia } from "@/lib/media";
@@ -163,10 +163,10 @@ export const getPosts = cache(async (): Promise<Post[]> => {
     }`,
     "post",
   );
-  if (!docs) return localPosts.filter((p) => isLive(p));
+  if (!docs) return localPosts;
   // Cover art, like counts and card gradients still live in the code; articles added in the Studio get defaults.
   const local = new Map(localPosts.map((p) => [p.slug, p]));
-  return docs.filter((d) => isLive(d)).map((d) => {
+  return docs.map((d) => {
     const base = local.get(d.slug);
     const { intro, sections } = toSections(d.body ?? []);
     return {

@@ -4,7 +4,7 @@ import { Avatar } from "@/components/ui/Avatar";
 import { Cover } from "./Cover";
 import { LikeButton } from "@/components/LikeButton";
 import { ShareButton } from "@/components/ShareButton";
-import { formatDate, type Post } from "@/content/posts";
+import { formatDate, showDates, type Post } from "@/content/posts";
 import type { ResolvedMedia } from "@/lib/media";
 
 export type CardPost = Post & { art: ResolvedMedia | null };
@@ -25,7 +25,7 @@ export function PostCard({ post, compact }: { post: CardPost; compact?: boolean 
         <div className="t-small flex min-w-0 flex-col gap-0.5 leading-5">
           <span className="truncate font-medium">{author.name}</span>
           <span className="flex flex-wrap items-center gap-x-3 text-muted">
-            <span className="flex items-center gap-1"><Calendar className="size-3.5 shrink-0" aria-hidden /><time dateTime={post.date}>{formatDate(post.date)}</time></span>
+            {showDates && <span className="flex items-center gap-1"><Calendar className="size-3.5 shrink-0" aria-hidden /><time dateTime={post.date}>{formatDate(post.date)}</time></span>}
             <span className="flex items-center gap-1"><Clock className="size-3.5 shrink-0" aria-hidden />{post.minutes} min read</span>
           </span>
         </div>

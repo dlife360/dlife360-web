@@ -11,7 +11,7 @@ import { Toc } from "@/components/blog/Toc";
 import { LikeButton } from "@/components/LikeButton";
 import { ShareButton } from "@/components/ShareButton";
 import { ButtonLink } from "@/components/ui/Button";
-import { formatDate, type Block } from "@/content/posts";
+import { formatDate, showDates, type Block } from "@/content/posts";
 import { getPost, getPosts } from "@/lib/cms";
 import { absolute, breadcrumbJsonLd, JsonLd } from "@/lib/jsonld";
 import { withArt } from "@/lib/blog";
@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): P
   const meta = pageMeta({ title: post.seoTitle || post.title, description: post.seoDescription || post.excerpt, path: `/blog/${post.slug}` });
   delete meta.openGraph?.images; // opengraph-image.tsx in this folder
   delete meta.twitter?.images;
-  return { ...meta, openGraph: { ...meta.openGraph, type: "article", publishedTime: post.date, authors: [post.author.name] } };
+  return { ...meta, openGraph: { ...meta.openGraph, type: "article", ...(showDates && { publishedTime: post.date }), authors: [post.author.name] } };
 }
 
 const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -80,7 +80,7 @@ export default async function ArticlePage({ params }: PageProps<"/blog/[slug]">)
           breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Blog", path: "/blog" }, { name: post.title, path }]),
           {
             "@context": "https://schema.org", "@type": "BlogPosting", headline: post.title, description: post.excerpt,
-            datePublished: post.date, dateModified: post.date, mainEntityOfPage: absolute(path), image: absolute(`${path}/opengraph-image`),
+            ...(showDates && { datePublished: post.date, dateModified: post.date }), mainEntityOfPage: absolute(path), image: absolute(`${path}/opengraph-image`),
             author: { "@type": post.author.name === "DLIFE360 Desk" ? "Organization" : "Person", name: author.name },
             publisher: { "@id": `${absolute()}/#organization` }, inLanguage: "en-IN",
           },
@@ -111,7 +111,7 @@ export default async function ArticlePage({ params }: PageProps<"/blog/[slug]">)
             {post.intro && <h2 className="t-h3">The short version</h2>}
             {post.intro?.map((t) => <p key={t} className="text-muted"><Inline text={t} /></p>)}
             <dl>
-              {[["Category", post.category], ["Published", formatDate(post.date, true)], ["Read time", `${post.minutes} min`], ["Author", author.name]].map(([k, v]) => (
+              {[["Category", post.category], ...(showDates ? [["Published", formatDate(post.date, true)]] : []), ["Read time", `${post.minutes} min`], ["Author", author.name]].map(([k, v]) => (
                 <div key={k} className="t-small flex justify-between gap-4 border-b border-line py-3">
                   <dt className="font-semibold">{k}</dt><dd className="text-muted">{v}</dd>
                 </div>

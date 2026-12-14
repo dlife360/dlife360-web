@@ -18,7 +18,7 @@ function Meta({ author, parts, muted }: { author: string; parts: string[]; muted
       <span className="font-medium">{author}</span>
       <span className={`flex flex-wrap items-center gap-x-3 ${muted}`}>
         {parts.map((part, i) => (
-          <span key={part} className="flex items-center gap-1">{i === 0 ? <Calendar className="size-3.5" aria-hidden /> : <Clock className="size-3.5" aria-hidden />}{part}</span>
+          <span key={part} className="flex items-center gap-1">{part.endsWith("min read") ? <Clock className="size-3.5" aria-hidden /> : <Calendar className="size-3.5" aria-hidden />}{part}</span>
         ))}
       </span>
     </p>
