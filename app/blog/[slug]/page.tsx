@@ -6,6 +6,7 @@ import { Carousel } from "@/components/Carousel";
 import { Cover } from "@/components/blog/Cover";
 import { Art } from "@/components/ui/Art";
 import { Avatar } from "@/components/ui/Avatar";
+import { DataTable, Inline, List, plainText } from "@/components/blog/RichText";
 import { Toc } from "@/components/blog/Toc";
 import { LikeButton } from "@/components/LikeButton";
 import { ShareButton } from "@/components/ShareButton";
@@ -51,9 +52,11 @@ function Body({ block }: { block: Block }) {
         </figcaption>
       </figure>
     );
+  if (block.type === "list") return <List items={block.items} />;
+  if (block.type === "table") return <DataTable head={block.head} rows={block.rows} />;
   if (block.type === "image")
     return <div role="img" aria-label={block.alt} className="aspect-[720/300] rounded-2xl" style={{ background: `linear-gradient(160deg, ${block.gradient[0]}, ${block.gradient[1]})` }} />;
-  return <p className="text-[16px] leading-7 text-muted lg:text-[17px]">{block.text}</p>;
+  return <p className="text-[16px] leading-7 text-muted lg:text-[17px]"><Inline text={block.text} /></p>;
 }
 
 export default async function ArticlePage({ params }: PageProps<"/blog/[slug]">) {
@@ -83,7 +86,7 @@ export default async function ArticlePage({ params }: PageProps<"/blog/[slug]">)
           },
           ...(post.faqs ? [{
             "@context": "https://schema.org", "@type": "FAQPage",
-            mainEntity: post.faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+            mainEntity: post.faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: plainText(f.a) } })),
           }] : []),
         ]}
       />
@@ -106,7 +109,7 @@ export default async function ArticlePage({ params }: PageProps<"/blog/[slug]">)
         <div className="wrap grid gap-8 lg:grid-cols-[minmax(0,450px)_1fr] lg:gap-24">
           <div className="flex flex-col gap-4">
             {post.intro && <h2 className="t-h3">The short version</h2>}
-            {post.intro?.map((t) => <p key={t} className="text-muted">{t}</p>)}
+            {post.intro?.map((t) => <p key={t} className="text-muted"><Inline text={t} /></p>)}
             <dl>
               {[["Category", post.category], ["Published", formatDate(post.date, true)], ["Read time", `${post.minutes} min`], ["Author", author.name]].map(([k, v]) => (
                 <div key={k} className="t-small flex justify-between gap-4 border-b border-line py-3">
@@ -141,7 +144,7 @@ export default async function ArticlePage({ params }: PageProps<"/blog/[slug]">)
                   <h2 className="t-h3">Frequently asked questions</h2>
                   <dl className="flex flex-col gap-4">
                     {post.faqs.map((f) => (
-                      <div key={f.q}><dt className="font-semibold">{f.q}</dt><dd className="mt-1 text-muted">{f.a}</dd></div>
+                      <div key={f.q}><dt className="font-semibold">{f.q}</dt><dd className="mt-1 text-muted"><Inline text={f.a} /></dd></div>
                     ))}
                   </dl>
                 </section>
@@ -158,7 +161,7 @@ export default async function ArticlePage({ params }: PageProps<"/blog/[slug]">)
                   <ShareButton path={path} title={post.title} label="Share" className="bg-white" />
                 </div>
               </div>
-              <nav aria-label="More articles" className="grid gap-3 md:grid-cols-2">
+              {posts.length > 1 && <nav aria-label="More articles" className="grid gap-3 md:grid-cols-2">
                 <Link href={`/blog/${previous.slug}`} className="flex flex-col items-center gap-1 rounded-2xl bg-white px-5 py-4 text-center md:items-start md:text-left">
                   <span className="t-small flex items-center gap-1 text-muted"><ArrowLeft className="size-3.5" aria-hidden />Previous article</span>
                   <span className="font-medium">{previous.title}</span>
@@ -167,13 +170,13 @@ export default async function ArticlePage({ params }: PageProps<"/blog/[slug]">)
                   <span className="t-small flex items-center gap-1 text-muted">Next article<ArrowRight className="size-3.5" aria-hidden /></span>
                   <span className="font-medium">{next.title}</span>
                 </Link>
-              </nav>
+              </nav>}
             </footer>
           </div>
         </div>
       </div>
 
-      <section className="section">
+      {related.length > 0 && <section className="section">
         <div className="wrap">
           <Carousel
             label="Related articles"
@@ -195,7 +198,7 @@ export default async function ArticlePage({ params }: PageProps<"/blog/[slug]">)
             ))}
           </Carousel>
         </div>
-      </section>
+      </section>}
     </article>
   );
 }
