@@ -34,7 +34,7 @@ export function LegalPage({ doc }: { doc: LegalContent }) {
             </div>
             <div className="rounded-(--card-radius) bg-purple-10 p-7">
               <h2 className="t-h4">Questions about this policy?</h2>
-              <p className="mt-1 text-muted">Email <a href={`mailto:${site.email}`} className="underline">{site.email}</a> or WhatsApp us at {site.whatsapp}.</p>
+              <p className="mt-1 text-muted">Email <a href={`mailto:${site.email}`} className="underline">{site.email}</a> or WhatsApp us at <a href={site.whatsappUrl} className="underline">{site.whatsapp}</a>.</p>
             </div>
           </div>
         </div>

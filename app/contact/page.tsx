@@ -13,7 +13,7 @@ export default async function ContactPage() {
   const copy = await getCopy("contactCopy");
   const items = [
     ["Email", <a key="e" href={`mailto:${site.email}`} className="inline-flex min-h-11 items-center">{site.email}</a>],
-    ["WhatsApp", site.whatsapp],
+    ["WhatsApp", <a key="w" href={site.whatsappUrl} className="inline-flex min-h-11 items-center">{site.whatsapp}</a>],
     ["Office", `${site.city}, ${site.region}, ${site.country}`],
     ["Hours", copy.hours],
   ] as const;
