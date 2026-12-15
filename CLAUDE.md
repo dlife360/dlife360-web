@@ -1,6 +1,6 @@
-# DLife 360 website: rules for any AI agent working here
+# DLife360 website: rules for any AI agent working here
 
-Read `AGENTS.md` first (this is a newer Next.js than most training data) and take care before touching forms, uploads or accounts: spam protection (Cloudflare Turnstile and rate limits) must stay on, and no secrets go in the repository. The detailed security plan is kept privately by the DLife 360 owners.
+Read `AGENTS.md` first (this is a newer Next.js than most training data) and take care before touching forms, uploads or accounts: spam protection (Cloudflare Turnstile and rate limits) must stay on, and no secrets go in the repository. The detailed security plan is kept privately by the DLife360 owners.
 
 ## How changes are made
 - Work on a **branch** and open a **pull request**. Never push to `main`. A person merges; merging deploys to production on Vercel.
@@ -22,5 +22,6 @@ Read `AGENTS.md` first (this is a newer Next.js than most training data) and tak
 ## Consistency of claims (one answer each)
 - Shortlist of 2 agencies in **5 working days**. Agencies reply to a proposal request in **2 working days**. Briefs take about **5 minutes**.
 - **16** service categories. **4** vetting checks. Agency counts come from the live directory, never typed by hand.
-- Listings are **Free** (details we collected) or **Verified** (agency submits details, DLife 360 reviews). No prices are shown.
-- The review team is "Bangalore and Kerala". The rotating headline word list keeps "Best".
+- Listings are **Free** (details we collected) or **Verified** (agency submits details, DLife360 reviews). No prices are shown.
+- Say "our team". Do not write "Bangalore and Kerala" for the review team (changed 15 Dec 2026). The rotating headline word list keeps "Best" for now.
+- The brand is written **DLife360**, one word, everywhere.
