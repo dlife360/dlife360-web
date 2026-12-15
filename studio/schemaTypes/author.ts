@@ -6,7 +6,7 @@ export const author = defineType({
   type: "document",
   fields: [
     defineField({ name: "name", type: "string", validation: (r) => r.required() }),
-    defineField({ name: "role", type: "string", description: "For example: Contributor, DLife 360" }),
+    defineField({ name: "role", type: "string", description: "For example: Contributor, DLife360" }),
     defineField({ name: "photo", type: "image", options: { hotspot: true } }),
   ],
   preview: { select: { title: "name", subtitle: "role", media: "photo" } },

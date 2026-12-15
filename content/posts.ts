@@ -88,7 +88,7 @@ const rawPosts: RawPost[] = [
         "a": "Many can, especially those working with NRI-focused real estate, education and jewellery brands. Ask for GCC campaign results specifically, as targeting and ad costs there differ from India."
       },
       {
-        "q": "Does DLife 360 charge brands for matching?",
+        "q": "Does DLife360 charge brands for matching?",
         "a": "No. Submitting a brief and receiving two agency recommendations is free, and you are under no obligation to hire either."
       }
     ],
@@ -140,7 +140,7 @@ const rawPosts: RawPost[] = [
           },
           {
             "type": "p",
-            "text": "A verified directory fills the gaps by letting you filter on what matters: district, service, minimum budget and team size. On DLife 360 you can [browse over 245 listed agencies](/agencies) across Kerala's 14 districts and 16 service categories. Or you can [submit a brief and get two agencies matched to it within five working days, free](/get-matched)."
+            "text": "A verified directory fills the gaps by letting you filter on what matters: district, service, minimum budget and team size. On DLife360 you can [browse over 245 listed agencies](/agencies) across Kerala's 14 districts and 16 service categories. Or you can [submit a brief and get two agencies matched to it within five working days, free](/get-matched)."
           }
         ]
       },
@@ -178,7 +178,7 @@ const rawPosts: RawPost[] = [
           },
           {
             "type": "p",
-            "text": "Every agency profile on DLife 360 has its portfolio checked before it shows as verified. Even so, call one of their clients yourself."
+            "text": "Every agency profile on DLife360 has its portfolio checked before it shows as verified. Even so, call one of their clients yourself."
           }
         ]
       },
@@ -366,7 +366,7 @@ const rawPosts: RawPost[] = [
       },
       {
         "q": "Can I see agency budgets before I contact them?",
-        "a": "Yes. Agency profiles on DLife 360 show minimum budgets upfront, so you can rule out agencies that do not fit before your first call."
+        "a": "Yes. Agency profiles on DLife360 show minimum budgets upfront, so you can rule out agencies that do not fit before your first call."
       }
     ],
     "intro": [
@@ -909,7 +909,7 @@ const rawPosts: RawPost[] = [
     "slug": "how-to-get-agency-clients",
     "title": "How to Get Clients for Your Digital Marketing Agency: Fix These 7 Profile Gaps",
     "category": "Marketing",
-    "excerpt": "How to get clients for your digital marketing agency: the 7 profile gaps that make brands skip you, and how to fix each. List your agency on DLife 360.",
+    "excerpt": "How to get clients for your digital marketing agency: the 7 profile gaps that make brands skip you, and how to fix each. List your agency on DLife360.",
     "teaser": "Seven profile gaps that make brands skip an agency.",
     "author": "team",
     "date": "2027-01-14",
@@ -922,7 +922,7 @@ const rawPosts: RawPost[] = [
     "featured": false,
     "homeLead": false,
     "seoTitle": "How to Get Clients for Your Agency: 7 Profile Gaps",
-    "seoDescription": "How to get clients for your digital marketing agency: the 7 profile gaps that make brands skip you, and how to fix each. List your agency on DLife 360.",
+    "seoDescription": "How to get clients for your digital marketing agency: the 7 profile gaps that make brands skip you, and how to fix each. List your agency on DLife360.",
     "faqs": [
       {
         "q": "What is the best way for a new agency to get its first clients?",
@@ -941,7 +941,7 @@ const rawPosts: RawPost[] = [
         "a": "They work best when the directory checks agencies and brands use it with a real brief and budget. A verified profile also gives you something credible to link to from proposals."
       },
       {
-        "q": "How does an agency get verified on DLife 360?",
+        "q": "How does an agency get verified on DLife360?",
         "a": "Submit your listing with your portfolio and case studies. The team checks that the work is real before the profile shows as verified."
       }
     ],
@@ -1021,7 +1021,7 @@ const rawPosts: RawPost[] = [
           },
           {
             "type": "p",
-            "text": "A brand looking for ecommerce ads wants an ecommerce ads agency. You can still offer more, but put your strongest work first and back it with the case studies in Gap 1. On DLife 360, agencies are listed under specific categories such as performance marketing, SEO, branding and video production. Being clear about yours puts you in front of the right searches."
+            "text": "A brand looking for ecommerce ads wants an ecommerce ads agency. You can still offer more, but put your strongest work first and back it with the case studies in Gap 1. On DLife360, agencies are listed under specific categories such as performance marketing, SEO, branding and video production. Being clear about yours puts you in front of the right searches."
           }
         ]
       },
@@ -1106,7 +1106,7 @@ const rawPosts: RawPost[] = [
         "blocks": [
           {
             "type": "p",
-            "text": "Run the one-minute test on your current profile and fix the gaps it shows. When you are ready, [list your agency on DLife 360](/list-your-agency) to be found by brands that are hiring now. [See how it works for agencies.](/for-agencies)"
+            "text": "Run the one-minute test on your current profile and fix the gaps it shows. When you are ready, [list your agency on DLife360](/list-your-agency) to be found by brands that are hiring now. [See how it works for agencies.](/for-agencies)"
           },
           {
             "type": "p",

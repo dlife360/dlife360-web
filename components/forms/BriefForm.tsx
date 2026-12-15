@@ -95,7 +95,7 @@ export function BriefForm({ how, whatsapp, agencies }: { how: HowItem[]; whatsap
         <Confirmation
           eyebrow="Step 3/3"
           title={`Thanks, ${done.name}. Your brief is with our team.`}
-          text="Our Bangalore and Kerala team is reviewing your goals, budget and timeline. Within 5 working days, you'll receive a comparison deck with 2 agencies that fit your brief."
+          text="Our team is reviewing your goals, budget and timeline. Within 5 working days, you'll receive a comparison deck with 2 agencies that fit your brief."
           idLabel="Your brief ID"
           reference={done.reference}
           whatsapp={whatsapp}
@@ -169,7 +169,7 @@ export function BriefForm({ how, whatsapp, agencies }: { how: HowItem[]; whatsap
                     <ChoiceField name="bestTime" label="Best time to contact" optional options={o.contactTimes} hint="IST" />
                   </FormGroup>
                   <FormGroup>
-                    <CheckField name="consent">I agree that DLife 360 can contact me about this brief and share my details with the agencies it recommends to me.</CheckField>
+                    <CheckField name="consent">I agree that DLife360 can contact me about this brief and share my details with the agencies it recommends to me.</CheckField>
                     <Spam onToken={onToken} honeypot={honeypot} />
                   </FormGroup>
                 </>

@@ -18,7 +18,7 @@ export default async function GetMatchedPage() {
       whatsapp={site.whatsapp}
       how={[
         { art: media("process-1"), text: "Share your brief: your goals, budget and timeline." },
-        { art: media("process-2"), text: "Our Bangalore and Kerala team reviews it and checks agency capacity and track records." },
+        { art: media("process-2"), text: "Our team reads it and checks which agencies have the skills, budget fit and room to take it on." },
         { art: media("process-4"), text: "You get a comparison deck with 2 high-fit agencies within 5 working days." },
         { art: media("process-5"), text: "Meet both teams and choose with confidence." },
       ]}

@@ -10,7 +10,7 @@ export async function generateMetadata({ params }: PageProps<"/blog/page/[page]"
   const { page } = await params;
   return pageMeta({
     title: `Brand news, page ${page}`,
-    description: `Page ${page} of brand, marketing and growth stories from DLife 360.`,
+    description: `Page ${page} of brand, marketing and growth stories from DLife360.`,
     path: `/blog/page/${page}`,
   });
 }

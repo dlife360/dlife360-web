@@ -9,7 +9,7 @@ const dataset = process.env.SANITY_STUDIO_DATASET ?? "production";
 
 export default defineConfig({
   name: "dlife360",
-  title: "DLife 360",
+  title: "DLife360",
   projectId,
   dataset,
   plugins: [structureTool({ structure })],

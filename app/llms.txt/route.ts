@@ -2,7 +2,7 @@ import { site } from "@/content/site";
 import { getAgencies, getPosts } from "@/lib/cms";
 import { absolute } from "@/lib/jsonld";
 
-// A plain-text summary for AI assistants (the llms.txt convention): what DLife 360 is, the key pages, and the newest articles.
+// A plain-text summary for AI assistants (the llms.txt convention): what DLife360 is, the key pages, and the newest articles.
 export async function GET() {
   const [agencies, posts] = await Promise.all([getAgencies(), getPosts()]);
   const body = [

@@ -5,7 +5,7 @@ import { pageMeta } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const d = await getLegal("terms");
-  return pageMeta({ title: d.seoTitle || "Terms and conditions", description: d.seoDescription || "Terms and conditions for DLife 360, the brand and agency matchmaking directory for Kerala.", path: "/terms" });
+  return pageMeta({ title: d.seoTitle || "Terms and conditions", description: d.seoDescription || "Terms and conditions for DLife360, the brand and agency matchmaking directory for Kerala.", path: "/terms" });
 }
 
 export default async function TermsPage() {

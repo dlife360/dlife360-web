@@ -1,4 +1,4 @@
-# DLife 360 website
+# DLife360 website
 
 Next.js (App Router, TypeScript), Tailwind CSS. Content lives in `/content`, shaped so a CMS can replace it later.
 

@@ -30,7 +30,7 @@ export function Header() {
     <header className="sticky top-0 z-40 bg-white">
       <div className="wrap relative flex h-(--nav-h) items-center justify-between gap-4">
         <span className="w-11 md:hidden" aria-hidden />
-        <Link href="/" onClick={close} className="flex min-h-11 items-center" aria-label="DLife 360 home">
+        <Link href="/" onClick={close} className="flex min-h-11 items-center" aria-label="DLife360 home">
           <Logo />
         </Link>
         <nav aria-label="Main" className="ml-auto hidden items-center gap-1 lg:flex">

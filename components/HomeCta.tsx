@@ -65,7 +65,7 @@ export function HomeCta() {
             </p>
             <div className="flex w-full flex-col gap-3 pt-2 md:w-auto md:flex-row md:gap-4">
               <ButtonLink href="/get-matched" arrow>Find your agency match</ButtonLink>
-              <ButtonLink href="/list-your-agency" variant="secondary">Get listed on DLife 360</ButtonLink>
+              <ButtonLink href="/list-your-agency" variant="secondary">Get listed on DLife360</ButtonLink>
             </div>
           </div>
           <div className="hidden lg:block lg:flex-1"><Orbit /></div>

@@ -1,9 +1,9 @@
 export const site = {
-  name: "DLife 360",
+  name: "DLife360",
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://dlife360.com").replace(/\/$/, ""),
-  title: "DLife 360: find verified agencies in Kerala",
+  title: "DLife360: find verified agencies in Kerala",
   description:
-    "DLife 360 matches brands with vetted Kerala agencies. Share your brief, compare verified portfolios and choose with confidence.",
+    "DLife360 matches brands with vetted Kerala agencies. Share your brief, compare verified portfolios and choose with confidence.",
   email: "hello@dlife360.com",
   city: "Kochi",
   region: "Kerala",
