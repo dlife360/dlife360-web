@@ -13,7 +13,7 @@ const scatter = [
 ];
 
 /**
- * "Without DLife 360" chips drift loosely; the "DLife 360 way" list checks in one by one
+ * "Without DLife360" chips drift loosely; the "DLife360 way" list checks in one by one
  * when the section scrolls into view. Static for people who prefer reduced motion.
  */
 export function WhyCompare() {
@@ -43,7 +43,7 @@ export function WhyCompare() {
   return (
     <div ref={ref} className="grid w-full max-w-[1000px] gap-(--card-gap) md:grid-cols-2">
       <div className="flex flex-col gap-6 overflow-hidden rounded-(--card-radius) bg-wash p-(--card-pad)">
-        <div className="text-center md:text-left"><h3 className="t-h3 text-muted">Without DLife 360</h3><p className="text-muted">Unclear options and slow decisions</p></div>
+        <div className="text-center md:text-left"><h3 className="t-h3 text-muted">Without DLife360</h3><p className="text-muted">Unclear options and slow decisions</p></div>
         <ul className="flex flex-col gap-4 pb-2">
           {without.map((w, i) => (
             <li
@@ -57,7 +57,7 @@ export function WhyCompare() {
         </ul>
       </div>
       <div className="flex flex-col gap-6 rounded-(--card-radius) bg-gradient-to-b from-purple-10 to-purple-25 p-(--card-pad)">
-        <div className="text-center md:text-left"><h3 className="t-h3">The <span className="text-purple">DLife 360</span> way</h3><p className="text-muted">One brief, a vetted shortlist, a clear decision</p></div>
+        <div className="text-center md:text-left"><h3 className="t-h3">The <span className="text-purple">DLife360</span> way</h3><p className="text-muted">One brief, a vetted shortlist, a clear decision</p></div>
         <ul className="flex flex-col gap-3 md:items-start md:gap-4">
           {withUs.map((w, i) => (
             <li

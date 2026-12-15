@@ -49,7 +49,7 @@ export default async function ForBrandsPage() {
       />
 
       <Band title={copy.whyTitle} intro={copy.whyIntro} grey>
-        <SwipeRow label="Why brands use DLife 360" className="flex flex-col gap-2">
+        <SwipeRow label="Why brands use DLife360" className="flex flex-col gap-2">
           {why.map((c) => (
             <ArtCard key={c.title} title={c.title} art={media(c.art)} filled>
               <p className="text-muted">{c.text}</p>

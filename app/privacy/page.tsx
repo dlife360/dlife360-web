@@ -5,7 +5,7 @@ import { pageMeta } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const d = await getLegal("privacy");
-  return pageMeta({ title: d.seoTitle || "Privacy policy", description: d.seoDescription || "Privacy policy for DLife 360, the brand and agency matchmaking directory for Kerala.", path: "/privacy" });
+  return pageMeta({ title: d.seoTitle || "Privacy policy", description: d.seoDescription || "Privacy policy for DLife360, the brand and agency matchmaking directory for Kerala.", path: "/privacy" });
 }
 
 export default async function PrivacyPage() {

@@ -26,7 +26,7 @@ export function LegalPage({ doc }: { doc: LegalContent }) {
                     <RichText body={s.body} />
                   ) : (
                     [0, 1].map((n) => (
-                    <p key={n} className="leading-7 text-muted">This section is placeholder copy for the legal team to replace. It explains, in plain language, what DLife 360 does, what information is involved and what choices users have. Keep paragraphs short and avoid jargon so brands and agencies can understand it quickly.</p>
+                    <p key={n} className="leading-7 text-muted">This section is placeholder copy for the legal team to replace. It explains, in plain language, what DLife360 does, what information is involved and what choices users have. Keep paragraphs short and avoid jargon so brands and agencies can understand it quickly.</p>
                     ))
                   )}
                 </section>

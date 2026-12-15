@@ -119,7 +119,7 @@ const paths = [
     title: "Guided concierge path", href: "/get-matched", cta: "Submit your requirement", art: "path-guided" as const, recommended: true,
     points: [
       { Icon: FileText, text: "Share your brief, timeline and budget" },
-      { Icon: UserCheck, text: "The DLife 360 team completes the assessment" },
+      { Icon: UserCheck, text: "The DLife360 team completes the assessment" },
       { Icon: MailOpen, text: "Receive two handpicked agencies in 5 working days" },
     ],
   },

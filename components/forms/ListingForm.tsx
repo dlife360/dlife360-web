@@ -127,8 +127,8 @@ export function ListingForm({ how, whatsapp }: { how: HowItem[]; whatsapp: strin
             >
               {step === 0 && (
                 <>
-                  <FormGroup title="Already on DLife 360?">
-                    <CheckField name="alreadyListed">My agency is already listed on DLife 360</CheckField>
+                  <FormGroup title="Already on DLife360?">
+                    <CheckField name="alreadyListed">My agency is already listed on DLife360</CheckField>
                     {alreadyListed && <TextField name="listedAs" label="Name as it appears in the directory" placeholder="e.g. Your Agency Name" />}
                   </FormGroup>
                   <FormGroup title="Agency details">
@@ -150,7 +150,7 @@ export function ListingForm({ how, whatsapp }: { how: HowItem[]; whatsapp: strin
                 <>
                   <FormGroup title="Services">
                     <SelectField name="primaryService" label="Primary service" placeholder="Select your main service" hint="This decides the category you are listed under." options={o.services} />
-                    <MultiSelectField name="otherServices" label="Other services" placeholder="Select up to 4 more" hint="Pick from the 16 DLife 360 categories." options={o.services} max={4} />
+                    <MultiSelectField name="otherServices" label="Other services" placeholder="Select up to 4 more" hint="Pick from the 16 DLife360 categories." options={o.services} max={4} />
                   </FormGroup>
                   <FormGroup title="Clients and budget">
                     <MultiSelectField name="industries" label="Industries you serve" placeholder="e.g. Real estate, Healthcare, Retail" options={o.industries} />

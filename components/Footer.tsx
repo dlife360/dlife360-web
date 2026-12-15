@@ -46,7 +46,7 @@ export function Footer() {
         </div>
 
         <div className="t-small flex flex-col gap-2 border-t border-white/15 pt-6 text-white/70 md:flex-row md:items-center md:justify-between">
-          <p>© 2026 DLife 360. All rights reserved.</p>
+          <p>© 2026 DLife360. All rights reserved.</p>
           <ul className="flex gap-6">
             <li><Link href="/terms" className="flex min-h-11 items-center underline underline-offset-4 hover:text-white">Terms of service</Link></li>
             <li><Link href="/privacy" className="flex min-h-11 items-center underline underline-offset-4 hover:text-white">Privacy policy</Link></li>

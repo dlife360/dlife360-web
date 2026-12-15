@@ -4,7 +4,7 @@ import { formatDate, showDates } from "@/content/posts";
 import { getPost, getPosts } from "@/lib/cms";
 import { ogImage, ogSize } from "@/lib/og";
 
-export const alt = "Article on the DLife 360 blog";
+export const alt = "Article on the DLife360 blog";
 export const size = ogSize;
 export const contentType = "image/png";
 export const generateStaticParams = async () => (await getPosts()).map((p) => ({ slug: p.slug }));

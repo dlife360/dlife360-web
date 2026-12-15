@@ -9,5 +9,5 @@ export const privacy: LegalDoc = {
 export const terms: LegalDoc = {
   title: "Terms and conditions",
   updated: "17 November 2026",
-  sections: ["About DLife 360", "Using the platform", "Brand briefs and matches", "Agency listings and plans", "Payments and refunds", "Content and intellectual property", "Limitation of liability", "Changes to these terms"],
+  sections: ["About DLife360", "Using the platform", "Brand briefs and matches", "Agency listings and plans", "Payments and refunds", "Content and intellectual property", "Limitation of liability", "Changes to these terms"],
 };

@@ -66,7 +66,7 @@ export default async function ForAgenciesPage() {
       </Band>
 
       <Proof
-        quote={proof?.quote ?? "We stopped chasing cold leads. The briefs we get through DLife 360 already match our services and budget."}
+        quote={proof?.quote ?? "We stopped chasing cold leads. The briefs we get through DLife360 already match our services and budget."}
         name={proof?.name ?? "Agency founder"}
         role={proof?.role ?? "Performance agency, Kochi"}
         photo={proof?.photo}
