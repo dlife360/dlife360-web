@@ -18,8 +18,23 @@ const securityHeaders = [
   { key: "Content-Security-Policy", value: "frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'" },
 ];
 
+// Old WordPress addresses that had real content, so visitors and search engines land on the nearest new page
+// after dlife360.com moves to this site. The theme demo pages (/shop, /product/*, /portfolio/*, /services/*) are
+// not redirected on purpose and will show the normal "not found" page.
+// NOT redirected yet, waiting on the team: /digital-marketing-strategist-kochi (a personal page for Aravind JS).
+const oldSiteRedirects = [
+  { source: "/blog-list", destination: "/blog" },
+  { source: "/agency-partners", destination: "/for-agencies" },
+  { source: "/services-creative", destination: "/" },
+  // The five 2022 posts, which all lived at /YYYY/MM/DD/post-name/.
+  { source: "/:year(\\d{4})/:month(\\d{2})/:day(\\d{2})/:slug", destination: "/blog" },
+];
+
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  async redirects() {
+    return oldSiteRedirects.map((r) => ({ ...r, permanent: true }));
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
