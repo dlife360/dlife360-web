@@ -10,7 +10,6 @@ import { DataTable, Inline, List, plainText } from "@/components/blog/RichText";
 import { Toc } from "@/components/blog/Toc";
 import { LikeButton } from "@/components/LikeButton";
 import { ShareButton } from "@/components/ShareButton";
-import { ButtonLink } from "@/components/ui/Button";
 import { formatDate, showDates, type Block } from "@/content/posts";
 import { getPost, getPosts } from "@/lib/cms";
 import { absolute, breadcrumbJsonLd, JsonLd } from "@/lib/jsonld";
@@ -117,10 +116,6 @@ export default async function ArticlePage({ params }: PageProps<"/blog/[slug]">)
                 </div>
               ))}
             </dl>
-            <div className="flex items-center justify-center gap-3 lg:justify-start">
-              <ButtonLink href="/get-matched" arrow className="min-w-0 flex-1 md:flex-none">Find an agency for this</ButtonLink>
-              <ShareButton path={path} title={post.title} className="bg-white" />
-            </div>
           </div>
           <div className="relative order-first aspect-[3/2] overflow-hidden rounded-(--card-radius) lg:order-none lg:aspect-auto lg:min-h-[420px]">
             <Cover art={art} gradient={post.gradient} sizes="(min-width: 1024px) 650px, 100vw" preload />
