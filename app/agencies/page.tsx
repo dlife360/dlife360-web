@@ -12,11 +12,10 @@ import { pageMeta } from "@/lib/seo";
 
 function ResultsBar({ filters, total, all }: { filters: Filters; total: number; all: number }) {
   const active = [
-    filters.q && { key: "q" as const, label: `“${filters.q}”` },
-    filters.district && { key: "district" as const, label: filters.district },
-    filters.category && { key: "category" as const, label: categoryName(filters.category as CategorySlug) },
-    filters.tier && { key: "tier" as const, label: filters.tier },
-  ].filter(Boolean) as { key: keyof Filters; label: string }[];
+    ...(filters.q ? [{ label: `“${filters.q}”`, href: directoryHref({ ...filters, q: "", page: 1 }) }] : []),
+    ...filters.districts.map((d) => ({ label: d, href: directoryHref({ ...filters, districts: filters.districts.filter((x) => x !== d), page: 1 }) })),
+    ...filters.categories.map((c) => ({ label: categoryName(c as CategorySlug), href: directoryHref({ ...filters, categories: filters.categories.filter((x) => x !== c), page: 1 }) })),
+  ];
   return (
     <div className="flex flex-col gap-3 border-b border-line pb-4 md:flex-row md:items-center md:justify-between">
       <p role="status" className="t-lead">
@@ -29,9 +28,9 @@ function ResultsBar({ filters, total, all }: { filters: Filters; total: number; 
       {active.length > 0 && (
         <ul className="flex flex-wrap items-center gap-2" aria-label="Active filters">
           {active.map((f) => (
-            <li key={f.key}>
+            <li key={f.label}>
               <Link
-                href={directoryHref({ ...filters, [f.key]: "", page: 1 })}
+                href={f.href}
                 aria-label={`Remove filter: ${f.label}`}
                 className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-purple-10 pl-3.5 pr-2.5 text-[14px] font-medium text-purple"
               >
@@ -77,7 +76,7 @@ export default async function AgenciesPage({ searchParams }: PageProps<"/agencie
         }}
       />
       {/* Pinned under the header so search and filters stay in reach while scrolling. */}
-      <section className="sticky top-(--nav-h) z-30 bg-grey py-3 md:py-6 lg:py-8">
+      <section className="relative z-30 bg-grey py-3 md:sticky md:top-(--nav-h) md:py-6 lg:py-8">
         <div className="wrap">
           <h1 className="sr-only">Browse agencies in Kerala</h1>
           <DirectorySearch key={directoryHref(filters)} initial={filters} />

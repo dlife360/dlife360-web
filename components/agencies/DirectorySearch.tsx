@@ -1,57 +1,86 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useRef, useState, type FormEvent } from "react";
-import { ChevronDown, ListFilter, Search, X } from "lucide-react";
+import { useEffect, useId, useRef, useState, type FormEvent } from "react";
+import { Check, ChevronDown, Search } from "lucide-react";
 import { categories } from "@/content/categories";
 import { districts } from "@/content/districts";
 import { directoryHref, type Filters } from "@/lib/directory";
 
 const control = "min-h-12 w-full rounded-2xl border border-line bg-white px-4 text-[16px]";
 
-function Select({ label, name, value, onChange, all, options }: {
-  label: string; name: string; value: string; onChange: (v: string) => void; all: string; options: { value: string; label: string }[];
+/** A dropdown with checkboxes, so people can pick more than one option. Nothing ticked means "all". */
+function MultiSelect({ label, all, noun, value, onChange, options }: {
+  label: string; all: string; noun: string; value: string[]; onChange: (v: string[]) => void; options: { value: string; label: string }[];
 }) {
+  const [open, setOpen] = useState(false);
+  const root = useRef<HTMLDivElement>(null);
+  const id = useId();
+
+  useEffect(() => {
+    if (!open) return;
+    const away = (e: Event) => { if (!root.current?.contains(e.target as Node)) setOpen(false); };
+    const esc = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
+    document.addEventListener("pointerdown", away);
+    document.addEventListener("keydown", esc);
+    return () => { document.removeEventListener("pointerdown", away); document.removeEventListener("keydown", esc); };
+  }, [open]);
+
+  const toggle = (v: string) => onChange(value.includes(v) ? value.filter((x) => x !== v) : [...value, v]);
+  const text = value.length === 0 ? all : value.length === 1 ? (options.find((o) => o.value === value[0])?.label ?? all) : `${value.length} ${noun}`;
+
   return (
-    <label className="relative block">
-      <span className="sr-only">{label}</span>
-      <select name={name} value={value} onChange={(e) => onChange(e.target.value)} className={`${control} appearance-none pr-10`}>
-        <option value="">{all}</option>
-        {options.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
-      </select>
-      <ChevronDown className="pointer-events-none absolute right-4 top-1/2 size-4 -translate-y-1/2" aria-hidden />
-    </label>
+    <div ref={root} className="relative">
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-controls={id}
+        aria-label={`${label}: ${text}`}
+        onClick={() => setOpen(!open)}
+        className={`${control} flex items-center justify-between gap-2 text-left`}
+      >
+        <span className="truncate">{text}</span>
+        <ChevronDown className={`size-4 shrink-0 transition ${open ? "rotate-180" : ""}`} aria-hidden />
+      </button>
+      {open && (
+        <div id={id} role="group" aria-label={label} className="absolute left-0 right-0 top-full z-40 mt-2 flex max-h-72 flex-col overflow-y-auto rounded-2xl border border-line bg-white p-2 shadow-lift">
+          {options.map((o) => {
+            const on = value.includes(o.value);
+            return (
+              <label key={o.value} className="flex min-h-11 cursor-pointer items-center gap-3 rounded-xl px-3 hover:bg-grey has-focus-visible:outline-2 has-focus-visible:outline-purple">
+                <input type="checkbox" checked={on} onChange={() => toggle(o.value)} className="sr-only" />
+                <span aria-hidden className={`flex size-5 shrink-0 items-center justify-center rounded-md border ${on ? "border-dark bg-dark text-white" : "border-line bg-white"}`}>
+                  {on && <Check className="size-3.5" />}
+                </span>
+                {o.label}
+              </label>
+            );
+          })}
+          {value.length > 0 && (
+            <button type="button" onClick={() => onChange([])} className="mt-1 min-h-11 rounded-xl px-3 text-left font-medium text-blue-ink underline underline-offset-4">
+              Clear selection
+            </button>
+          )}
+        </div>
+      )}
+    </div>
   );
 }
 
 export function DirectorySearch({ initial }: { initial: Filters }) {
   const router = useRouter();
   const [f, setF] = useState(initial);
-  const sheet = useRef<HTMLDialogElement>(null);
-  const set = (key: "q" | "district" | "category" | "tier") => (value: string) => setF((old) => ({ ...old, [key]: value }));
 
-  function apply(next: Filters) {
-    sheet.current?.close();
-    router.push(directoryHref({ ...next, page: 1 }), { scroll: false });
-  }
   const submit = (e: FormEvent) => {
     e.preventDefault();
-    apply(f);
-  };
-  const clear = () => {
-    const empty = { q: "", district: "", category: "", tier: "", page: 1 };
-    setF(empty);
-    apply(empty);
+    router.push(directoryHref({ ...f, page: 1 }), { scroll: false });
   };
 
-  const districtSelect = <Select label="District" name="district" value={f.district} onChange={set("district")} all="All 14 districts" options={districts.map((d) => ({ value: d, label: d }))} />;
-  const categorySelect = <Select label="Category" name="category" value={f.category} onChange={set("category")} all="All 16 categories" options={categories.map((c) => ({ value: c.slug, label: c.name }))} />;
-  const toggle = "inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-xl border border-line px-4 font-medium";
-  const count = [f.district, f.category].filter(Boolean).length;
-  const badge = count > 0 && (
-    <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-purple text-[13px] font-semibold leading-none tabular-nums text-white pb-px pl-px">
-      {count}<span className="sr-only"> active</span>
-    </span>
+  const districtSelect = (
+    <MultiSelect label="Districts" all="All 14 districts" noun="districts" value={f.districts} onChange={(districts) => setF((old) => ({ ...old, districts }))} options={districts.map((d) => ({ value: d, label: d }))} />
+  );
+  const categorySelect = (
+    <MultiSelect label="Categories" all="All 16 categories" noun="categories" value={f.categories} onChange={(categories) => setF((old) => ({ ...old, categories }))} options={categories.map((c) => ({ value: c.slug, label: c.name }))} />
   );
 
   return (
@@ -60,35 +89,14 @@ export function DirectorySearch({ initial }: { initial: Filters }) {
         <label className="relative block">
           <span className="sr-only">Search agencies or keywords</span>
           <Search className="absolute left-4 top-1/2 size-4 -translate-y-1/2" aria-hidden />
-          <input type="search" name="q" value={f.q} onChange={(e) => set("q")(e.target.value)} placeholder="Search agencies" className={`${control} pl-11`} />
+          <input type="search" name="q" value={f.q} onChange={(e) => setF((old) => ({ ...old, q: e.target.value }))} placeholder="Search agencies" className={`${control} pl-11`} />
         </label>
-
-        <div className="hidden gap-3 md:grid md:grid-cols-[1fr_1fr_auto]">
+        <div className="grid gap-2.5 md:grid-cols-[1fr_1fr_auto] md:gap-3">
           {districtSelect}
           {categorySelect}
           <button type="submit" className="min-h-12 rounded-2xl bg-dark px-9 font-medium text-white hover:bg-purple">Search</button>
         </div>
-        <div className="grid grid-cols-2 gap-3 md:hidden">
-          <button type="button" onClick={() => sheet.current?.showModal()} className={`${toggle} min-h-12 min-w-0 justify-center !gap-1.5 !px-3`}>
-            <ListFilter className="size-4 shrink-0" aria-hidden /> Filters{badge}
-          </button>
-          <button type="submit" className="min-h-12 rounded-xl bg-dark font-medium text-white">Search</button>
-        </div>
       </div>
-
-      {/* Mobile bottom sheet */}
-      <dialog ref={sheet} aria-label="Filters" className="m-0 mt-auto max-h-[85dvh] w-full max-w-none rounded-t-3xl bg-white p-5 text-dark backdrop:bg-dark/50 md:hidden">
-        <div className="flex flex-col gap-4">
-          <div className="flex items-center justify-between">
-            <p className="t-h3">Filters</p>
-            <button type="button" aria-label="Close filters" onClick={() => sheet.current?.close()} className="flex size-11 items-center justify-center"><X className="size-5" aria-hidden /></button>
-          </div>
-          {districtSelect}
-          {categorySelect}
-          <button type="button" onClick={() => apply(f)} className="whitespace-nowrap min-h-12 rounded-full bg-dark px-6 font-medium text-white">Show results</button>
-          <button type="button" onClick={clear} className="whitespace-nowrap min-h-12 rounded-full bg-grey px-6 font-medium">Clear all</button>
-        </div>
-      </dialog>
     </form>
   );
 }
