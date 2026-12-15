@@ -40,9 +40,6 @@ function Sidebar({ agency }: { agency: Agency }) {
         <h2 className="t-h3">Work with {agency.name}</h2>
         <p className="t-small text-muted">Send this agency your brief. Most agencies reply within 2 working days.</p>
         <Link href={`/get-matched?agency=${agency.slug}`} className="flex whitespace-nowrap min-h-12 items-center justify-center rounded-full bg-dark px-6 font-medium text-white hover:bg-purple">Request a proposal</Link>
-        <Link href="/get-matched" className="flex whitespace-nowrap min-h-12 items-center justify-center gap-2 rounded-full border border-dark/30 px-6 font-medium hover:border-dark">
-          Get matched <ArrowRight className="size-4" aria-hidden />
-        </Link>
         <p className="t-small text-center text-muted">Takes about 5 minutes</p>
       </div>
       <div className="flex flex-col items-center gap-3 rounded-(--card-radius) bg-purple-10 p-6 text-center lg:items-start lg:text-left">
@@ -295,9 +292,8 @@ export default async function AgencyPage({ params }: PageProps<"/agencies/[slug]
       </section>
 
       {/* Mobile contact bar: sticks to the bottom while this page is in view. */}
-      <div className="sticky bottom-0 z-30 grid grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] gap-2 border-t border-line bg-white p-3 md:hidden">
-        <Link href={`/get-matched?agency=${agency.slug}`} className="flex min-h-12 items-center justify-center whitespace-nowrap rounded-full bg-dark px-3 py-3 text-[clamp(13px,3.9vw,15px)] font-medium leading-6 text-white">Request a proposal</Link>
-        <Link href="/get-matched" className="flex min-h-12 items-center justify-center whitespace-nowrap rounded-full bg-grey px-3 py-3 text-[clamp(13px,3.9vw,15px)] font-medium leading-6">Get matched</Link>
+      <div className="sticky bottom-0 z-30 flex border-t border-line bg-white p-3 md:hidden">
+        <Link href={`/get-matched?agency=${agency.slug}`} className="flex min-h-12 w-full items-center justify-center whitespace-nowrap rounded-full bg-dark px-3 py-3 text-[clamp(13px,3.9vw,15px)] font-medium leading-6 text-white">Request a proposal</Link>
       </div>
     </>
   );
