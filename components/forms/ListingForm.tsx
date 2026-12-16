@@ -10,6 +10,7 @@ import { listingSteps, type ListingValues } from "@/lib/forms/schemas";
 import { CheckField, ChoiceField, CountedField, FormGroup, MultiSelectField, PhoneField, SelectField, TextField } from "./fields";
 import { FileDrop } from "./FileDrop";
 import { Spam } from "./Spam";
+import { track } from "@/lib/track";
 import { useWizard } from "./useWizard";
 import { Confirmation, FormCard, WizardLayout, WizardNav, type HowItem } from "./WizardLayout";
 
@@ -86,6 +87,7 @@ export function ListingForm({ how, whatsapp }: { how: HowItem[]; whatsapp: strin
       try {
         const result = await submitListing(data);
         if (result.ok) {
+          track("agency_application_submitted", { application_id: result.reference, district: values.district, team_size: values.teamSize });
           clear();
           setDone({ reference: result.reference, name: values.name });
           window.scrollTo({ top: 0 });
