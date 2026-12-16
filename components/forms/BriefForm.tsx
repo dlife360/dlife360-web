@@ -8,6 +8,7 @@ import * as o from "@/lib/forms/options";
 import { briefSteps, type BriefValues } from "@/lib/forms/schemas";
 import { CheckField, ChoiceField, CountedField, FormGroup, MultiSelectField, PhoneField, SelectField, TextField, inputClass } from "./fields";
 import { Spam } from "./Spam";
+import { track } from "@/lib/track";
 import { useWizard } from "./useWizard";
 import { Confirmation, FormCard, WizardLayout, WizardNav, type HowItem } from "./WizardLayout";
 
@@ -70,6 +71,8 @@ export function BriefForm({ how, whatsapp, agencies }: { how: HowItem[]; whatsap
       try {
         const result = await submitBrief(data);
         if (result.ok) {
+          track("brief_submitted", { brief_id: result.reference, service: values.services.join(", "), district: values.anyLocation ? "Any" : values.location, budget_band: values.budget });
+          if (values.preferredAgency) track("proposal_requested", { agency_slug: values.preferredAgency });
           clear();
           setDone({ reference: result.reference, name: values.fullName.trim().split(" ")[0] });
           window.scrollTo({ top: 0 });

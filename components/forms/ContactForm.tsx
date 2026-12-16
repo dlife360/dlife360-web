@@ -6,6 +6,7 @@ import { FormProvider, useForm } from "react-hook-form";
 import { submitContact } from "@/app/actions";
 import { contactRoles } from "@/lib/forms/options";
 import { contactSchema, type ContactValues } from "@/lib/forms/schemas";
+import { track } from "@/lib/track";
 import { ChoiceField, CountedField, TextField } from "./fields";
 import { Spam } from "./Spam";
 import { ThankYou } from "./ThankYou";
@@ -28,8 +29,10 @@ export function ContactForm() {
       data.set("company_url", honeypot.current?.value ?? "");
       try {
         const result = await submitContact(data);
-        if (result.ok) setSent(result.reference);
-        else setError(result.error);
+        if (result.ok) {
+          track("contact_submitted", { sender_type: values.iam.toLowerCase() });
+          setSent(result.reference);
+        } else setError(result.error);
       } catch {
         setError("We couldn't reach the server. Check your connection and try again.");
       }
