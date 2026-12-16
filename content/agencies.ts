@@ -2,6 +2,7 @@
 import { categoryName, type CategorySlug } from "./categories";
 import type { District } from "./districts";
 import { agencyListings } from "./agency-listings";
+import { removedAgencySlugs, renamedAgencySlugs } from "./agency-slug-changes";
 
 export const tiers = ["Recommended", "Verified", "Reviewed", "Listed"] as const;
 export type Tier = (typeof tiers)[number];
@@ -61,12 +62,16 @@ export type Agency = {
 // The full list stays in agency-listings.ts. Near matches such as "X" and "X Digital" are
 // not merged automatically: check those by hand.
 const seen = new Set<string>();
-export const agencies: Agency[] = agencyListings.filter((a) => {
-  const key = a.name.toLowerCase().replace(/[^a-z0-9]+/g, "");
-  if (seen.has(key)) return false;
-  seen.add(key);
-  return true;
-});
+// Duplicates deleted in Sanity are dropped here too, and renamed slugs use their new address (see agency-slug-changes.ts).
+export const agencies: Agency[] = agencyListings
+  .filter((a) => {
+    const key = a.name.toLowerCase().replace(/[^a-z0-9]+/g, "");
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  })
+  .filter((a) => !(a.slug in removedAgencySlugs))
+  .map((a) => (a.slug in renamedAgencySlugs ? { ...a, slug: renamedAgencySlugs[a.slug] } : a));
 
 /** Every service tag for an agency: its headline tags, then its categories. */
 export const allTags = (a: Agency) => {

@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import type { NextConfig } from "next";
+import { removedAgencySlugs, renamedAgencySlugs } from "./content/agency-slug-changes";
 
 // Names of the files in public/images, so pages can show a placeholder for any image not supplied yet.
 const imageDir = path.join(process.cwd(), "public/images");
@@ -30,6 +31,12 @@ const nextConfig: NextConfig = {
         destination: "https://dlife360.com/:path",
         permanent: true,
       },
+      // Deleted duplicate profiles and renamed slugs keep working for visitors and Google.
+      ...Object.entries({ ...removedAgencySlugs, ...renamedAgencySlugs }).map(([from, to]) => ({
+        source: `/agencies/${from}`,
+        destination: `/agencies/${to}`,
+        permanent: true,
+      })),
     ];
   },
   async headers() {
