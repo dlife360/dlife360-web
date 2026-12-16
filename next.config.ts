@@ -20,6 +20,18 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Send the Vercel address to the real domain so only dlife360.com serves pages. /api is left out so that
+  // webhooks still pointing at the old address keep working (they may not follow redirects).
+  async redirects() {
+    return [
+      {
+        source: "/:path((?!api/).*)",
+        has: [{ type: "host", value: "dlife360-web\\.vercel\\.app" }],
+        destination: "https://dlife360.com/:path",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },

@@ -11,7 +11,7 @@ export const page = defineType({
     defineField({ name: "title", type: "string", validation: (r) => r.required() }),
     defineField({
       name: "slug", title: "Web address", type: "slug", options: { source: "title", maxLength: 60 },
-      description: "The page will live at dlife360-web.vercel.app/<this>",
+      description: "The page will live at dlife360.com/<this>",
       validation: (r) => r.required().custom((s) => (s?.current && reserved.includes(s.current) ? "This address is already used by an existing page" : true)),
     }),
     defineField({ name: "seoTitle", title: "Google title", type: "string", description: "Shown as the blue link in Google. Aim for 50 to 60 characters. Leave empty to use the page title.", validation: (r) => r.max(70) }),
