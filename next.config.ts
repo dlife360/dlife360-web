@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import type { NextConfig } from "next";
+import { legacyRedirects } from "./lib/legacy-redirects";
 
 // Names of the files in public/images, so pages can show a placeholder for any image not supplied yet.
 const imageDir = path.join(process.cwd(), "public/images");
@@ -22,6 +23,9 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
+  },
+  async redirects() {
+    return legacyRedirects;
   },
   env: { AVAILABLE_IMAGES: availableImages },
   images: { formats: ["image/avif", "image/webp"], qualities: [75, 92], remotePatterns: [{ protocol: "https", hostname: "cdn.sanity.io" }] },
