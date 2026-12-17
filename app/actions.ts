@@ -6,6 +6,8 @@ import { site } from "@/content/site";
 import { deliver, type Submission } from "@/lib/forms/deliver";
 import { CASE_STUDY, checkCaseStudy, checkLogo, checkWriteup, totalError } from "@/lib/forms/files";
 import sharp from "sharp";
+import { OTHER_ROLE, reportEmailSchema, surveySteps } from "@/lib/forms/survey";
+import { saveToSurveySheet } from "@/lib/forms/survey-delivery";
 import { briefSteps, contactSchema, contributeSchema, listingSteps } from "@/lib/forms/schemas";
 
 export type FormResult = { ok: true; reference: string } | { ok: false; error: string };
@@ -119,4 +121,37 @@ export async function submitContribute(data: FormData): Promise<FormResult> {
   const problem = (await checkWriteup(writeup)) ?? totalError([writeup]);
   if (problem) return { ok: false, error: problem };
   return send({ kind: "Guest post", reference: reference("GP"), replyTo: parsed.data.email, fields: parsed.data, files: [writeup] });
+}
+
+const notSaved = { ok: false as const, error: `We couldn't save this just now. Please try again, or email ${site.email}.` };
+
+/** Anonymous: no reference number, name, email or IP address is saved with the answers. */
+export async function submitSurvey(data: FormData): Promise<{ ok: true } | { ok: false; error: string }> {
+  if (!(await passesSpamCheck(data))) return spam;
+  const raw = payload(data);
+  const parsed = surveySteps.map((s) => s.safeParse(raw));
+  if (parsed.some((p) => !p.success)) return invalid;
+  // The screening question is a gate only (always "Yes" by this point), so it is not saved.
+  const { role, otherRole, ...rest } = Object.assign({}, ...parsed.map((p) => p.data));
+  delete rest.screen;
+  try {
+    await saveToSurveySheet({ type: "survey", answers: { role: role === OTHER_ROLE ? `Other: ${otherRole}` : role, ...rest } });
+    return { ok: true };
+  } catch (error) {
+    console.error("[survey] save failed:", error instanceof Error ? error.message : error);
+    return notSaved;
+  }
+}
+
+export async function submitReportEmail(data: FormData): Promise<{ ok: true } | { ok: false; error: string }> {
+  if (!(await passesSpamCheck(data))) return spam;
+  const email = reportEmailSchema.safeParse(String(data.get("email") ?? ""));
+  if (!email.success) return { ok: false, error: "Enter a valid email address." };
+  try {
+    await saveToSurveySheet({ type: "report", email: email.data });
+    return { ok: true };
+  } catch (error) {
+    console.error("[survey] email save failed:", error instanceof Error ? error.message : error);
+    return notSaved;
+  }
 }

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { ArrowRight, Menu, X } from "lucide-react";
+import { ArrowRight, Lock, Menu, X } from "lucide-react";
 import { Logo } from "./Logo";
 import { navLinks } from "@/content/site";
 
@@ -25,6 +25,22 @@ export function Header() {
   }, [open]);
 
   const isActive = (href: string) => !href.includes("#") && (pathname === href || pathname.startsWith(`${href}/`));
+
+  // The survey is an ad landing page: brand only, no links that pull people away from it.
+  if (pathname === "/salary-survey")
+    return (
+      <header className="bg-white">
+        <div className="wrap flex h-(--nav-h) items-center justify-between gap-4">
+          <Link href="/" className="flex min-h-11 items-center" aria-label="DLife360 home">
+            <Logo />
+          </Link>
+          <p className="t-small flex h-9 shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-grey px-4 tracking-normal text-muted">
+            <Lock className="size-4 shrink-0 text-purple" aria-hidden />
+            <span>Anonymous<span className="max-sm:sr-only"> survey, no sign-in</span></span>
+          </p>
+        </div>
+      </header>
+    );
 
   return (
     <header className="sticky top-0 z-40 bg-white">
