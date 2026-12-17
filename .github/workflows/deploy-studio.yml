@@ -1,0 +1,52 @@
+# Publishes the Sanity Studio (dlife360.sanity.studio) whenever its code changes on main.
+# The website deploys separately through Vercel; the Studio is hosted by Sanity and needs its own deploy.
+#
+# One-time setup: create a token with "Deploy Studio" permission in sanity.io/manage (DLIFE 360 → API → Tokens)
+# and save it in GitHub → Settings → Secrets and variables → Actions as SANITY_AUTH_TOKEN.
+# Can also be run by hand from the Actions tab ("Run workflow").
+name: Deploy Sanity Studio
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "studio/**"
+      - ".github/workflows/deploy-studio.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-studio
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: studio
+    env:
+      SANITY_STUDIO_PROJECT_ID: mhoh22ou
+      SANITY_STUDIO_DATASET: production
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: studio/package-lock.json
+      - run: npm ci
+      - name: Check the token is set
+        env:
+          SANITY_AUTH_TOKEN: ${{ secrets.SANITY_AUTH_TOKEN }}
+        run: |
+          if [ -z "$SANITY_AUTH_TOKEN" ]; then
+            echo "::error::SANITY_AUTH_TOKEN is missing. Add it under Settings → Secrets and variables → Actions."
+            exit 1
+          fi
+      - name: Deploy
+        env:
+          SANITY_AUTH_TOKEN: ${{ secrets.SANITY_AUTH_TOKEN }}
+        run: npx sanity deploy --yes
