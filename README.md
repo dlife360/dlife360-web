@@ -44,6 +44,9 @@ function doPost(e) {
 const reply = (ok) => ContentService.createTextOutput(JSON.stringify({ ok })).setMimeType(ContentService.MimeType.JSON);
 ```
 
+## Salary survey
+`/salary-survey` is an ad landing page, hidden from search engines and left out of the sitemap. Answers and report email addresses are saved to their own Google Sheet, never emailed. Set-up steps are at the top of `scripts/salary-survey-sheet.gs`; until `SURVEY_SHEET_WEBHOOK_URL` is set in Vercel, the live form shows an error on submit.
+
 ## Asking for changes without writing code
 Open this repository in Claude (Claude Code on the web or the desktop app) and describe the change in plain words, for example "change the FAQ answer on For agencies" or "add a Facebook link in the footer". Claude works on a branch and opens a **pull request**; Vercel adds a preview link to it. Open the preview, and if it looks right press **Merge** on GitHub. Merging updates the live site.
 
