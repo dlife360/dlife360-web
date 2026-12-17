@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { ArrowDown, Check } from "lucide-react";
-import { LogoMark } from "@/components/Logo";
+import { Check } from "lucide-react";
+import { SurveyBanner as Banner } from "@/components/survey/SurveyBanner";
 import { ReportEmail } from "@/components/survey/ReportEmail";
 import { SurveyForm } from "@/components/survey/SurveyForm";
 import { pageMeta } from "@/lib/seo";
@@ -15,8 +15,6 @@ export const metadata: Metadata = {
   }),
   robots: { index: false, follow: false },
 };
-
-const promises = ["No name, email or phone", "About 3 minutes", "Free report for everyone"];
 
 const privacy = [
   "No name, email, phone or company name is asked.",
@@ -35,19 +33,7 @@ const questions = [
 export default function SalarySurveyPage() {
   return (
     <div className="bg-grey">
-      <section className="relative overflow-hidden bg-gradient-to-br from-pink-10 via-purple-10 to-blue-12 pb-28 pt-12 lg:pb-36 lg:pt-20">
-        <LogoMark className="pointer-events-none absolute -right-24 top-1/2 h-auto w-[560px] -translate-y-1/2 opacity-10 max-lg:hidden" />
-        <div className="wrap relative flex flex-col items-start gap-5">
-          <h1 className="t-section max-w-3xl">What are Kerala&apos;s digital marketers really paid?</h1>
-          <p className="t-lead max-w-2xl text-muted">Nobody talks about salaries, so nobody knows if they&apos;re underpaid. Share your pay anonymously in about 3 minutes, and get the free report when it&apos;s published.</p>
-          <ul className="flex flex-wrap gap-2.5">
-            {promises.map((p) => <li key={p} className="t-small rounded-full border border-purple-25 bg-white px-4 py-2 font-medium">{p}</li>)}
-          </ul>
-          <a href="#survey" className="mt-2 inline-flex min-h-13 items-center gap-2 rounded-full bg-dark px-7 font-medium text-white transition hover:bg-purple">
-            Start the survey <ArrowDown className="size-4" aria-hidden />
-          </a>
-        </div>
-      </section>
+      <Banner />
 
       <section id="survey" className="relative -mt-16 scroll-mt-4 pb-(--section-y) lg:-mt-20">
         <div className="wrap grid items-start gap-(--card-gap) lg:grid-cols-[minmax(0,1fr)_360px]">

@@ -34,9 +34,9 @@ export function Header() {
           <Link href="/" className="flex min-h-11 items-center" aria-label="DLife360 home">
             <Logo />
           </Link>
-          <p className="t-small flex items-center gap-2 text-muted">
+          <p className="t-small flex h-9 shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-grey px-4 tracking-normal text-muted">
             <Lock className="size-4 shrink-0 text-purple" aria-hidden />
-            <span className="whitespace-nowrap">Anonymous<span className="max-sm:sr-only"> survey · No sign-in</span></span>
+            <span>Anonymous<span className="max-sm:sr-only"> survey, no sign-in</span></span>
           </p>
         </div>
       </header>
