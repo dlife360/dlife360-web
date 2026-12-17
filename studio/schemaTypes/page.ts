@@ -17,6 +17,10 @@ export const page = defineType({
     defineField({ name: "seoTitle", title: "Google title", type: "string", description: "Shown as the blue link in Google. Aim for 50 to 60 characters. Leave empty to use the page title.", validation: (r) => r.max(70) }),
     defineField({ name: "description", title: "Google description", type: "text", rows: 2, description: "Shown in Google results and when the page is shared. Aim for 140 to 160 characters.", validation: (r) => r.max(200) }),
     defineField({
+      name: "hideFromSearch", title: "Hide from Google", type: "boolean", initialValue: false,
+      description: "Turn on for pages only reached by a direct link, such as survey or ad landing pages. The page stays live but is kept out of Google, other search engines and the sitemap.",
+    }),
+    defineField({
       name: "sections", type: "array", description: "Add sections and drag them into the order you want.",
       of: [{ type: "heroSection" }, { type: "textSection" }, { type: "cardsSection" }, { type: "imageTextSection" }, { type: "faqSection" }, { type: "testimonialsSection" }, { type: "ctaSection" }],
       validation: (r) => r.required().min(1),
