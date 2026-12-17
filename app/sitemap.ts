@@ -19,7 +19,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const fixed = ["/", "/agencies", "/about", "/for-brands", "/for-agencies", "/get-matched", "/list-your-agency", "/blog", "/contact", "/contribute", "/privacy", "/terms"];
   const paged = Array.from({ length: blogPages - 1 }, (_, i) => `/blog/page/${i + 2}`);
   return [
-    ...[...fixed, ...paged].map((path) => ({ url: absolute(path) })),
+    // The homepage keeps its trailing slash so it matches the page's canonical URL (https://dlife360.com/).
+    ...[...fixed, ...paged].map((path) => ({ url: path === "/" ? `${absolute()}/` : absolute(path) })),
     ...pageSlugs.map((s) => ({ url: absolute(`/${s}`), ...lastModified(`page:${s}`) })),
     ...agencies.map((a) => ({ url: absolute(`/agencies/${a.slug}`), ...lastModified(`agency:${a.slug}`) })),
     ...posts.map((p) => ({ url: absolute(`/blog/${p.slug}`), ...lastModified(`post:${p.slug}`, showDates ? p.date : undefined) })),
