@@ -148,7 +148,11 @@ export default async function ArticlePage({ params }: PageProps<"/blog/[slug]">)
             <footer className="flex flex-col gap-5 border-t border-line pt-6">
               <div className="flex flex-col items-center gap-4 text-center md:flex-row md:justify-between md:text-left">
                 <div className="flex flex-col items-center gap-2 md:flex-row md:gap-3">
-                  <span aria-hidden className="flex size-12 items-center justify-center rounded-full bg-dark font-semibold text-white">{author.initial}</span>
+                  {author.photo?.src ? (
+                    <span className="relative size-12 shrink-0 overflow-hidden rounded-full"><Art media={{ ...author.photo, alt: "" }} fill fit="cover" sizes="48px" className="!rounded-full" /></span>
+                  ) : (
+                    <span aria-hidden className="flex size-12 items-center justify-center rounded-full bg-dark font-semibold text-white">{author.initial}</span>
+                  )}
                   <p className="leading-5"><span className="block font-semibold">{author.name}</span><span className="t-small text-muted">{author.role}</span></p>
                 </div>
                 <div className="flex gap-3">

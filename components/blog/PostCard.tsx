@@ -21,7 +21,7 @@ export function PostCard({ post, compact }: { post: CardPost; compact?: boolean 
         </h3>
       </div>
       <div className="flex items-center gap-3 px-1">
-        <Avatar name={author.name} size="sm" />
+        <Avatar name={author.name} photo={author.photo} size="sm" />
         <div className="t-small flex min-w-0 flex-col gap-0.5 leading-5">
           <span className="truncate font-medium">{author.name}</span>
           <span className="flex flex-wrap items-center gap-x-3 text-muted">
