@@ -12,7 +12,8 @@ export const generateStaticParams = async () => (await getPageSlugs()).map((slug
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const page = await getPage((await params).slug);
   if (!page) return {};
-  return pageMeta({ title: page.seoTitle || page.title, description: page.description ?? site.description, path: `/${page.slug}` });
+  const meta = pageMeta({ title: page.seoTitle || page.title, description: page.description ?? site.description, path: `/${page.slug}` });
+  return page.hideFromSearch ? { ...meta, robots: { index: false, follow: false } } : meta;
 }
 
 export default async function CmsPage({ params }: { params: Promise<{ slug: string }> }) {

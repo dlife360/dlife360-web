@@ -262,12 +262,12 @@ export type PageSection =
   | { _type: "testimonialsSection"; _key: string; heading: string | null; items: { name: string; role: string | null; quote: string; photo: Img }[] | null }
   | ({ _type: "ctaSection"; _key: string; heading: string; text: string | null } & Cta);
 
-export type CmsPage = { slug: string; title: string; seoTitle: string | null; description: string | null; sections: PageSection[] };
+export type CmsPage = { slug: string; title: string; seoTitle: string | null; description: string | null; hideFromSearch: boolean | null; sections: PageSection[] };
 
 export const getPage = cache(async (slug: string): Promise<CmsPage | null> => {
   return query<CmsPage | null>(
     `*[_type == "page" && slug.current == $slug][0]{
-      "slug": slug.current, title, seoTitle, description,
+      "slug": slug.current, title, seoTitle, description, hideFromSearch,
       sections[]{ ..., "image": image${IMAGE}, "cards": cards[]{ title, text, "image": image${IMAGE} },
         "items": select(_type == "testimonialsSection" => items[]->{ name, role, quote, "photo": photo${IMAGE} }, items) }
     }`,
@@ -277,6 +277,24 @@ export const getPage = cache(async (slug: string): Promise<CmsPage | null> => {
 });
 
 export const getPageSlugs = cache(async (): Promise<string[]> => (await query<string[]>(`*[_type == "page" && defined(slug.current)].slug.current`, "page")) ?? []);
+
+// ---------------------------------------------------------------- sitemap
+
+export type SitemapDoc = { type: "agency" | "post" | "page"; slug: string; updated: string };
+
+/**
+ * When each agency, article and Studio page was last edited (Sanity's _updatedAt), for the sitemap's <lastmod>.
+ * Hidden agencies and pages marked "Hide from Google" are left out. Returns null when Sanity cannot be reached,
+ * so the sitemap falls back to the local content without dates.
+ */
+export const getSitemapDocs = cache(async (): Promise<SitemapDoc[] | null> =>
+  query<SitemapDoc[]>(
+    `*[defined(slug.current) && (
+      (_type == "agency" && hidden != true) || _type == "post" || (_type == "page" && hideFromSearch != true)
+    ) && !(_id in path("drafts.**"))]{ "type": _type, "slug": slug.current, "updated": _updatedAt }`,
+    ["agency", "post", "page"],
+  ),
+);
 
 export { toMedia };
 
