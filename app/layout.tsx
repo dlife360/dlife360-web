@@ -22,7 +22,11 @@ export const metadata: Metadata = {
   description: site.description,
   openGraph: { type: "website", siteName: site.name, locale: "en_IN" },
   twitter: { card: "summary_large_image" },
-  verification: { google: process.env.GOOGLE_SITE_VERIFICATION },
+  verification: {
+    google: process.env.GOOGLE_SITE_VERIFICATION,
+    // Meta (Facebook) Business domain verification for dlife360.com. Public value, not a secret.
+    other: { "facebook-domain-verification": "zjnxgacqs1ts93y1pobowgvxjvzbwj" },
+  },
 };
 
 export const viewport: Viewport = { themeColor: "#1a1a2e" };
