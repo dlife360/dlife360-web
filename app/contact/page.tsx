@@ -14,7 +14,7 @@ export default async function ContactPage() {
   const items = [
     ["Email", <a key="e" href={`mailto:${site.email}`} className="inline-flex min-h-11 items-center">{site.email}</a>],
     ["WhatsApp", <a key="w" href={site.whatsappUrl} className="inline-flex min-h-11 items-center">{site.whatsapp}</a>],
-    ["Office", `${site.city}, ${site.region}, ${site.country}`],
+    ...site.offices.map((o) => [`Office, ${o.name}`, o.address] as const),
     ["Hours", copy.hours],
   ] as const;
   return (

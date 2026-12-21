@@ -3,13 +3,11 @@ import Link from "next/link";
 import { ArrowRight, Check, FileText, Star } from "lucide-react";
 import { Principles } from "@/components/about/Principles";
 import { Roadmap } from "@/components/about/Roadmap";
-import { Avatar } from "@/components/ui/Avatar";
-import { Carousel } from "@/components/Carousel";
 import { Process } from "@/components/Process";
 import { Art } from "@/components/ui/Art";
 import { ButtonLink } from "@/components/ui/Button";
 import { WhyCompare } from "@/components/about/WhyCompare";
-import { getAbout, getTestimonials } from "@/lib/cms";
+import { getAbout } from "@/lib/cms";
 import { media } from "@/lib/media";
 import { pageMeta } from "@/lib/seo";
 
@@ -21,7 +19,7 @@ export async function generateMetadata(): Promise<Metadata> {
 const afterIcons = { Star, FileText };
 
 export default async function AboutPage() {
-  const [about, testimonials] = await Promise.all([getAbout(), getTestimonials("about")]);
+  const about = await getAbout();
   return (
     <>
       <section className="py-8 md:py-16">
@@ -30,13 +28,13 @@ export default async function AboutPage() {
             <h1 className="t-display">{about.heroTitle} <span className="block text-purple">{about.heroAccent}</span></h1>
             <p className="t-lead max-w-[440px] text-muted">{about.heroLead}</p>
             <div className="flex w-full flex-col gap-3 md:w-auto md:flex-row">
-              <ButtonLink href="/get-matched">Find your agency match</ButtonLink>
+              <ButtonLink href="/get-matched">Get matched</ButtonLink>
               <ButtonLink href="/list-your-agency" variant="secondary" arrow>List your agency</ButtonLink>
             </div>
           </div>
           <div className="relative mx-auto w-full max-w-[520px] pb-24 pt-16 md:pb-28 lg:pb-16 lg:pt-20">
             <p className="absolute left-0 top-0 z-10 flex items-center gap-3 whitespace-nowrap rounded-2xl border border-line bg-white py-2.5 pl-4 pr-3 font-medium shadow-card">
-              Agency application
+              Sample application
               <span className="rounded-full bg-purple-10 px-2.5 py-1 text-[13px] leading-4 text-purple">Under review</span>
             </p>
             <div className="ml-[4%] w-[86%]"><Art media={media("about-hero")} priority sizes="(min-width: 1024px) 450px, 86vw" className="w-full" /></div>
@@ -138,31 +136,13 @@ export default async function AboutPage() {
         </div>
       </section>
 
+      {/* Founders' story. Client testimonials come back here once there are real quotes from Kerala brands. */}
       <section className="section">
-        <div className="wrap">
-          <Carousel
-            label="Client reviews"
-            header={
-              <div className="flex flex-col gap-3 text-center md:text-left">
-                <h2 className="t-h2">{about.reviewsTitle}</h2>
-                <p className="text-muted">{about.reviewsLead}</p>
-              </div>
-            }
-          >
-            {testimonials.map((t) => (
-              <li key={t.name} className="rounded-3xl border border-blue-12 bg-blue-12/40 p-6 md:!w-[400px]">
-                <figure className="flex h-full flex-col items-center gap-4 text-center lg:items-start lg:text-left">
-                  {t.photo?.src ? (
-                    <div className="relative size-16 overflow-hidden rounded-full"><Art media={t.photo} fill fit="cover" sizes="64px" className="!rounded-full" /></div>
-                  ) : (
-                    <Avatar name={t.name} size="lg" className="!size-16 !text-[22px]" />
-                  )}
-                  <blockquote className="flex-1">{t.quote}</blockquote>
-                  <figcaption><span className="block font-semibold">{t.name}</span><span className="t-small text-muted">{t.role}</span></figcaption>
-                </figure>
-              </li>
-            ))}
-          </Carousel>
+        <div className="wrap grid gap-4 text-center lg:grid-cols-2 lg:gap-12 lg:text-left">
+          <h2 className="t-h2">{about.storyTitle}</h2>
+          <div className="flex flex-col gap-4">
+            {about.storyBody.split(/\n\s*\n/).map((para) => <p key={para.slice(0, 40)} className="t-lead text-muted">{para.trim()}</p>)}
+          </div>
         </div>
       </section>
 

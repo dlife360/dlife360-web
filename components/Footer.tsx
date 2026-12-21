@@ -18,10 +18,10 @@ export function Footer() {
       <div className="wrap flex flex-col gap-14 lg:gap-24">
         <div className="grid gap-10 md:grid-cols-[1fr_auto] md:gap-x-16">
           <div className="flex flex-col gap-3">
+            <p className="max-w-[420px] text-white/70">DLife360 helps businesses in Kerala find the right marketing agency.</p>
             <a href={`mailto:${site.email}`} className="t-h4 flex min-h-11 w-fit items-center">{site.email}</a>
-            <address className="not-italic text-white/70">
-              {site.city}, {site.region}, {site.country}
-            </address>
+            <a href={site.whatsappUrl} className="flex min-h-11 w-fit items-center text-white/85 hover:text-white">WhatsApp {site.whatsapp}</a>
+            <address className="not-italic text-white/70">Kakkanad, Kochi · J P Nagar, Bengaluru</address>
             <ul className="mt-2 flex flex-wrap gap-2" aria-label="Social media">
               {site.socials.filter((s) => s.url).map((s) => (
                 <li key={s.name}>
@@ -46,7 +46,7 @@ export function Footer() {
         </div>
 
         <div className="t-small flex flex-col gap-2 border-t border-white/15 pt-6 text-white/70 md:flex-row md:items-center md:justify-between">
-          <p>© 2026 DLife360. All rights reserved.</p>
+          <p>© 2026 {site.legalName}. All rights reserved.</p>
           <ul className="flex gap-6">
             <li><Link href="/terms" className="flex min-h-11 items-center underline underline-offset-4 hover:text-white">Terms of service</Link></li>
             <li><Link href="/privacy" className="flex min-h-11 items-center underline underline-offset-4 hover:text-white">Privacy policy</Link></li>

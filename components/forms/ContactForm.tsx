@@ -41,8 +41,8 @@ export function ContactForm() {
   if (sent)
     return (
       <ThankYou
-        title="Thank you. Your message is sent."
-        text="Thanks for writing to DLife360. We usually reply within one working day, by email."
+        title="Thanks, your message is with us."
+        text="We'll reply within one working day."
         reference={sent}
         steps={["Message received", "Our team reads it and picks it up.", "You get a reply by email."]}
         links={[{ href: "/", label: "Back to home" }, { href: "/agencies", label: "Browse agencies" }]}

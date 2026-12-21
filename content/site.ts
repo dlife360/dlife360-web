@@ -1,11 +1,17 @@
 export const site = {
   name: "DLife360",
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://dlife360.com").replace(/\/$/, ""),
-  title: "DLife360: find verified agencies in Kerala",
+  title: "DLife360: find the right marketing agency in Kerala",
   description:
-    "DLife360 matches brands with vetted Kerala agencies. Share your brief, compare verified portfolios and choose with confidence.",
+    "Tell DLife360 what you need and get two Kerala marketing agencies that fit, in 5 working days. Free for brands, no obligation to hire.",
   email: "hello@dlife360.com",
   city: "Kochi",
+  // Offices shown on Contact and in the footer. The registered office is in Bengaluru.
+  offices: [
+    { name: "Kochi", address: "Kakkanad, Kochi, Kerala" },
+    { name: "Bengaluru", address: "No 32, Renuka Nilaya, Jaraganahalli Main Road, J P Nagar, Bengaluru 560078 (registered office)" },
+  ],
+  legalName: "DLIFE360 LLP",
   region: "Kerala",
   country: "India",
   whatsapp: "+91 86189 86212",

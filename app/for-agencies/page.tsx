@@ -17,15 +17,15 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 const benefits = [
-  { title: "A verified profile", text: "A profile page with your services, work and references, plus a badge once we verify you.", art: "agencies-get-1" },
+  { title: "Your own profile page", text: "Your services, work and clients, plus a Verified badge once we've checked you.", art: "agencies-get-1" },
   { title: "Briefs that fit", text: "We send you brand briefs that match your services, budget range and location.", art: "agencies-get-2" },
   { title: "Visibility across Kerala", text: "Appear in the directory, district pages and our blog spotlights.", art: "agencies-get-3" },
 ] as const;
 
 const steps = [
-  { title: "Apply", points: ["Tell us about your agency", "Add portfolio and references"], art: "agencies-step-1" },
-  { title: "Get reviewed", points: ["We check registration and work", "We call one client reference"], art: "agencies-step-2" },
-  { title: "Receive briefs", points: ["Your profile goes live", "Brands that fit reach you"], art: "agencies-step-3" },
+  { title: "Apply", points: ["Tell us about your agency", "Add your work and a client reference"], art: "agencies-step-1" },
+  { title: "We review", points: ["We check your registration and work", "We call one client"], art: "agencies-step-2" },
+  { title: "Start getting briefs", points: ["Your profile goes live", "Brands that fit can reach you"], art: "agencies-step-3" },
 ] as const;
 
 export default async function ForAgenciesPage() {
@@ -37,7 +37,7 @@ export default async function ForAgenciesPage() {
         eyebrow={copy.eyebrow}
         title={copy.heroTitle}
         text={copy.heroText}
-        actions={<><ButtonLink href="/list-your-agency">List your agency</ButtonLink><ButtonLink href="#how-it-works" variant="outline">See how it works</ButtonLink></>}
+        actions={<><ButtonLink href="/list-your-agency">List your agency</ButtonLink><ButtonLink href="/list-your-agency?claim=1" variant="outline">Already listed? Claim your profile</ButtonLink></>}
         note={copy.heroNote}
         art={media("agencies-hero")}
       />
@@ -67,10 +67,10 @@ export default async function ForAgenciesPage() {
 
       <Proof
         quote={proof?.quote ?? "We stopped chasing cold leads. The briefs we get through DLife360 already match our services and budget."}
-        name={proof?.name ?? "Agency founder"}
-        role={proof?.role ?? "Performance agency, Kochi"}
+        name={proof?.name ?? "Vishal"}
+        role={proof?.role ?? "VP Sales, digital marketing agency, Kochi"}
         photo={proof?.photo}
-        stats={[{ value: String(listed.length), label: "agencies across Kerala in the directory" }, { value: "14", label: "districts covered, from Kasaragod to Trivandrum" }]}
+        stats={[{ value: String(listed.length), label: "agencies across Kerala in the directory" }, { value: "14", label: "districts, from Kasaragod to Thiruvananthapuram" }]}
       />
 
       <Band title={copy.plansTitle} intro={copy.plansIntro} grey align="center">
@@ -104,7 +104,7 @@ export default async function ForAgenciesPage() {
       <Faq
         name="agency-faq"
         title={copy.faqTitle}
-        intro={`Anything else? WhatsApp us at ${site.whatsapp}.`}
+        intro={`Anything else? WhatsApp us on ${site.whatsapp} (Mon to Sat, 9:30 am to 6:30 pm IST).`}
         action={<ButtonLink href="/list-your-agency">List your agency</ButtonLink>}
         items={agencyFaqs}
       />

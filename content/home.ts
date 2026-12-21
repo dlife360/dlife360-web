@@ -2,25 +2,25 @@ import type { MediaKey } from "./media";
 
 export const heroPoints = [
   { icon: "FileText", text: "Share your brief in about 5 minutes" },
-  { icon: "Sparkles", text: "Get 2 vetted agencies in 5 working days" },
+  { icon: "CircleCheck", text: "Get 2 agencies picked for your brief" },
   { icon: "MailOpen", text: "Free for brands, no obligation to hire" },
 ] as const;
 
 export const problems: { problem: string; body: string; solution: string; detail: string; art: MediaKey }[] = [
-  { problem: "Unclear options", body: "Sifting through hundreds of self-proclaimed top studios without verified work.",
-    solution: "Verified directory", detail: "100% authenticated portfolios, real client case studies, and active status tiers.", art: "problem-options" },
-  { problem: "Referrals without context", body: "Relying on casual word-of-mouth recommendations that don't fit your budget or category.",
-    solution: "Contextual matching", detail: "Algorithmic requirements engine tailored to your exact budget, district, and industry niche.", art: "problem-referrals" },
-  { problem: "Hard-to-compare capabilities", body: "Agency pitch decks look identical until you start working together.",
-    solution: "Side-by-side comparison", detail: "Clear visibility into team sizes, minimum retainer thresholds, and core service stacks.", art: "problem-compare" },
-  { problem: "Wrong fit slows growth", body: "Oversized retainers or undersized capabilities stalling campaigns.",
-    solution: "Guaranteed fit & onboarding", detail: "Direct connections to agency leadership with zero middleman markups or wasted time.", art: "problem-fit" },
+  { problem: "Too many options", body: "Hundreds of agencies say they're the best. Few show the work.",
+    solution: "Real profiles", detail: "Services, team size, past clients and location, in one place.", art: "problem-options" },
+  { problem: "Referrals without context", body: "A friend's agency may be great, just not for your budget or your industry.",
+    solution: "Matched to your brief", detail: "We look at your budget, district and industry before we suggest anyone.", art: "problem-referrals" },
+  { problem: "Hard to compare", body: "Every pitch deck looks the same until the work starts.",
+    solution: "Side by side", detail: "Two agencies, compared on the same points, so the difference is clear.", art: "problem-compare" },
+  { problem: "Wrong fit costs months", body: "Too big and you overpay; too small and the work stalls.",
+    solution: "Meet the people doing the work", detail: "You talk to both agencies directly, before you commit.", art: "problem-fit" },
 ];
 
 export const processSteps: { title: string; body: string; art: MediaKey }[] = [
-  { title: "Submit requirement", body: "Fill out our structured brief with your objectives, target budget and timeline.", art: "process-1" },
-  { title: "We assess your brief", body: "Our team reviews your goals, technical needs and domain nuances.", art: "process-2" },
-  { title: "We identify fit", body: "We cross-check current team capacity, verified work and track records across our agency directory.", art: "process-3" },
-  { title: "Decision support", body: "We deliver a tailored comparison deck featuring 2 high-fit agency recommendations.", art: "process-4" },
-  { title: "Choose with confidence", body: "Meet both teams directly and kick off your partnership with full clarity.", art: "process-5" },
+  { title: "Share your brief", body: "Your goal, budget, timeline and location. About 5 minutes.", art: "process-1" },
+  { title: "We read it", body: "Someone from our team goes through it and calls you if anything is unclear.", art: "process-2" },
+  { title: "We shortlist", body: "We check which agencies do this kind of work, fit your budget and have room to take it on.", art: "process-3" },
+  { title: "You get two agencies", body: "A short comparison: who they are, similar work, team and typical budget.", art: "process-4" },
+  { title: "You choose", body: "Meet both, ask your questions, hire the one that feels right. Or neither.", art: "process-5" },
 ];

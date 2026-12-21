@@ -2,7 +2,6 @@ import Link from "next/link";
 import { Calendar, Clock } from "lucide-react";
 import { Avatar } from "@/components/ui/Avatar";
 import { Cover } from "./Cover";
-import { LikeButton } from "@/components/LikeButton";
 import { ShareButton } from "@/components/ShareButton";
 import { formatDate, showDates, type Post } from "@/content/posts";
 import type { ResolvedMedia } from "@/lib/media";
@@ -34,7 +33,6 @@ export function PostCard({ post, compact }: { post: CardPost; compact?: boolean 
       <div className="t-small mt-auto flex items-center justify-between px-1 text-muted">
         <span>{post.category}</span>
         <span className="flex items-center">
-          <LikeButton count={post.likes} title={post.title} />
           <ShareButton path={`/blog/${post.slug}`} title={post.title} />
         </span>
       </div>
