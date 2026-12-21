@@ -8,7 +8,6 @@ import { Art } from "@/components/ui/Art";
 import { Avatar } from "@/components/ui/Avatar";
 import { DataTable, Inline, List, plainText } from "@/components/blog/RichText";
 import { Toc } from "@/components/blog/Toc";
-import { LikeButton } from "@/components/LikeButton";
 import { ShareButton } from "@/components/ShareButton";
 import { formatDate, showDates, type Block } from "@/content/posts";
 import { getPost, getPosts } from "@/lib/cms";
@@ -80,7 +79,7 @@ export default async function ArticlePage({ params }: PageProps<"/blog/[slug]">)
           {
             "@context": "https://schema.org", "@type": "BlogPosting", headline: post.title, description: post.excerpt,
             ...(showDates && { datePublished: post.date, dateModified: post.date }), mainEntityOfPage: absolute(path), image: absolute(`${path}/opengraph-image`),
-            author: { "@type": post.author.name === "DLIFE360 Desk" ? "Organization" : "Person", name: author.name },
+            author: { "@type": post.author.name === "DLife360 team" ? "Organization" : "Person", name: author.name },
             publisher: { "@id": `${absolute()}/#organization` }, inLanguage: "en-IN",
           },
           ...(post.faqs ? [{
@@ -156,7 +155,6 @@ export default async function ArticlePage({ params }: PageProps<"/blog/[slug]">)
                   <p className="leading-5"><span className="block font-semibold">{author.name}</span><span className="t-small text-muted">{author.role}</span></p>
                 </div>
                 <div className="flex gap-3">
-                  <LikeButton count={post.likes} title={post.title} className="min-w-28 rounded-full bg-white px-4" />
                   <ShareButton path={path} title={post.title} label="Share" className="bg-white" />
                 </div>
               </div>

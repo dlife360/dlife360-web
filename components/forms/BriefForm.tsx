@@ -45,7 +45,7 @@ export function BriefForm({ how, whatsapp, agencies }: { how: HowItem[]; whatsap
   const preferred = useWatch({ control: form.control, name: "preferredAgency" }) ?? "";
   const agency = agencies.find((a) => a.slug === preferred);
 
-  // "Request a proposal" on a profile links here with ?agency=<slug>.
+  // "Send your brief" on a profile links here with ?agency=<slug>.
   useEffect(() => {
     if (!restored) return;
     const slug = new URLSearchParams(window.location.search).get("agency");
@@ -86,8 +86,8 @@ export function BriefForm({ how, whatsapp, agencies }: { how: HowItem[]; whatsap
 
   return (
     <WizardLayout
-      title="Get matched"
-      intro="Tell us what you need. We'll shortlist 2 agencies that fit your goals, budget and timeline."
+      title="Get matched with 2 Kerala agencies"
+      intro="Tell us what you need. It takes about 5 minutes, and it's free."
       sideTitle={step === 0 && !done ? "Completion progress" : "Your brief"}
       steps={steps}
       step={done ? 2 : step}
@@ -97,12 +97,12 @@ export function BriefForm({ how, whatsapp, agencies }: { how: HowItem[]; whatsap
       {done ? (
         <Confirmation
           eyebrow="Step 3/3"
-          title={`Thanks, ${done.name}. Your brief is with our team.`}
-          text="Our team is reviewing your goals, budget and timeline. Within 5 working days, you'll receive a comparison deck with 2 agencies that fit your brief."
+          title={`Thanks, ${done.name}. We've got your brief.`}
+          text="Someone from our team will contact you within one working day, and you'll have your two agencies within 5 working days."
           idLabel="Your brief ID"
           reference={done.reference}
           whatsapp={whatsapp}
-          steps={["Brief submitted", "We assess your brief. We may WhatsApp you if anything needs clarity.", "We identify fit across our agency directory, checking capacity and track records.", "You get your comparison deck with 2 recommendations.", "Meet both teams and choose with confidence."]}
+          steps={["Brief submitted", "We read it. Someone from our team calls you if anything is unclear.", "We shortlist agencies that do this kind of work, fit your budget and have room to take it on.", "You get two agencies, with a short comparison.", "Meet both and hire the one that feels right. Or neither."]}
         />
       ) : (
         <FormProvider {...form}>

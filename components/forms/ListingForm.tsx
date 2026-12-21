@@ -44,10 +44,17 @@ export function ListingForm({ how, whatsapp }: { how: HowItem[]; whatsapp: strin
   const onToken = useCallback((t: string) => { token.current = t; }, []);
 
   // The plan buttons on "For agencies" link here with ?plan=free or ?plan=verified.
+  // "Claim your profile" links add ?claim=1, or ?claim=<agency name> from an agency's own page.
   useEffect(() => {
     if (!restored) return;
-    const plan = new URLSearchParams(window.location.search).get("plan");
+    const params = new URLSearchParams(window.location.search);
+    const plan = params.get("plan");
     if (plan === "free" || plan === "verified") form.setValue("plan", plan);
+    const claim = params.get("claim")?.trim();
+    if (claim) {
+      form.setValue("alreadyListed", true);
+      if (claim !== "1") form.setValue("listedAs", claim.slice(0, 120));
+    }
   }, [restored, form]);
 
   const goTo = (n: number) => {
@@ -102,7 +109,7 @@ export function ListingForm({ how, whatsapp }: { how: HowItem[]; whatsapp: strin
   return (
     <WizardLayout
       title="List your agency"
-      intro="Tell us about your agency. Approved agencies get matched with brands across Kerala."
+      intro="Tell us about your agency. It takes about 10 minutes. We review every application within 5 working days."
       sideTitle={step === 0 && !done ? "Completion progress" : "Your application"}
       steps={steps}
       step={done ? 4 : step}
@@ -112,8 +119,8 @@ export function ListingForm({ how, whatsapp }: { how: HowItem[]; whatsapp: strin
       {done ? (
         <Confirmation
           eyebrow="Step 5/5"
-          title={`Thanks, ${done.name}. Your application is in.`}
-          text="Our team will review your details, portfolio and references within 5 working days. We may WhatsApp you if anything needs clarity."
+          title={`Application received. Thanks, ${done.name}.`}
+          text="We'll review it within 5 working days and may call one of your client references. We'll email you either way."
           idLabel="Application ID"
           reference={done.reference}
           whatsapp={whatsapp}

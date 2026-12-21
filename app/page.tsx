@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Columns2, FileText, Mail, MailOpen, MapPin, Sparkles, UserCheck, Wallet } from "lucide-react";
+import { ArrowRight, CircleCheck, FileText, Mail, MailOpen, MapPin, UserCheck, Wallet } from "lucide-react";
 import { AgencyCard } from "@/components/AgencyCard";
 import { CategoryPills } from "@/components/home/CategoryPills";
 import { SwipeRow } from "@/components/SwipeRow";
@@ -26,7 +26,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return pageMeta({ title: c.seoTitle, description: c.seoDescription, path: "/", absoluteTitle: true });
 }
 
-const pointIcons = { FileText, Sparkles, MailOpen };
+const pointIcons = { FileText, CircleCheck, MailOpen };
 
 /**
  * Icon list, one line per point, always left-aligned so the icons line up.
@@ -48,7 +48,7 @@ function Points({ items, centered }: { items: { Icon: typeof Mail; text: string 
 // Illustrative only: the homepage never names real agencies in this card.
 const exampleMatches = [{ name: "Example Agency A", place: "Kochi, Ernakulam" }, { name: "Example Agency B", place: "Kozhikode" }];
 
-function Hero({ copy }: { copy: CopyOf<"homeCopy"> }) {
+function Hero({ copy, agencyCount }: { copy: CopyOf<"homeCopy">; agencyCount: number }) {
   return (
     <section className="py-8 md:py-16">
       <div className="wrap grid items-center gap-8 lg:grid-cols-[1fr_440px] xl:grid-cols-[1fr_520px]">
@@ -62,8 +62,8 @@ function Hero({ copy }: { copy: CopyOf<"homeCopy"> }) {
           </h1>
           <Points centered items={heroPoints.map((p, i) => ({ Icon: pointIcons[p.icon], text: [copy.heroPoint1, copy.heroPoint2, copy.heroPoint3][i] }))} />
           <div className="flex w-full flex-col gap-3 md:w-auto md:flex-row">
-            <ButtonLink href="/get-matched">Find your agency match</ButtonLink>
-            <ButtonLink href="/agencies" variant="secondary" arrow>Browse agencies</ButtonLink>
+            <ButtonLink href="/get-matched">Get matched</ButtonLink>
+            <ButtonLink href="/agencies" variant="secondary" arrow>Browse {agencyCount} agencies</ButtonLink>
           </div>
         </div>
 
@@ -84,6 +84,7 @@ function Hero({ copy }: { copy: CopyOf<"homeCopy"> }) {
               </div>
               <div className="absolute left-[144px] top-[242px] flex w-[360px] flex-col gap-4 rounded-3xl border-[1.5px] border-white bg-white/80 px-6 py-4 shadow-[0_12px_32px_rgb(26_26_46/0.08),0_1px_2px_rgb(26_26_46/0.04)] backdrop-blur-md">
                 <div className="border-b-2 border-dark pb-3">
+                  <p className="text-[13px] font-medium text-purple">Sample shortlist</p>
                   <p className="text-[20px] font-semibold leading-7">Performance marketing</p>
                   <p className="text-[13px]">We&apos;ve matched you with 2 agencies</p>
                 </div>
@@ -108,19 +109,18 @@ function Hero({ copy }: { copy: CopyOf<"homeCopy"> }) {
 
 const paths = [
   {
-    title: "Self-serve path", href: "/agencies", cta: "Browse agencies", art: "path-self-serve" as const, recommended: false,
+    title: "Browse yourself", href: "/agencies", cta: "Browse agencies", art: "path-self-serve" as const, recommended: false,
     points: [
-      { Icon: MapPin, text: "Filter by Kerala's 14 districts" },
-      { Icon: Columns2, text: "Compare portfolios and team sizes" },
-      { Icon: Wallet, text: "See minimum budgets upfront" },
+      { Icon: MapPin, text: "Filter by district and service" },
+      { Icon: Wallet, text: "See services, team size and minimum budget" },
     ],
   },
   {
-    title: "Guided concierge path", href: "/get-matched", cta: "Submit your requirement", art: "path-guided" as const, recommended: true,
+    title: "Let us shortlist", href: "/get-matched", cta: "Get matched", art: "path-guided" as const, recommended: true,
     points: [
-      { Icon: FileText, text: "Share your brief, timeline and budget" },
-      { Icon: UserCheck, text: "The DLife360 team completes the assessment" },
-      { Icon: MailOpen, text: "Receive two handpicked agencies in 5 working days" },
+      { Icon: FileText, text: "Share your brief, budget and timeline" },
+      { Icon: UserCheck, text: "We review the agencies for you" },
+      { Icon: MailOpen, text: "Two agencies in 5 working days" },
     ],
   },
 ];
@@ -137,14 +137,14 @@ export default async function Home() {
 
   return (
     <>
-      <Hero copy={copy} />
+      <Hero copy={copy} agencyCount={agencies.length} />
 
       <section className="section bg-grey">
         <div className="wrap flex flex-col gap-(--header-gap)">
           <div className="flex flex-col items-center gap-2 text-center lg:flex-row lg:justify-between lg:text-left">
             <h2 className="t-section">{copy.vettedTitle}</h2>
             <Link href="/agencies" className="t-lead inline-flex min-h-11 items-center gap-1 font-medium text-blue">
-              View all agencies ({agencies.length}) <ArrowRight className="size-4" aria-hidden />
+              See all {agencies.length} agencies <ArrowRight className="size-4" aria-hidden />
             </Link>
           </div>
           <SwipeRow label="Listed agencies" className="flex flex-col gap-2">
@@ -176,7 +176,7 @@ export default async function Home() {
             {paths.map((p) => (
               <article key={p.title} className={`relative flex flex-col items-start gap-6 rounded-(--panel-radius) bg-white p-(--card-pad) lg:px-12 lg:pb-8 ${p.recommended ? "shadow-lift lg:pt-[72px]" : "border border-line lg:pt-12"}`}>
                 {p.recommended && (
-                  <p className="rounded-full bg-purple-10 px-3 py-1.5 text-[14px] font-medium text-purple lg:absolute lg:right-11 lg:top-5">Recommended</p>
+                  <p className="rounded-full bg-purple-10 px-3 py-1.5 text-[14px] font-medium text-purple lg:absolute lg:right-11 lg:top-5">Most brands choose this</p>
                 )}
                 <h3 className="t-h2 w-full text-center lg:text-left">{p.title}</h3>
                 <Points items={p.points} />

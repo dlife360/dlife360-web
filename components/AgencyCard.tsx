@@ -11,9 +11,14 @@ const tierStyle: Record<Tier, string> = {
   Listed: "bg-wash text-muted border-line",
 };
 
+const tierNote: Partial<Record<Tier, string>> = {
+  Listed: "Profile put together by DLife360 from public information.",
+  Verified: "Details sent by the agency and checked by our team.",
+};
+
 export function TierBadge({ tier }: { tier: Tier }) {
   return (
-    <span className={`inline-flex shrink-0 items-center rounded-full border px-2.5 py-0.5 whitespace-nowrap text-[13px] font-medium leading-5 tracking-[-0.01em] ${tierStyle[tier]}`}>
+    <span title={tierNote[tier]} className={`inline-flex shrink-0 items-center rounded-full border px-2.5 py-0.5 whitespace-nowrap text-[13px] font-medium leading-5 tracking-[-0.01em] ${tierStyle[tier]}`}>
       {tier}
     </span>
   );

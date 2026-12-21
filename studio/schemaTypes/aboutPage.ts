@@ -7,7 +7,7 @@ export const aboutPage = defineType({
   name: "aboutPage",
   title: "About page",
   type: "document",
-  groups: [{ name: "seo", title: "Google" }, { name: "top", title: "Top" }, { name: "story", title: "Story and numbers" }, { name: "vetting", title: "Vetting" }, { name: "principles", title: "Principles" }, { name: "roadmap", title: "Reviews and roadmap" }],
+  groups: [{ name: "seo", title: "Google" }, { name: "top", title: "Top" }, { name: "story", title: "Story and numbers" }, { name: "vetting", title: "Vetting" }, { name: "principles", title: "Principles" }, { name: "roadmap", title: "Story and roadmap" }],
   fields: [
     { ...text("seoTitle", "Google title"), group: "seo", description: "Shown as the blue link in Google. Aim for 50 to 60 characters. Leave empty to use the standard wording." },
     { ...text("seoDescription", "Google description", 2), group: "seo", description: "Shown in Google results and when the page is shared. Aim for 140 to 160 characters. Leave empty to use the standard wording." },
@@ -36,8 +36,10 @@ export const aboutPage = defineType({
       name: "principles", group: "principles", type: "array",
       of: [defineArrayMember({ type: "object", fields: [defineField({ name: "title", type: "string", validation: (r) => r.required() }), defineField({ name: "text", type: "text", rows: 3 }), defineField({ name: "icon", type: "string", options: icons(["UserCheck", "MapPin", "Columns2", "TrendingUp", "Users"]), initialValue: "UserCheck" })], preview: { select: { title: "title", subtitle: "text" } } })],
     }),
-    { ...text("reviewsTitle", "Section heading: client reviews"), group: "roadmap" },
-    { ...text("reviewsLead", "Section text: client reviews", 2), group: "roadmap" },
+    { ...text("storyTitle", "Section heading: founders' story"), group: "roadmap" },
+    { ...text("storyBody", "Section text: founders' story", 8), group: "roadmap", description: "Leave a blank line between paragraphs." },
+    { ...text("reviewsTitle", "Section heading: client reviews (not shown at the moment)"), group: "roadmap" },
+    { ...text("reviewsLead", "Section text: client reviews (not shown at the moment)", 2), group: "roadmap" },
     { ...text("roadmapTitle", "Section heading: roadmap"), group: "roadmap" },
     { ...text("roadmapLead", "Section text: roadmap", 2), group: "roadmap" },
     defineField({

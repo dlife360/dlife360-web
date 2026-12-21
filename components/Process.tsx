@@ -7,7 +7,7 @@ export function Process({ grey = true }: { grey?: boolean }) {
   return (
     <section className={`section ${grey ? "bg-grey" : ""}`}>
       <div className="wrap flex flex-col gap-(--header-gap)">
-        <SectionHeading title="Our 5-step matching process" intro="We cut the pitch noise with a focused shortlist of two vetted agencies, matched to your exact brief." />
+        <SectionHeading title="How matching works" intro="Five steps, from your brief to your first meeting." />
         {/* The gap between a circle and its text is the same above and below (12px, 16px on wide screens); the upper text boxes are that much shorter so the circles keep their place on the dotted line. */}
         {/* Phones stack the steps (no line). From tablet up they sit in a row of five with a dotted path behind them. */}
         <ol className="relative grid gap-(--card-gap) md:mt-4 md:h-[500px] md:grid-cols-5 md:gap-0">

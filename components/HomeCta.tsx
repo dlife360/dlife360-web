@@ -41,7 +41,7 @@ function Orbit() {
   );
 }
 
-/** The "already in orbit" call to action. Home page only; it sits on the dark band that leads into the footer. */
+/** The closing call to action. Home page only; it sits on the dark band that leads into the footer. */
 export function HomeCta() {
   return (
     <section className="bg-dark pt-(--section-y) text-white">
@@ -56,16 +56,16 @@ export function HomeCta() {
               </span>
             </span>
             <h2 className="t-h2">
-              Your next agency is <br className="hidden lg:block" />
-              already in orbit
+              Ready to find <br className="hidden lg:block" />
+              your agency?
             </h2>
             <p className="t-lead max-w-[520px] text-muted">
-              Share your brief and we&apos;ll shortlist vetted Kerala agencies that fit your goals and budget. Running an agency?
-              Get discovered by brands that are hiring now.
+              Share your brief and we&apos;ll send you two Kerala agencies that fit. Run an agency? Get in front of brands that are
+              hiring.
             </p>
             <div className="flex w-full flex-col gap-3 pt-2 md:w-auto md:flex-row md:gap-4">
-              <ButtonLink href="/get-matched" arrow>Find your agency match</ButtonLink>
-              <ButtonLink href="/list-your-agency" variant="secondary">Get listed on DLife360</ButtonLink>
+              <ButtonLink href="/get-matched" arrow>Get matched</ButtonLink>
+              <ButtonLink href="/list-your-agency" variant="secondary">List your agency</ButtonLink>
             </div>
           </div>
           <div className="hidden lg:block lg:flex-1"><Orbit /></div>

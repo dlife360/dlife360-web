@@ -2,7 +2,7 @@
 // by the agency through the form and checked by DLife360.
 export const plans = [
   { id: "free", name: "Free", tagline: "Listed from public details", cta: "List your agency", recommended: false,
-    features: ["Details gathered by DLife360 from public sources", "Directory listing and profile page", "Appear in category and district filters"] },
+    features: ["Your profile in the directory", "Show up in service and district filters", "Built from public information, edits on request"] },
   { id: "verified", name: "Verified", tagline: "Submit your details and get verified", cta: "Apply for Verified", recommended: true,
-    features: ["You submit your own details through the form", "DLife360 reviews registration, work and references", "Verified badge and priority in brand matches"] },
+    features: ["Everything in Free", "Details you send us, checked by our team", "Verified badge on your profile", "Priority when we shortlist for brands", "New briefs on WhatsApp"] },
 ];

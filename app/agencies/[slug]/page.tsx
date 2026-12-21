@@ -38,13 +38,13 @@ function Sidebar({ agency }: { agency: Agency }) {
     <aside aria-label={`Contact ${agency.name}`} className="flex flex-col gap-6 md:grid md:grid-cols-2 lg:sticky lg:top-[calc(var(--nav-h)+24px)] lg:flex lg:self-start">
       <div className="flex flex-col gap-4 rounded-(--card-radius) border border-line p-6 text-center shadow-card lg:text-left">
         <h2 className="t-h3">Work with {agency.name}</h2>
-        <p className="t-small text-muted">Send this agency your brief. Most agencies reply within 2 working days.</p>
-        <Link href={`/get-matched?agency=${agency.slug}`} className="flex whitespace-nowrap min-h-12 items-center justify-center rounded-full bg-dark px-6 font-medium text-white hover:bg-purple">Request a proposal</Link>
+        <p className="t-small text-muted">Send them your brief and they&apos;ll reply within 2 working days.</p>
+        <Link href={`/get-matched?agency=${agency.slug}`} className="flex whitespace-nowrap min-h-12 items-center justify-center rounded-full bg-dark px-6 font-medium text-white hover:bg-purple">Send your brief</Link>
         <p className="t-small text-center text-muted">Takes about 5 minutes</p>
       </div>
       <div className="flex flex-col items-center gap-3 rounded-(--card-radius) bg-purple-10 p-6 text-center lg:items-start lg:text-left">
         <h2 className="t-h3">Not sure this is the one?</h2>
-        <p className="t-small text-muted">Tell us what you need and we&apos;ll shortlist 2 agencies for you in 5 working days.</p>
+        <p className="t-small text-muted">We&apos;ll shortlist two agencies for you in 5 working days.</p>
         <Link href="/get-matched" className="inline-flex min-h-11 items-center gap-2 font-medium text-blue-ink">Get matched <ArrowRight className="size-4" aria-hidden /></Link>
         <div className="w-full overflow-hidden rounded-2xl bg-white"><Art media={media("agency-shortlist")} sizes="320px" className="w-full" /></div>
       </div>
@@ -123,6 +123,13 @@ export default async function AgencyPage({ params }: PageProps<"/agencies/[slug]
                 </p>
               )}
               <p className="t-lead text-muted">{p?.tagline ?? agency.summary}</p>
+              {agency.tier === "Listed" && (
+                <p className="t-small max-w-[640px] text-muted">
+                  This profile was put together by DLife360 from public information. Work here?{" "}
+                  <Link href={`/list-your-agency?claim=${encodeURIComponent(agency.name)}`} className="inline-flex min-h-11 items-center font-medium text-blue-ink underline underline-offset-4">Claim this profile</Link>{" "}
+                  to update it, or <Link href="/contact" className="inline-flex min-h-11 items-center font-medium text-blue-ink underline underline-offset-4">ask us to remove it</Link>.
+                </p>
+              )}
             </div>
           </div>
           <ul className="t-small flex flex-wrap items-center gap-x-4 gap-y-2">
@@ -293,7 +300,7 @@ export default async function AgencyPage({ params }: PageProps<"/agencies/[slug]
 
       {/* Mobile contact bar: sticks to the bottom while this page is in view. */}
       <div className="sticky bottom-0 z-30 flex border-t border-line bg-white p-3 md:hidden">
-        <Link href={`/get-matched?agency=${agency.slug}`} className="flex min-h-12 w-full items-center justify-center whitespace-nowrap rounded-full bg-dark px-3 py-3 text-[clamp(13px,3.9vw,15px)] font-medium leading-6 text-white">Request a proposal</Link>
+        <Link href={`/get-matched?agency=${agency.slug}`} className="flex min-h-12 w-full items-center justify-center whitespace-nowrap rounded-full bg-dark px-3 py-3 text-[clamp(13px,3.9vw,15px)] font-medium leading-6 text-white">Send your brief</Link>
       </div>
     </>
   );

@@ -98,7 +98,7 @@ type PostDoc = {
   image: SanityImage;
 };
 
-const fallbackAuthor: Author = { name: "DLIFE360 Desk", role: "Editorial team, DLife360", initial: "D" };
+const fallbackAuthor: Author = { name: "DLife360 team", role: "Editorial team, DLife360", initial: "D" };
 const fallbackGradient: [string, string] = ["#a78bfa", "#2e1065"];
 
 /** The text of a rich-text block, with links written as [words](/path), which the article page draws as links. */

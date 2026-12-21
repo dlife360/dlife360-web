@@ -79,7 +79,7 @@ export default async function AgenciesPage({ searchParams }: PageProps<"/agencie
       {/* Pinned under the header so search and filters stay in reach while scrolling. */}
       <section className="sticky top-(--nav-h) z-30 bg-grey py-3 md:py-6 lg:py-8">
         <div className="wrap">
-          <h1 className="sr-only">Browse agencies in Kerala</h1>
+          <h1 className="sr-only">Marketing agencies in Kerala</h1>
           <DirectorySearch key={directoryHref(filters)} initial={filters} />
         </div>
       </section>
