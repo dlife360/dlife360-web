@@ -7,14 +7,16 @@ import { pageMeta } from "@/lib/seo";
 
 // An ad landing page: hidden from search engines and left out of the sitemap. It is not blocked in robots.txt,
 // because a crawler has to read the page to see "noindex".
-export const metadata: Metadata = {
-  ...pageMeta({
-    title: "Kerala Digital Marketing Salary Survey",
-    description: "Share your pay anonymously in about 3 minutes and get the free Kerala digital marketing salary report.",
-    path: "/salary-survey",
-  }),
-  robots: { index: false, follow: false },
-};
+const meta = pageMeta({
+  title: "Kerala Digital Marketing Salary Survey",
+  description: "Share your pay anonymously in about 3 minutes and get the free Kerala digital marketing salary report.",
+  path: "/salary-survey",
+});
+// The social image comes from opengraph-image.jpg in this folder.
+delete meta.openGraph?.images;
+delete meta.twitter?.images;
+
+export const metadata: Metadata = { ...meta, robots: { index: false, follow: false } };
 
 const privacy = [
   "No name, email, phone or company name is asked.",
