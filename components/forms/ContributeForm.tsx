@@ -7,6 +7,7 @@ import { FormProvider, useForm } from "react-hook-form";
 import { submitContribute } from "@/app/actions";
 import { checkWriteup, totalError, WRITEUP } from "@/lib/forms/files";
 import { contributeSchema, type ContributeValues } from "@/lib/forms/schemas";
+import { track } from "@/lib/track";
 import { CheckField, TextField } from "./fields";
 import { FileDrop } from "./FileDrop";
 import { Spam } from "./Spam";
@@ -39,8 +40,10 @@ export function ContributeForm({ title, intro }: { title: string; intro: string 
       data.set("writeup", file[0]);
       try {
         const result = await submitContribute(data);
-        if (result.ok) setSent({ reference: result.reference, name: values.firstName });
-        else setError(result.error);
+        if (result.ok) {
+          track("writeup_submitted"); // no names, emails or files are sent to analytics
+          setSent({ reference: result.reference, name: values.firstName });
+        } else setError(result.error);
       } catch {
         setError("We couldn't reach the server. Check your connection and try again.");
       }
