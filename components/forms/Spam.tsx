@@ -36,7 +36,8 @@ export function Spam({ onToken, honeypot }: { onToken: (token: string) => void; 
       </div>
       {siteKey && (
         <>
-          <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" strategy="afterInteractive" onReady={() => setReady(true)} />
+          {/* onLoad as well as onReady: when two forms on a page mount together, next/script only calls onLoad for the second one. */}
+          <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" strategy="afterInteractive" onLoad={() => setReady(true)} onReady={() => setReady(true)} />
           <div ref={box} />
         </>
       )}
