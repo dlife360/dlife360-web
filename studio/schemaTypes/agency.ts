@@ -1,3 +1,4 @@
+import { createElement } from "react";
 import { defineField, defineType } from "sanity";
 
 const categories = [
@@ -20,7 +21,7 @@ export const agency = defineType({
     defineField({ name: "slug", type: "slug", options: { source: "name", maxLength: 96 }, validation: (r) => r.required() }),
     defineField({
       name: "logo", title: "Logo", type: "image", options: { accept: "image/png,image/jpeg,image/webp,image/svg+xml" },
-      description: "Shown in the directory and on the agency's page, on a white tile. A square PNG or SVG of at least 200 × 200 px works best. Avoid white logos on a transparent background. Initials are shown if empty.",
+      description: "Upload the full logo in any shape. The site fits it on a square white tile and adds white space around it, so it is never cut. PNG or SVG, at least 200 px wide. Avoid white logos on a transparent background. Initials are shown if empty.",
     }),
     defineField({
       name: "tier", type: "string", initialValue: "Listed", validation: (r) => r.required(),
@@ -46,5 +47,14 @@ export const agency = defineType({
     defineField({ name: "flags", type: "array", of: [{ type: "string" }], description: "Internal import notes, e.g. duplicate-name. Not shown to visitors.", options: { layout: "tags" } }),
   ],
   orderings: [{ title: "Directory order", name: "orderAsc", by: [{ field: "order", direction: "asc" }] }, { title: "Name", name: "nameAsc", by: [{ field: "name", direction: "asc" }] }],
-  preview: { select: { title: "name", subtitle: "city", media: "logo" } },
+  preview: {
+    select: { title: "name", subtitle: "city", logoUrl: "logo.asset.url" },
+    // The Studio crops image thumbnails to a square, which cuts wide logos. Show the whole logo on white instead.
+    prepare: ({ title, subtitle, logoUrl }) => ({
+      title, subtitle,
+      media: logoUrl
+        ? createElement("img", { src: logoUrl, alt: "", style: { width: "100%", height: "100%", objectFit: "contain", background: "#fff", padding: 2, boxSizing: "border-box" } })
+        : undefined,
+    }),
+  },
 });
