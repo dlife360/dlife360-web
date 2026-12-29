@@ -5,7 +5,7 @@ import type { Agency } from "@/content/agencies";
 // The padding must stay above 0.3 × the corner radius, or the rounded corners clip square logos.
 const sizes = {
   sm: { box: "size-10 rounded-xl p-1", px: "40px" },
-  lg: { box: "size-14 rounded-2xl p-1.5", px: "56px" },
+  lg: { box: "size-16 rounded-2xl p-1.5", px: "64px" },
   xl: { box: "size-20 rounded-3xl p-2", px: "80px" },
 } as const;
 
@@ -15,7 +15,7 @@ const sizes = {
  * Decorative: the name is always beside it.
  */
 export function AgencyLogo({ agency, size }: { agency: Pick<Agency, "name" | "logo">; size: keyof typeof sizes }) {
-  if (!agency.logo?.src) return <Avatar name={agency.name} size={size} />;
+  if (!agency.logo?.src) return <Avatar name={agency.name} size={size} className={size === "lg" ? "!size-16" : ""} />;
   const { box, px } = sizes[size];
   return (
     <span aria-hidden className={`flex shrink-0 overflow-hidden border border-line bg-white ${box}`}>
