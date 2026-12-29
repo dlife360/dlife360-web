@@ -7,13 +7,11 @@ import { media } from "./media";
 export const BLOG_PAGE_SIZE = 8;
 export const withArt = (p: Post): CardPost => ({ ...p, art: p.cover ?? (p.image ? media(p.image) : null) });
 
-/** Number of listing pages: the lead story is shown on its own, the rest are paged. */
-export const blogPageCount = (posts: Post[]) => Math.max(1, Math.ceil((posts.length - 1) / BLOG_PAGE_SIZE));
+/** Number of listing pages. Every article is listed, newest first. */
+export const blogPageCount = (posts: Post[]) => Math.max(1, Math.ceil(posts.length / BLOG_PAGE_SIZE));
 
 export async function BlogPageView({ page }: { page: number }) {
   const [posts, copy] = await Promise.all([getPosts(), getCopy("blogCopy")]);
-  const lead = posts[0];
-  const listed = posts.filter((p) => p !== lead);
   const blogPages = blogPageCount(posts);
   return (
     <section className="bg-grey py-8 lg:py-10">
@@ -26,7 +24,7 @@ export async function BlogPageView({ page }: { page: number }) {
             </div>
           }
           featured={page === 1 ? posts.filter((p) => p.featured).map(withArt) : []}
-          pagePosts={listed.slice((page - 1) * BLOG_PAGE_SIZE, page * BLOG_PAGE_SIZE).map(withArt)}
+          pagePosts={posts.slice((page - 1) * BLOG_PAGE_SIZE, page * BLOG_PAGE_SIZE).map(withArt)}
           allPosts={posts.map(withArt)}
           page={page}
           pages={blogPages}
