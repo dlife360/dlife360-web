@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { AgencyLogo } from "@/components/ui/AgencyLogo";
 import { Avatar } from "@/components/ui/Avatar";
 import { notFound } from "next/navigation";
 import { ArrowRight, ArrowUpRight, Building, Calendar, House, MapPin, Sparkles, Star, Stethoscope, Store, TrendingUp, Users } from "lucide-react";
@@ -109,7 +110,7 @@ export default async function AgencyPage({ params }: PageProps<"/agencies/[slug]
             </ol>
           </nav>
           <div className="flex flex-col gap-4 md:flex-row md:items-center md:gap-6">
-            <Avatar name={agency.name} size="xl" />
+            <AgencyLogo agency={agency} size="xl" />
             <div className="flex flex-col gap-2">
               <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
                 <h1 className="t-h1">{agency.name}</h1>

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Avatar } from "@/components/ui/Avatar";
+import { AgencyLogo } from "@/components/ui/AgencyLogo";
 import { ArrowUpRight, MapPin } from "lucide-react";
 import { allTags, place, type Agency, type Tier } from "@/content/agencies";
 import { TagList } from "./TagList";
@@ -25,7 +25,7 @@ export function TierBadge({ tier }: { tier: Tier }) {
 }
 
 export function AgencyCard({ agency, headingLevel: Heading = "h3" }: { agency: Agency; headingLevel?: "h2" | "h3" }) {
-  const avatar = <Avatar name={agency.name} size="lg" />;
+  const avatar = <AgencyLogo agency={agency} size="lg" />;
   return (
     <article className="relative flex h-full flex-col gap-5 rounded-(--card-radius) bg-white p-5 shadow-card transition hover:shadow-lift lg:gap-6 lg:p-6">
       {/* Centred on phones; avatar beside the name from tablet up. */}
@@ -57,7 +57,7 @@ export function AgencyMiniCard({ agency }: { agency: Agency }) {
   return (
     <article className="relative flex h-full flex-col gap-3 rounded-(--card-radius) bg-white p-5 text-center shadow-card transition hover:shadow-lift lg:text-left">
       <div className="flex items-center justify-between">
-        <Avatar name={agency.name} size="sm" />
+        <AgencyLogo agency={agency} size="sm" />
         <span aria-hidden className="flex size-10 items-center justify-center rounded-full bg-grey"><ArrowUpRight className="size-4" /></span>
       </div>
       <h3 className="t-h4">

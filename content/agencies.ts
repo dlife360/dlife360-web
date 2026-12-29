@@ -1,6 +1,7 @@
 // Real listings come from the client's sheet (see scripts/build-agency-listings.mjs and content/agency-listings.ts).
 import { categoryName, type CategorySlug } from "./categories";
 import type { District } from "./districts";
+import type { ResolvedMedia } from "@/lib/media";
 import { agencyListings } from "./agency-listings";
 import { removedAgencySlugs, renamedAgencySlugs } from "./agency-slug-changes";
 
@@ -51,6 +52,8 @@ export type Agency = {
   flags?: string[];
   /** Longer description from the sheet; used when there is no rich profile. */
   about?: string;
+  /** Uploaded in Sanity. The agency's initials are shown without one. */
+  logo?: ResolvedMedia;
   website?: string;
   budget?: string;
   founded?: number;
