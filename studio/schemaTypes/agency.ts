@@ -19,6 +19,10 @@ export const agency = defineType({
     defineField({ name: "name", type: "string", validation: (r) => r.required() }),
     defineField({ name: "slug", type: "slug", options: { source: "name", maxLength: 96 }, validation: (r) => r.required() }),
     defineField({
+      name: "logo", title: "Logo", type: "image", options: { accept: "image/png,image/jpeg,image/webp,image/svg+xml" },
+      description: "Shown in the directory and on the agency's page, on a white tile. A square PNG or SVG of at least 200 × 200 px works best. Avoid white logos on a transparent background. Initials are shown if empty.",
+    }),
+    defineField({
       name: "tier", type: "string", initialValue: "Listed", validation: (r) => r.required(),
       options: { list: ["Recommended", "Verified", "Reviewed", "Listed"] },
     }),
@@ -42,5 +46,5 @@ export const agency = defineType({
     defineField({ name: "flags", type: "array", of: [{ type: "string" }], description: "Internal import notes, e.g. duplicate-name. Not shown to visitors.", options: { layout: "tags" } }),
   ],
   orderings: [{ title: "Directory order", name: "orderAsc", by: [{ field: "order", direction: "asc" }] }, { title: "Name", name: "nameAsc", by: [{ field: "name", direction: "asc" }] }],
-  preview: { select: { title: "name", subtitle: "city" } },
+  preview: { select: { title: "name", subtitle: "city", media: "logo" } },
 });

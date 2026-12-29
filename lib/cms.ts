@@ -57,7 +57,7 @@ const toMedia = (img: SanityImage, fallbackAlt: string): ResolvedMedia | undefin
 type AgencyDoc = {
   slug: string; name: string; city: string; district: string | null; tier: Agency["tier"]; summary: string;
   about: string | null; categories: string[] | null; tags: string[] | null; website: string | null; budget: string | null;
-  founded: number | null; featured: boolean | null; flags: string[] | null;
+  founded: number | null; featured: boolean | null; flags: string[] | null; logo: SanityImage;
 };
 
 const categorySlugs = new Set<string>(categories.map((c) => c.slug));
@@ -65,7 +65,7 @@ const categorySlugs = new Set<string>(categories.map((c) => c.slug));
 export const getAgencies = cache(async (): Promise<Agency[]> => {
   const docs = await query<AgencyDoc[]>(
     `*[_type == "agency" && hidden != true && defined(slug.current)] | order(order asc, name asc) {
-      "slug": slug.current, name, city, district, tier, summary, about, categories, tags, website, budget, founded, featured, flags
+      "slug": slug.current, name, city, district, tier, summary, about, categories, tags, website, budget, founded, featured, flags, "logo": logo${IMAGE}
     }`,
     "agency",
   );
@@ -74,6 +74,7 @@ export const getAgencies = cache(async (): Promise<Agency[]> => {
   return docs.map((d) => ({
     about: d.about ?? undefined, website: d.website ?? undefined, budget: d.budget ?? undefined, founded: d.founded ?? undefined,
     flags: d.flags?.length ? d.flags : undefined,
+    logo: toMedia(d.logo, `${d.name} logo`),
     slug: d.slug, name: d.name, city: d.city, tier: d.tier, summary: d.summary ?? "",
     district: districts.find((x) => x === d.district),
     categories: (d.categories ?? []).filter((c): c is CategorySlug => categorySlugs.has(c)),
