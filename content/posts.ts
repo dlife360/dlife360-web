@@ -43,8 +43,8 @@ type RawPost = {
   sections?: { heading: string; blocks: Block[] }[];
 };
 
-/** `photo` is the author's picture from Sanity; without one, the initial is shown. */
-export type Author = { name: string; role: string; initial: string; photo?: ResolvedMedia };
+/** `photo` is the author's picture from Sanity; without one, the initial is shown. `bio` and `link` are optional and show at the end of their articles. */
+export type Author = { name: string; role: string; initial: string; photo?: ResolvedMedia; bio?: string; link?: string };
 /** `cover` is a photo uploaded in Sanity. */
 export type Post = Omit<RawPost, "author"> & { author: Author; cover?: ResolvedMedia };
 
