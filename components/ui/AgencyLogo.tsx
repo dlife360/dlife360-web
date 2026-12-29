@@ -4,9 +4,9 @@ import type { Agency } from "@/content/agencies";
 
 // Keep the corners small: the logo runs to the edge of the tile, so large rounded corners would clip it.
 const sizes = {
-  sm: { box: "size-10 rounded-lg", px: "40px" },
-  lg: { box: "size-16 rounded-xl", px: "64px" },
-  xl: { box: "size-20 rounded-xl", px: "80px" },
+  sm: { box: "size-10 rounded-md", px: "40px" },
+  lg: { box: "size-16 rounded-lg", px: "64px" },
+  xl: { box: "size-20 rounded-lg", px: "80px" },
 } as const;
 
 /**
