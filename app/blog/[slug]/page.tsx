@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { Carousel } from "@/components/Carousel";
 import { Cover } from "@/components/blog/Cover";
 import { Art } from "@/components/ui/Art";
@@ -158,6 +158,16 @@ export default async function ArticlePage({ params }: PageProps<"/blog/[slug]">)
                   <ShareButton path={path} title={post.title} label="Share" className="bg-white" />
                 </div>
               </div>
+              {(author.bio || author.link) && (
+                <div className="flex flex-col items-center gap-1 text-center md:items-start md:text-left">
+                  {author.bio && <p className="text-muted">{author.bio}</p>}
+                  {author.link && (
+                    <a href={author.link} target="_blank" rel="nofollow noopener noreferrer" className="inline-flex min-h-11 items-center gap-1 break-all text-blue">
+                      {author.link.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")}<ArrowUpRight className="size-4" aria-hidden />
+                    </a>
+                  )}
+                </div>
+              )}
               {posts.length > 1 && <nav aria-label="More articles" className="grid gap-3 md:grid-cols-2">
                 <Link href={`/blog/${previous.slug}`} className="flex flex-col items-center gap-1 rounded-2xl bg-white px-5 py-4 text-center md:items-start md:text-left">
                   <span className="t-small flex items-center gap-1 text-muted"><ArrowLeft className="size-3.5" aria-hidden />Previous article</span>

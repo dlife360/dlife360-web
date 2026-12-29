@@ -12,6 +12,7 @@ import { posts as localPosts, type Author, type Block, type Post, type PostCateg
 import { testimonials as localTestimonials } from "@/content/testimonials";
 import type { FaqItem } from "@/components/marketing";
 import { media, type ResolvedMedia } from "@/lib/media";
+import { safeHref } from "@/lib/safe-url";
 
 /**
  * Content comes from Sanity (project in SANITY_PROJECT_ID). The dataset is public, so no token is needed to read it.
@@ -94,7 +95,7 @@ type PortableBlock = {
 };
 type PostDoc = {
   slug: string; title: string; category: string; excerpt: string | null; teaser: string | null; date: string; minutes: number | null;
-  featured: boolean | null; homeLead: boolean | null; seoTitle: string | null; seoDescription: string | null; faqs: { question: string; answer: string }[] | null; body: PortableBlock[] | null; author: { name: string; role: string | null; photo: SanityImage } | null;
+  featured: boolean | null; homeLead: boolean | null; seoTitle: string | null; seoDescription: string | null; faqs: { question: string; answer: string }[] | null; body: PortableBlock[] | null; author: { name: string; role: string | null; photo: SanityImage; bio: string | null; link: string | null } | null;
   image: SanityImage;
 };
 
@@ -157,7 +158,7 @@ function toSections(body: PortableBlock[]) {
 export const getPosts = cache(async (): Promise<Post[]> => {
   const docs = await query<PostDoc[]>(
     `*[_type == "post" && defined(slug.current)] | order(date desc, _createdAt asc) {
-      "slug": slug.current, title, category, excerpt, teaser, date, minutes, featured, homeLead, seoTitle, seoDescription, faqs[]{ question, answer }, "author": author->{ name, role, "photo": photo${IMAGE} },
+      "slug": slug.current, title, category, excerpt, teaser, date, minutes, featured, homeLead, seoTitle, seoDescription, faqs[]{ question, answer }, "author": author->{ name, role, bio, link, "photo": photo${IMAGE} },
       "body": body[]{ ..., _type == "testimonialBlock" => { "testimonial": @->{ name, role, quote, "photo": photo${IMAGE} } } },
       "image": image${IMAGE}
     }`,
@@ -173,7 +174,7 @@ export const getPosts = cache(async (): Promise<Post[]> => {
       slug: d.slug, title: d.title,
       category: (postCategories as readonly string[]).includes(d.category) ? (d.category as PostCategory) : "Marketing",
       excerpt: d.excerpt ?? "", teaser: d.teaser ?? d.excerpt ?? "",
-      author: d.author ? { name: d.author.name, role: d.author.role ?? "", initial: d.author.name[0] ?? "D", photo: toMedia(d.author.photo, d.author.name) } : fallbackAuthor,
+      author: d.author ? { name: d.author.name, role: d.author.role ?? "", initial: d.author.name[0] ?? "D", photo: toMedia(d.author.photo, d.author.name), bio: d.author.bio?.trim() || undefined, link: safeHref(d.author.link) ?? undefined } : fallbackAuthor,
       date: d.date, minutes: d.minutes ?? 4, likes: base?.likes ?? 0,
       gradient: base?.gradient ?? fallbackGradient, image: base?.image, label: base?.label,
       cover: toMedia(d.image, d.title),
