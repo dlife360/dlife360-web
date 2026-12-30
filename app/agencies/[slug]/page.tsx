@@ -70,7 +70,8 @@ export default async function AgencyPage({ params }: PageProps<"/agencies/[slug]
         ...(agency.district ? [["District", agency.district] as [string, React.ReactNode]] : []), ["Budget per project", p.budget], ["Client size", p.clientSize], ["Languages", p.languages], ["Serves", p.serves],
       ]
     : [
-        ...(agency.district ? [["District", agency.district] as [string, React.ReactNode]] : []), ["City", agency.city], ["Tier", agency.tier],
+        ...(agency.district ? [["District", agency.district] as [string, React.ReactNode]] : []), ["City", agency.city],
+        ...(agency.tier !== "Listed" ? [["Tier", agency.tier] as [string, React.ReactNode]] : []),
         ...(agency.founded ? [["Founded", String(agency.founded)] as [string, React.ReactNode]] : []),
         ...(agency.budget ? [["Budget per project", agency.budget] as [string, React.ReactNode]] : []),
         ...(website

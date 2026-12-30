@@ -17,6 +17,8 @@ const tierNote: Partial<Record<Tier, string>> = {
 };
 
 export function TierBadge({ tier }: { tier: Tier }) {
+  // Every profile starts as Listed, so that label is not shown. Higher tiers still get a badge.
+  if (tier === "Listed") return null;
   return (
     <span title={tierNote[tier]} className={`inline-flex shrink-0 items-center rounded-full border px-2.5 py-0.5 whitespace-nowrap text-[13px] font-medium leading-5 tracking-[-0.01em] ${tierStyle[tier]}`}>
       {tier}
