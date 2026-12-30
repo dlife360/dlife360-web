@@ -1,5 +1,5 @@
 import { createElement } from "react";
-import { defineField, defineType } from "sanity";
+import { defineArrayMember, defineField, defineType } from "sanity";
 
 const categories = [
   ["performance-marketing", "Performance marketing"], ["seo", "SEO"], ["crm-automation", "CRM automation"],
@@ -30,7 +30,27 @@ export const agency = defineType({
     defineField({ name: "city", type: "string", validation: (r) => r.required() }),
     defineField({ name: "district", type: "string", options: { list: districts } }),
     defineField({ name: "summary", type: "text", rows: 3, validation: (r) => r.required().max(300) }),
-    defineField({ name: "about", type: "text", rows: 8, description: "Longer description for the profile page." }),
+    defineField({ name: "about", type: "text", rows: 12, description: "Longer description for the profile page. Leave a blank line between paragraphs." }),
+    defineField({ name: "seoTitle", title: "Google title", type: "string", description: "Optional. Shown as the blue link in Google. Aim for 50 to 60 characters. Leave empty to use \"Name, City agency profile\".", validation: (r) => r.max(70) }),
+    defineField({ name: "seoDescription", title: "Google description", type: "text", rows: 2, description: "Optional. Aim for 140 to 160 characters. Leave empty to use the card summary.", validation: (r) => r.max(200) }),
+    defineField({
+      name: "serviceDetails", title: "Services in detail", type: "array",
+      description: "Optional. One short paragraph per service the agency really offers. Replaces the plain service list on the profile page.",
+      of: [defineArrayMember({ type: "object", name: "serviceDetail", fields: [
+        defineField({ name: "name", type: "string", validation: (r) => r.required() }),
+        defineField({ name: "text", type: "text", rows: 3, validation: (r) => r.required().max(600) }),
+      ], preview: { select: { title: "name", subtitle: "text" } } })],
+    }),
+    defineField({
+      name: "faqs", title: "Questions and answers (FAQ)", type: "array",
+      description: "Optional. Short, direct answers based only on checked facts.",
+      of: [defineArrayMember({ type: "object", name: "faq", fields: [
+        defineField({ name: "question", type: "string", validation: (r) => r.required() }),
+        defineField({ name: "answer", type: "text", rows: 3, validation: (r) => r.required().max(600) }),
+      ], preview: { select: { title: "question", subtitle: "answer" } } })],
+    }),
+    defineField({ name: "sources", title: "Research sources", type: "array", of: [{ type: "url" }], description: "Internal. Pages the profile text was checked against. Not shown to visitors." }),
+    defineField({ name: "researchedAt", title: "Last researched", type: "date", description: "Internal. Not shown to visitors." }),
     defineField({ name: "categories", type: "array", of: [{ type: "string" }], options: { list: categories } }),
     defineField({ name: "tags", title: "Headline services", type: "array", of: [{ type: "string" }], options: { layout: "tags" } }),
     defineField({ name: "website", type: "url", validation: (r) => r.uri({ scheme: ["http", "https"] }) }),

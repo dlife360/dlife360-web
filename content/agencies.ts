@@ -57,6 +57,12 @@ export type Agency = {
   website?: string;
   budget?: string;
   founded?: number;
+  /** Google title and description, if set in Sanity. */
+  seoTitle?: string;
+  seoDescription?: string;
+  /** One paragraph per service, if written. */
+  serviceDetails?: { name: string; text: string }[];
+  faqs?: { q: string; a: string }[];
   profile?: Profile;
 };
 

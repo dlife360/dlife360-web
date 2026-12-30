@@ -22,8 +22,8 @@ export async function generateMetadata({ params }: PageProps<"/agencies/[slug]">
   const agency = await getAgency((await params).slug);
   if (!agency) return {};
   const meta = pageMeta({
-    title: `${agency.name}, ${agency.city} agency profile`,
-    description: agency.profile?.tagline ?? `${agency.summary} Based in ${place(agency)}.`,
+    title: agency.seoTitle ?? `${agency.name}, ${agency.city} agency profile`,
+    description: agency.seoDescription ?? agency.profile?.tagline ?? `${agency.summary} Based in ${place(agency)}.`,
     path: `/agencies/${agency.slug}`,
   });
   // The social image comes from opengraph-image.tsx in this folder.
@@ -81,6 +81,7 @@ export default async function AgencyPage({ params }: PageProps<"/agencies/[slug]
   const tabs = [
     { id: "about", label: "About" }, { id: "services", label: "Services" },
     ...(quotes.length ? [{ id: "testimonials", label: "Testimonials" }] : []),
+    ...(agency.faqs ? [{ id: "faq", label: "FAQ" }] : []),
     ...(p ? [{ id: "industries", label: "Industries" }, { id: "clients", label: "Clients" }, { id: "reviews", label: "Reviews" }, { id: "stories", label: "Success stories" }] : []),
   ];
 
@@ -95,6 +96,10 @@ export default async function AgencyPage({ params }: PageProps<"/agencies/[slug]
             address: { "@type": "PostalAddress", addressLocality: agency.city, addressRegion: "Kerala", addressCountry: "IN" },
             areaServed: "Kerala", knowsAbout: agency.categories.map(categoryName),
           },
+          ...(agency.faqs ? [{
+            "@context": "https://schema.org", "@type": "FAQPage",
+            mainEntity: agency.faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+          }] : []),
         ]}
       />
 
@@ -152,7 +157,7 @@ export default async function AgencyPage({ params }: PageProps<"/agencies/[slug]
           <div className="flex min-w-0 flex-col gap-10 [&>section]:scroll-mt-16 lg:gap-12">
             <section id="about" className="flex flex-col gap-4 rounded-(--card-radius) bg-grey p-(--card-pad)">
               <h2 className="t-h2 lg:text-[32px] lg:leading-10">About {agency.name}</h2>
-              <p className="text-muted">{p?.about ?? agency.about ?? agency.summary}</p>
+              {(p?.about ?? agency.about ?? agency.summary).split(/\n\s*\n/).map((para) => <p key={para.slice(0, 40)} className="text-muted">{para.trim()}</p>)}
               <dl className="grid grid-cols-2 items-start gap-x-4 gap-y-5 border-t border-line pt-6 md:grid-cols-3">
                 {facts.map(([k, v]) => <div key={k} className={k === "Website" ? "col-span-full" : ""}><dt className="t-small text-muted">{k}</dt><dd className="mt-0.5 font-medium">{v}</dd></div>)}
               </dl>
@@ -160,6 +165,23 @@ export default async function AgencyPage({ params }: PageProps<"/agencies/[slug]
 
             <section id="services" className="flex flex-col gap-4">
               <h2 className="t-h2 lg:text-[32px] lg:leading-10">Services</h2>
+              {agency.serviceDetails && !p ? (
+                <ul className="grid gap-3 md:grid-cols-2">
+                  {agency.serviceDetails.map((s) => {
+                    const cat = categories.find((c) => c.name.toLowerCase() === s.name.toLowerCase());
+                    const Icon = cat ? categoryIcons[cat.icon] : Sparkles;
+                    return (
+                      <li key={s.name} className="flex flex-col gap-3 rounded-2xl border border-line bg-white p-4">
+                        <div className="flex items-center gap-3">
+                          <span aria-hidden className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-purple-10 text-purple"><Icon className="size-5" /></span>
+                          <h3 className="font-medium">{s.name}</h3>
+                        </div>
+                        <p className="t-small text-muted">{s.text}</p>
+                      </li>
+                    );
+                  })}
+                </ul>
+              ) : (
               <ul className="grid gap-3 md:grid-cols-2">
                 {(p?.services ?? agency.categories.map((c) => ({ name: categoryName(c), tags: [] as string[], more: undefined }))).map((s) => {
                   const cat = categories.find((c) => c.name === s.name);
@@ -180,6 +202,7 @@ export default async function AgencyPage({ params }: PageProps<"/agencies/[slug]
                   );
                 })}
               </ul>
+              )}
             </section>
 
             {quotes.length > 0 && (
@@ -256,6 +279,16 @@ export default async function AgencyPage({ params }: PageProps<"/agencies/[slug]
                   </ul>
                 </section>
               </>
+            )}
+            {agency.faqs && (
+              <section id="faq" className="flex flex-col gap-4">
+                <h2 className="t-h2 lg:text-[32px] lg:leading-10">Questions about {agency.name}</h2>
+                <dl className="flex flex-col gap-4">
+                  {agency.faqs.map((f) => (
+                    <div key={f.q} className="rounded-2xl border border-line p-4"><dt className="font-semibold">{f.q}</dt><dd className="mt-1 text-muted">{f.a}</dd></div>
+                  ))}
+                </dl>
+              </section>
             )}
           </div>
           <Sidebar agency={agency} />
