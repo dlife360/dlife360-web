@@ -58,6 +58,8 @@ type AgencyDoc = {
   slug: string; name: string; city: string; district: string | null; tier: Agency["tier"]; summary: string;
   about: string | null; categories: string[] | null; tags: string[] | null; website: string | null; budget: string | null;
   founded: number | null; featured: boolean | null; flags: string[] | null; logo: SanityImage;
+  seoTitle: string | null; seoDescription: string | null; serviceDetails: { name: string; text: string }[] | null;
+  faqs: { question: string; answer: string }[] | null;
 };
 
 const categorySlugs = new Set<string>(categories.map((c) => c.slug));
@@ -65,7 +67,8 @@ const categorySlugs = new Set<string>(categories.map((c) => c.slug));
 export const getAgencies = cache(async (): Promise<Agency[]> => {
   const docs = await query<AgencyDoc[]>(
     `*[_type == "agency" && hidden != true && defined(slug.current)] | order(order asc, name asc) {
-      "slug": slug.current, name, city, district, tier, summary, about, categories, tags, website, budget, founded, featured, flags, "logo": logo${IMAGE}
+      "slug": slug.current, name, city, district, tier, summary, about, categories, tags, website, budget, founded, featured, flags, "logo": logo${IMAGE},
+      seoTitle, seoDescription, serviceDetails[]{name, text}, faqs[]{question, answer}
     }`,
     "agency",
   );
@@ -80,6 +83,9 @@ export const getAgencies = cache(async (): Promise<Agency[]> => {
     categories: (d.categories ?? []).filter((c): c is CategorySlug => categorySlugs.has(c)),
     tags: d.tags ?? [],
     featured: Boolean(d.featured),
+    seoTitle: d.seoTitle ?? undefined, seoDescription: d.seoDescription ?? undefined,
+    serviceDetails: d.serviceDetails?.filter((s) => s.name && s.text).length ? d.serviceDetails.filter((s) => s.name && s.text) : undefined,
+    faqs: d.faqs?.filter((f) => f.question && f.answer).length ? d.faqs.filter((f) => f.question && f.answer).map((f) => ({ q: f.question, a: f.answer })) : undefined,
     profile: profiles.get(d.slug),
   }));
 });
