@@ -92,6 +92,17 @@ export const getAgencies = cache(async (): Promise<Agency[]> => {
 
 export const getAgency = async (slug: string) => (await getAgencies()).find((a) => a.slug === slug);
 
+/** Where a hidden (withdrawn or duplicate) listing's old address should send visitors, or null if no hidden listing has this slug. */
+export async function getHiddenAgencyRedirect(slug: string): Promise<string | null> {
+  const doc = await query<{ redirectTo: string | null } | null>(
+    `*[_type == "agency" && hidden == true && slug.current == $slug && !(_id in path("drafts.**"))][0]{ redirectTo }`,
+    "agency",
+    { slug },
+  );
+  if (!doc) return null;
+  return doc.redirectTo && /^\/[a-z0-9\-/]*$/.test(doc.redirectTo) && doc.redirectTo !== `/agencies/${slug}` ? doc.redirectTo : "/agencies";
+}
+
 // ---------------------------------------------------------------- articles
 
 type Span = { text?: string; marks?: string[] };

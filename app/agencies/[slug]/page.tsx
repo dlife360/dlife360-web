@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { notFound, permanentRedirect } from "next/navigation";
 import { AgencyLogo } from "@/components/ui/AgencyLogo";
 import { Avatar } from "@/components/ui/Avatar";
-import { notFound } from "next/navigation";
 import { ArrowRight, ArrowUpRight, Building, Calendar, House, MapPin, Sparkles, Star, Stethoscope, Store, TrendingUp, Users } from "lucide-react";
 import { AgencyMiniCard, TierBadge } from "@/components/AgencyCard";
 import { Art } from "@/components/ui/Art";
 import { SwipeRow } from "@/components/SwipeRow";
 import { place, type Agency } from "@/content/agencies";
 import { safeHref } from "@/lib/safe-url";
-import { getAgencies, getAgency, getAgencyTestimonials } from "@/lib/cms";
+import { getAgencies, getAgency, getAgencyTestimonials, getHiddenAgencyRedirect } from "@/lib/cms";
 import { categories, categoryName } from "@/content/categories";
 import { categoryIcons } from "@/components/CategoryIcon";
 import { absolute, breadcrumbJsonLd, JsonLd } from "@/lib/jsonld";
@@ -54,8 +54,14 @@ function Sidebar({ agency }: { agency: Agency }) {
 }
 
 export default async function AgencyPage({ params }: PageProps<"/agencies/[slug]">) {
-  const agency = await getAgency((await params).slug);
-  if (!agency) notFound();
+  const { slug } = await params;
+  const agency = await getAgency(slug);
+  if (!agency) {
+    // Withdrawn or duplicate listings keep their old address working with a permanent redirect.
+    const to = await getHiddenAgencyRedirect(slug);
+    if (to) permanentRedirect(to);
+    notFound();
+  }
   const p = agency.profile;
   const [agencies, quotes] = await Promise.all([getAgencies(), getAgencyTestimonials(agency.slug)]);
 
